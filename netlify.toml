@@ -4,6 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # Plausible (cookielos). Die ID ist öffentlich, sie steht ohnehin im HTML.
+  PUBLIC_PLAUSIBLE_SCRIPT_ID = "pa-omUDimo5-bExssDxeU43x"
 
 [[headers]]
   for = "/*"
