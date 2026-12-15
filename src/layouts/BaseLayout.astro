@@ -14,6 +14,8 @@ interface Props {
   alternates?: Array<{ lang: Lang; href: string }>;
   /** Nur auf der englischen Startseite: deutsche Browser nach /de/ schicken. */
   langRedirect?: boolean;
+  /** Favicon als Status: green, yellow oder red. Ohne Angabe alle drei Lampen. */
+  faviconState?: 'green' | 'yellow' | 'red';
   title?: string;
   description?: string;
   image?: string;
@@ -30,6 +32,7 @@ const {
   lang,
   alternates,
   langRedirect = false,
+  faviconState,
   title,
   description,
   image,
@@ -67,7 +70,12 @@ if (extraSchemas) schemas.push(...(Array.isArray(extraSchemas) ? extraSchemas : 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
 
-    <link rel="icon" type="image/svg+xml" href={siteConfig.branding.favicon.svg} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href={faviconState ? `/favicon-${faviconState}.svg` : siteConfig.branding.favicon.svg}
+    />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta
@@ -75,7 +83,7 @@ if (extraSchemas) schemas.push(...(Array.isArray(extraSchemas) ? extraSchemas : 
       media="(prefers-color-scheme: dark)"
       content={siteConfig.branding.colors.themeColor}
     />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f9fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f9fc" />
     <script is:inline>
       try {
         const t = localStorage.getItem('theme');

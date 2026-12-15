@@ -63,7 +63,7 @@ async function loadLogo(): Promise<string> {
   return logoDataUri;
 }
 
-/** OG-Bild im Stellwerk-Stil: Nachtfläche, Signalgrün, Bildmarke unten links. */
+/** OG-Bild nach CI: Nacht als Grund, Himmel und Gleisblau als Akzent, Barlow für Titel. */
 export async function generateOGImage({
   title,
   description,
@@ -75,27 +75,27 @@ export async function generateOGImage({
 
   const markup = decodeEntities(html`
     <div
-      style="height: 100%; width: 100%; display: flex; flex-direction: column; justify-content: space-between; background: #0b0e0c; padding: 64px 80px; font-family: 'Inter'; position: relative;"
+      style="height: 100%; width: 100%; display: flex; flex-direction: column; justify-content: space-between; background: #18203a; padding: 64px 80px; font-family: 'Inter'; position: relative;"
     >
       <div
-        style="display: flex; position: absolute; top: 0; left: 0; width: 100%; height: 8px; background: linear-gradient(90deg, #7dff9b 0%, #6cb6ff 100%);"
+        style="display: flex; position: absolute; top: 0; left: 0; width: 100%; height: 8px; background: linear-gradient(90deg, #84d7f7 0%, #3f79d6 100%);"
       ></div>
       <div
-        style="display: flex; position: absolute; right: -160px; top: -160px; width: 520px; height: 520px; border-radius: 9999px; background: #7dff9b; opacity: 0.08;"
+        style="display: flex; position: absolute; right: -160px; top: -160px; width: 520px; height: 520px; border-radius: 9999px; background: #84d7f7; opacity: 0.07;"
       ></div>
       <div
-        style="display: flex; color: #8fb79a; font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;"
+        style="display: flex; color: #84d7f7; font-family: 'Barlow Semi Condensed'; font-size: 22px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;"
       >
         ${eyebrow ?? 'Open source · for Claude Code'}
       </div>
       <div style="display: flex; flex-direction: column; gap: 22px;">
         <div
-          style="display: flex; font-size: ${title.length > 48 ? '56px' : '68px'}; font-weight: 700; color: #f2f7ef; line-height: 1.08; letter-spacing: -0.03em; max-width: 960px;"
+          style="display: flex; font-family: 'Barlow Semi Condensed'; font-size: ${title.length > 48 ? '64px' : '76px'}; font-weight: 700; color: #f4f9fc; line-height: 1.04; letter-spacing: -0.01em; max-width: 980px;"
         >
           ${title}
         </div>
         <div
-          style="display: ${desc ? 'flex' : 'none'}; font-size: 24px; color: #b9c4b5; line-height: 1.45; max-width: 900px;"
+          style="display: ${desc ? 'flex' : 'none'}; font-size: 24px; color: #b4c0d6; line-height: 1.45; max-width: 900px;"
         >
           ${desc}
         </div>
@@ -103,11 +103,12 @@ export async function generateOGImage({
       <div style="display: flex; align-items: center; justify-content: space-between;">
         <div style="display: flex; align-items: center; gap: 14px;">
           <img src="${logo}" style="width: 48px; height: 48px;" />
-          <span style="font-size: 30px; font-weight: 700; color: #7dff9b; letter-spacing: 0.01em;"
-            >stellwerk</span
+          <span
+            style="font-family: 'Barlow Semi Condensed'; font-size: 34px; font-weight: 700; color: #f4f9fc;"
+            >Stellwerk</span
           >
         </div>
-        <span style="font-size: 20px; color: #8a978d;">${siteHostname}</span>
+        <span style="font-size: 20px; color: #8794ad;">${siteHostname}</span>
       </div>
     </div>
   `);
@@ -119,6 +120,18 @@ export async function generateOGImage({
     fonts: [
       { name: 'Inter', data: loadFont('inter-latin-400-normal.ttf'), weight: 400, style: 'normal' },
       { name: 'Inter', data: loadFont('inter-latin-700-normal.ttf'), weight: 700, style: 'normal' },
+      {
+        name: 'Barlow Semi Condensed',
+        data: loadFont('barlow-semi-condensed-latin-600-normal.woff'),
+        weight: 600,
+        style: 'normal',
+      },
+      {
+        name: 'Barlow Semi Condensed',
+        data: loadFont('barlow-semi-condensed-latin-700-normal.woff'),
+        weight: 700,
+        style: 'normal',
+      },
     ],
   });
 

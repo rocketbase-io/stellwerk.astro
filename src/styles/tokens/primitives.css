@@ -1,14 +1,22 @@
 /* =============================================================================
-   Stellwerk Primitives ("Signal")
-   Dunkel: Farben der App (pitstop src/renderer/src/theme.css).
-   Hell: eigene Palette der Website, kühles Weiß mit Himmelblau-Stich.
-   Grün = arbeitet / fertig, Blau = wartet auf dich, Bernstein = Warnung, Rot = Konflikt.
+   Stellwerk Primitives nach CI (Farben, Schrift und Icons, Dezember 2026)
+
+   Grundfarben   Tinte #131b2d · Nacht #18203a · Schiefer #27324a · Gleisblau #3f79d6
+                 Himmel #84d7f7 · Stahl hell #d2f0f6 · Papier #f4f9fc
+   Signalfarben  nur für Status: Grün #3ee06b läuft/fertig · Gelb #ffc531 Rückfrage wartet
+                 Rot #ff4b4b Fehler/blockiert · Aus #3a4866 inaktiv
+                 auf hellem Grund für Text und kleine Zeichen: #12924a · #a86a00 · #d92d2d
+   Linienfarben  für Projekte: Violett #9b5de5 · Pink #f0509b · Türkis #14b8a6
+                 Koralle #ff7a3d · Indigo #5b6cf0 · Silber #b8c4d4
 
    Welches Theme gilt:
    - data-theme="light" | "dark" auf <html>, gesetzt über den Umschalter in der Navigation
    - sonst die Systemeinstellung (prefers-color-scheme)
-   - .theme-dark hält einen Bereich immer dunkel. Das nutzen alle Ausschnitte der App,
-     denn die App selbst gibt es nur dunkel.
+   - .theme-dark hält einen Bereich immer dunkel (Ausschnitte der App, Shell-Kasten)
+
+   Die Namen (--night, --text, --signal …) stammen aus der ersten Fassung und bleiben,
+   damit stellwerk.css nicht umbenannt werden muss. --accent ist Gleisblau für Buttons und
+   Links, --signal ist nur noch Status-Grün.
    ============================================================================= */
 
 :root,
@@ -16,74 +24,100 @@
 .theme-dark {
   color-scheme: dark;
 
-  /* Grund */
-  --night: #0b0e0c;
-  --night-800: #0e1210;
-  --night-700: #121714;
-  --night-600: #141a16;
-  --night-500: #18211b;
-  --line: #1e2721;
-  --line-strong: #2a3a2f;
+  /* Flächen: Nacht als Grund, Schiefer für Flächen und Tabs */
+  --night: #18203a;
+  --night-800: #151c33;
+  --night-700: #1f2842;
+  --night-600: #27324a;
+  --night-500: #2f3b56;
+  --line: #2a3550;
+  --line-strong: #3a4866;
 
   /* Text */
-  --text: #cdd6c9;
-  --text-strong: #f2f7ef;
-  --text-soft: #b9c4b5;
-  --text-muted: #8a978d;
-  --text-faint: #56625a;
+  --text: #c9d3e6;
+  --text-strong: #f4f9fc;
+  --text-soft: #b4c0d6;
+  --text-muted: #8794ad;
+  --text-faint: #5a6782;
+
+  /* Akzent: Gleisblau für Flächen, Himmel für Text auf dunklem Grund */
+  --accent: #3f79d6;
+  --accent-hover: #5a8de0;
+  --accent-fg: #ffffff;
+  --accent-text: #84d7f7;
+  --accent-rgb: 132 215 247;
 
   /* Signale */
-  --signal: #7dff9b;
-  --signal-hover: #96ffb0;
-  --signal-dim: #3f8f55;
-  --signal-soft: #8fb79a;
-  --signal-rgb: 125 255 155;
-  --wait: #6cb6ff;
-  --wait-rgb: 108 182 255;
-  --amber: #ffc35a;
-  --amber-rgb: 255 195 90;
-  --red: #ff6b5e;
-  --red-rgb: 255 107 94;
-  --orange: #ff9a6b;
-  --cyan: #5fe0d0;
-  --magenta: #d58cff;
+  --signal: #3ee06b;
+  --signal-dim: #2a9d4f;
+  --signal-soft: #8ad9a3;
+  --signal-rgb: 62 224 107;
+  --wait: #ffc531;
+  --wait-rgb: 255 197 49;
+  --amber: #ffc531;
+  --amber-rgb: 255 197 49;
+  --red: #ff4b4b;
+  --red-rgb: 255 75 75;
+  --off: #3a4866;
 
+  /* Linienfarben */
+  --violet: #9b5de5;
+  --pink: #f0509b;
+  --cyan: #14b8a6;
+  --orange: #ff7a3d;
+  --indigo: #5b6cf0;
+  --silver: #b8c4d4;
+  --magenta: var(--violet);
+
+  --scene-bg: #131b2d;
   --shadow-color: 0 0 0;
 }
 
 [data-theme='light'] {
   color-scheme: light;
 
-  --night: #f5f9fb;
-  --night-800: #ecf3f7;
+  --night: #f4f9fc;
+  --night-800: #eaf3f8;
   --night-700: #ffffff;
-  --night-600: #e6eef3;
-  --night-500: #dbe6ec;
-  --line: #d9e3e9;
-  --line-strong: #bccbd4;
+  --night-600: #e4eef5;
+  --night-500: #d2f0f6;
+  --line: #d7e3ec;
+  --line-strong: #b8c4d4;
 
-  --text: #2c3a41;
-  --text-strong: #0f1b21;
-  --text-soft: #3f4f57;
-  --text-muted: #5b6b73;
-  --text-faint: #93a2aa;
+  --text: #2a3550;
+  --text-strong: #131b2d;
+  --text-soft: #34405c;
+  --text-muted: #56637e;
+  --text-faint: #8a97ad;
 
-  --signal: #13863a;
-  --signal-hover: #0e6f2f;
-  --signal-dim: #74c08d;
-  --signal-soft: #2b7445;
-  --signal-rgb: 19 134 58;
-  --wait: #1d6ed4;
-  --wait-rgb: 29 110 212;
-  --amber: #a05d00;
-  --amber-rgb: 160 93 0;
-  --red: #c4372a;
-  --red-rgb: 196 55 42;
-  --orange: #c0531c;
-  --cyan: #0b8379;
-  --magenta: #8f3cc6;
+  --accent: #3f79d6;
+  --accent-hover: #3368bf;
+  --accent-fg: #ffffff;
+  --accent-text: #3f79d6;
+  --accent-rgb: 63 121 214;
 
-  --shadow-color: 40 70 90;
+  --signal: #12924a;
+  --signal-dim: #6cc58f;
+  --signal-soft: #12924a;
+  --signal-rgb: 18 146 74;
+  --wait: #a86a00;
+  --wait-rgb: 168 106 0;
+  --amber: #a86a00;
+  --amber-rgb: 168 106 0;
+  --red: #d92d2d;
+  --red-rgb: 217 45 45;
+  --off: #b8c4d4;
+
+  --violet: #9b5de5;
+  --pink: #f0509b;
+  --cyan: #14b8a6;
+  --orange: #ff7a3d;
+  --indigo: #5b6cf0;
+  --silver: #b8c4d4;
+  --magenta: var(--violet);
+
+  --scene-bg: #84d7f7;
+  --shadow-color: 19 27 45;
 }
 
 /* Systemeinstellung, solange niemand umgeschaltet hat. Gleiche Werte wie oben. */
@@ -91,36 +125,48 @@
   :root:not([data-theme]) {
     color-scheme: light;
 
-    --night: #f5f9fb;
-    --night-800: #ecf3f7;
+    --night: #f4f9fc;
+    --night-800: #eaf3f8;
     --night-700: #ffffff;
-    --night-600: #e6eef3;
-    --night-500: #dbe6ec;
-    --line: #d9e3e9;
-    --line-strong: #bccbd4;
+    --night-600: #e4eef5;
+    --night-500: #d2f0f6;
+    --line: #d7e3ec;
+    --line-strong: #b8c4d4;
 
-    --text: #2c3a41;
-    --text-strong: #0f1b21;
-    --text-soft: #3f4f57;
-    --text-muted: #5b6b73;
-    --text-faint: #93a2aa;
+    --text: #2a3550;
+    --text-strong: #131b2d;
+    --text-soft: #34405c;
+    --text-muted: #56637e;
+    --text-faint: #8a97ad;
 
-    --signal: #13863a;
-    --signal-hover: #0e6f2f;
-    --signal-dim: #74c08d;
-    --signal-soft: #2b7445;
-    --signal-rgb: 19 134 58;
-    --wait: #1d6ed4;
-    --wait-rgb: 29 110 212;
-    --amber: #a05d00;
-    --amber-rgb: 160 93 0;
-    --red: #c4372a;
-    --red-rgb: 196 55 42;
-    --orange: #c0531c;
-    --cyan: #0b8379;
-    --magenta: #8f3cc6;
+    --accent: #3f79d6;
+    --accent-hover: #3368bf;
+    --accent-fg: #ffffff;
+    --accent-text: #3f79d6;
+    --accent-rgb: 63 121 214;
 
-    --shadow-color: 40 70 90;
+    --signal: #12924a;
+    --signal-dim: #6cc58f;
+    --signal-soft: #12924a;
+    --signal-rgb: 18 146 74;
+    --wait: #a86a00;
+    --wait-rgb: 168 106 0;
+    --amber: #a86a00;
+    --amber-rgb: 168 106 0;
+    --red: #d92d2d;
+    --red-rgb: 217 45 45;
+    --off: #b8c4d4;
+
+    --violet: #9b5de5;
+    --pink: #f0509b;
+    --cyan: #14b8a6;
+    --orange: #ff7a3d;
+    --indigo: #5b6cf0;
+    --silver: #b8c4d4;
+    --magenta: var(--violet);
+
+    --scene-bg: #84d7f7;
+    --shadow-color: 19 27 45;
   }
 }
 
@@ -130,15 +176,15 @@
 }
 
 :root {
-  /* Brand-Skala für Tailwind (brand-*), auf Signal gemappt */
-  --brand-50: #effff3;
-  --brand-100: #d6ffe0;
-  --brand-200: #b0ffc4;
-  --brand-300: #96ffb0;
-  --brand-400: #7dff9b;
-  --brand-500: #5fe07f;
-  --brand-600: #3f8f55;
-  --brand-700: #2f6b40;
-  --brand-800: #22502f;
-  --brand-900: #17361f;
+  /* Brand-Skala für Tailwind (brand-*), auf Gleisblau gemappt */
+  --brand-50: #eef4fc;
+  --brand-100: #d9e6f8;
+  --brand-200: #b5cdf1;
+  --brand-300: #84aee8;
+  --brand-400: #5a8de0;
+  --brand-500: #3f79d6;
+  --brand-600: #3368bf;
+  --brand-700: #2a559c;
+  --brand-800: #22447c;
+  --brand-900: #1a335c;
 }

@@ -1,7 +1,8 @@
 /* =============================================================================
    Stellwerk Theme
    Semantische Tokens auf die Primitives gemappt; hell und dunkel kommen aus primitives.css.
-   Grün ist das Signal "arbeitet / frei", Blau "wartet auf dich". Primäraktionen sind Signalgrün.
+   Gleisblau für Buttons und Links, Signalfarben nur für Status. Schriften laut CI:
+   Barlow Semi Condensed (Überschriften, Wortmarke, Rubriken), Inter (Text), JetBrains Mono (Code).
    ============================================================================= */
 
 :root {
@@ -20,16 +21,16 @@
   --border-strong: var(--line-strong);
   --border-subtle: var(--line);
 
-  --primary: var(--signal);
-  --primary-hover: var(--signal-hover);
-  --primary-foreground: var(--night);
+  --primary: var(--accent);
+  --primary-hover: var(--accent-hover);
+  --primary-foreground: var(--accent-fg);
 
   --secondary: var(--night-600);
   --secondary-hover: var(--night-500);
   --secondary-foreground: var(--text-strong);
 
-  --accent: var(--signal);
-  --accent-hover: var(--signal-hover);
+  --accent-color: var(--accent);
+  --accent-color-hover: var(--accent-hover);
 
   --muted: var(--night-600);
   --muted-foreground: var(--text-muted);
@@ -37,7 +38,7 @@
   --card: var(--night-700);
   --card-border: var(--line);
 
-  --ring: var(--signal);
+  --ring: var(--accent);
 
   --success: var(--signal);
   --warning: var(--amber);
@@ -56,11 +57,11 @@
   --radius: 8px;
 
   /* Typografie */
-  --theme-font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
-  --theme-font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --theme-font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --theme-font-display: 'Barlow Semi Condensed', 'Inter Variable', ui-sans-serif, sans-serif;
   --theme-font-mono: 'JetBrains Mono Variable', 'SF Mono', Menlo, ui-monospace, monospace;
-  --theme-heading-weight: 650;
-  --theme-heading-tracking: -0.035em;
+  --theme-heading-weight: 700;
+  --theme-heading-tracking: -0.01em;
   --theme-body-leading: 1.6;
 
   --font: var(--theme-font-sans);

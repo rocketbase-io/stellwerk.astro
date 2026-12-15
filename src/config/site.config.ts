@@ -37,6 +37,8 @@ export interface SiteConfig {
       themeColor: string;
       /** PWA-Splash-Hintergrund */
       backgroundColor: string;
+      /** Grund des App-Icons; füllt dessen runde Ecken in den PNG-Icons */
+      iconBackground: string;
     };
   };
 }
@@ -72,8 +74,9 @@ const siteConfig: SiteConfig = {
     logo: { alt: 'Stellwerk' },
     favicon: { svg: '/favicon.svg' },
     colors: {
-      themeColor: '#0b0e0c',
-      backgroundColor: '#0b0e0c',
+      themeColor: '#18203a',
+      backgroundColor: '#18203a',
+      iconBackground: '#84d7f7',
     },
   },
 };

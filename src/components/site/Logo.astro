@@ -1,8 +1,13 @@
 ---
-import logomark from '@/assets/branding/logomark.svg?raw';
+/**
+ * Bildmarke plus Wortmarke. Die Bildmarke ist das reduzierte App-Icon
+ * (brand/logo/stellwerk-icon-reduziert-alle-farben.svg,
+ * per `pnpm scene:sync` nach public/logo.svg). Als <img>, weil es in Navigation und Footer
+ * zweimal vorkommt und inline doppelte IDs hätte.
+ */
 ---
 
 <span class="brand">
-  <span class="brand-mark" set:html={logomark} />
-  stellwerk
+  <img class="brand-mark" src="/logo.svg" alt="" width="30" height="30" />
+  Stellwerk
 </span>

@@ -19,8 +19,9 @@ export const GET: APIRoute = async ({ params }) => {
 
   const svgPath = resolve(process.cwd(), 'src/assets/branding/logomark.svg');
   const svg = readFileSync(svgPath);
-  const background = siteConfig.branding.colors.backgroundColor;
-  const inner = Math.round(size * 0.66);
+  // Randlos auf dem Blau des Icons, damit auch maskierte Icons keine Ecken zeigen.
+  const background = siteConfig.branding.colors.iconBackground;
+  const inner = size;
 
   const png = await sharp({
     create: {

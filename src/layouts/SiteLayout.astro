@@ -19,6 +19,7 @@ interface Props {
   alternates?: Array<{ lang: Lang; href: string }>;
   /** Nur auf der englischen Startseite: deutsche Browser nach /de/ schicken. */
   langRedirect?: boolean;
+  faviconState?: 'green' | 'yellow' | 'red';
 }
 
 const props = Astro.props;
