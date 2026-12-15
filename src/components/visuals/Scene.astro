@@ -220,7 +220,7 @@ const markup = svg
   }
 
   // Erst zeigen, wenn alle Sprites geladen und dekodiert sind, dann alles auf einmal; bis dahin
-  // läuft die Ladeanimation und die Szene steht still. Nach spätestens 8 s auf jeden Fall.
+  // steht die Szene still. Nach spätestens 8 s auf jeden Fall.
   if (scene && svg) {
     const hrefs = [
       ...new Set([...svg.querySelectorAll('image')].map((img) => img.getAttribute('href') ?? '')),
@@ -231,7 +231,13 @@ const markup = svg
       await img.decode().catch(() => undefined);
     });
     const timeout = new Promise((resolve) => setTimeout(resolve, 8000));
-    Promise.race([Promise.all(loads), timeout]).then(() => scene.classList.remove('is-loading'));
+    // Die Ladeanzeige erst nach 200 ms zeigen; geht es schneller (Cache), erscheint die Szene
+    // direkt und blendet nur kurz ein (.is-slow steuert die lange Überblendung).
+    const slow = setTimeout(() => scene.classList.add('is-slow'), 200);
+    Promise.race([Promise.all(loads), timeout]).then(() => {
+      clearTimeout(slow);
+      scene.classList.remove('is-loading');
+    });
   }
 
   // Signale, Züge und Autos laufen per CSS (scene.css). Außer Sicht hält .scene-paused sie an.

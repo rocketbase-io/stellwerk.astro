@@ -448,9 +448,17 @@ section {
   pointer-events: none;
   transition: opacity 1.6s ease;
 }
-.scene.is-loading .scene-loader {
+.scene.is-loading.is-slow .scene-loader {
   opacity: 1;
   transition-duration: 0.3s;
+}
+/* Schnell geladen (unter 200 ms): kurz einblenden statt langer Überblendung */
+.scene:not(.is-slow) .scene-art {
+  transition-duration: 0.4s;
+}
+.tv:has(.scene:not(.is-slow)) .tv-plate {
+  transition-duration: 0.5s;
+  transition-delay: 0.1s;
 }
 @media (max-width: 759px) {
   .scene-loader {
