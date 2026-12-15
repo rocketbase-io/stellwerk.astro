@@ -1,0 +1,34 @@
+# Stellwerk-Website
+
+Landingpage für [Stellwerk](https://github.com/phiaal/stellwerk), ein Open-Source-Terminal für Claude Code. Jeder Tab zeigt, ob eine Session arbeitet, fertig ist oder auf dich wartet. Die Seite stellt Idee und Funktionen vor und verlinkt das Repository.
+
+Aufbau wie bei timebench.io und campaignbench.io: Astro 7, Tailwind v4, TypeScript, statisch auf Netlify. Die Seite läuft unter `https://stellwerkide.app`, so steht es auch als Vorgabe in `astro.config.mjs`.
+
+## Befehle
+
+```sh
+pnpm install
+pnpm dev            # http://localhost:4321
+pnpm build          # → dist/
+pnpm validate       # lint, astro check, build, externe Links
+pnpm og:capture     # OG-Bilder als Screenshot nach public/og-screenshots/
+```
+
+## Offene Punkte
+
+- **Repository-Adresse**: in `src/config/site.config.ts` unter `repo` eintragen. Bis dahin zeigen alle GitHub-Links auf einen Platzhalter.
+- **Betreiber**: Impressum und Datenschutz nennen die rocketbase.io software productions GmbH.
+
+## Aufbau
+
+| Pfad                                       | Inhalt                                               |
+| ------------------------------------------ | ---------------------------------------------------- |
+| `src/pages/index.astro`                    | Startseite: Hero, Idee, Funktionen, Daten, Mitmachen |
+| `src/components/visuals/AppWindow.astro`   | App-Fenster im Hero als HTML                         |
+| `src/config/site.config.ts`                | Name, Beschreibung, Betreiber, Repository            |
+| `src/data/navigation.ts`                   | Navigation und Footer                                |
+| `src/styles/stellwerk.css`                 | Seitenkomponenten                                    |
+| `src/styles/tokens/`, `src/styles/themes/` | Farben und Schriften                                 |
+| `src/pages/og/[...slug].ts`                | generierte OG-Bilder, falls kein Screenshot da ist   |
+
+Variablen stehen mit Kommentar in `.env.example`.
