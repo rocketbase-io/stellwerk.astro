@@ -1,6 +1,6 @@
 # Stellwerk-Website
 
-Landingpage für [Stellwerk](https://github.com/rocketbase-io/stellwerk), ein Open-Source-Terminal für Claude Code. Jeder Tab zeigt, ob eine Session arbeitet, fertig ist oder auf dich wartet. Die Seite stellt Idee und Funktionen vor und verlinkt das Repository.
+Landingpage für [Stellwerk](https://github.com/rocketbase-io/stellwerk), ein Open-Source-Terminal für Claude Code. Jeder Tab zeigt, ob eine Session arbeitet, fertig ist oder auf dich wartet. Die Seite stellt Idee und Funktionen vor und verlinkt das Repository. Sie ist englisch unter `/` und deutsch unter `/de/`, jeweils hell und dunkel.
 
 Aufbau wie bei timebench.io und campaignbench.io: Astro 7, Tailwind v4, TypeScript, statisch auf Netlify. Die Seite läuft unter `https://stellwerkide.app`, so steht es auch als Vorgabe in `astro.config.mjs`.
 
@@ -23,10 +23,10 @@ pnpm og:capture     # OG-Bilder als Screenshot nach public/og-screenshots/
 
 | Pfad                                       | Inhalt                                               |
 | ------------------------------------------ | ---------------------------------------------------- |
-| `src/pages/index.astro`                    | Startseite: Hero, Idee, Funktionen, Daten, Mitmachen |
+| `src/components/home/Home.astro`           | Startseite: Hero, Idee, Funktionen, Daten, Mitmachen |
+| `src/i18n/home.ts`, `src/i18n/ui.ts`       | Texte auf Englisch und Deutsch                       |
 | `src/components/visuals/AppWindow.astro`   | App-Fenster im Hero als HTML                         |
 | `src/config/site.config.ts`                | Name, Beschreibung, Betreiber, Repository            |
-| `src/data/navigation.ts`                   | Navigation und Footer                                |
 | `src/styles/stellwerk.css`                 | Seitenkomponenten                                    |
 | `src/styles/tokens/`, `src/styles/themes/` | Farben und Schriften                                 |
 | `src/pages/og/[...slug].ts`                | generierte OG-Bilder, falls kein Screenshot da ist   |

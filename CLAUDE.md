@@ -11,23 +11,26 @@ Website für Stellwerk, das Open-Source-Terminal für Claude Code. Astro 7, Tail
 
 ## Aufbau
 
-- Eine Startseite (`src/pages/index.astro`) plus Impressum, Datenschutz und 404, alle über `src/layouts/SiteLayout.astro`.
-- Navigation und Footer kommen aus `src/data/navigation.ts`.
+- Zweisprachig: Englisch unter `/` (Standard), Deutsch unter `/de/`. Die Startseite ist `src/components/home/Home.astro` mit `lang`; `src/pages/index.astro` und `src/pages/de/index.astro` binden sie nur ein. Impressum, Datenschutz und 404 gibt es je einmal (Rechtstexte nur Deutsch, 404 Englisch mit deutscher Zeile).
+- Texte: Startseite in `src/i18n/home.ts`, Navigation, Footer und Schalter in `src/i18n/ui.ts`. Jede Änderung in beiden Sprachen.
+- Sprachwahl: Ein Kopfskript auf `/` schickt Browser, deren erste Sprache aus en/de Deutsch ist, nach `/de/`. Der Umschalter in der Navigation speichert die Wahl in `localStorage.lang`, die dann Vorrang hat. Beide Startseiten verweisen per `hreflang` aufeinander.
 - Bei einer neuen Seite auch `src/pages/og/[...slug].ts` und `src/pages/llms.txt.ts` ergänzen, dann `pnpm og:capture <slug>`.
-- Das App-Fenster im Hero ist HTML (`src/components/visuals/AppWindow.astro`), keine Aufnahme. Die Ausschnitte in den Funktionskarten stehen direkt in `index.astro`. Beispieldaten aus den Demo-Screenshots der App (Projekt „webshop“).
+- Das App-Fenster im Hero ist HTML (`src/components/visuals/AppWindow.astro`), keine Aufnahme. Die Ausschnitte in den Funktionskarten stehen in `Home.astro`. Beispieldaten aus den Demo-Screenshots der App (Projekt „webshop“).
 - Styles: Tokens in `src/styles/tokens/primitives.css` und `src/styles/themes/stellwerk.css`, Seitenkomponenten in `src/styles/stellwerk.css`. Tailwind ist für Einzelfälle da.
 
 ## Gestaltung
 
-- Dunkel wie die App, Farben aus deren `theme.css`. Die Signalfarben haben feste Bedeutung: Grün = arbeitet / fertig, Blau = wartet auf dich, Rot = Konflikt, Bernstein = Warnung. Primäraktionen sind Signalgrün.
+- Hell und dunkel. Dunkel nimmt die Farben aus der `theme.css` der App, hell ist eine eigene Palette (beide in `primitives.css`). Ohne Wahl gilt die Systemeinstellung, der Schalter speichert in `localStorage.theme`. Ausschnitte der App tragen `.theme-dark` und bleiben immer dunkel, weil es die App nur dunkel gibt.
+- Leuchteffekte sparsam: kein Glow um Text und Buttons, kein Raster im Hintergrund.
+- Die Signalfarben haben feste Bedeutung: Grün = arbeitet / fertig, Blau = wartet auf dich, Rot = Konflikt, Bernstein = Warnung. Primäraktionen sind Signalgrün.
 - Schriften: Space Grotesk für Text und Überschriften, JetBrains Mono für alles, was aus dem Terminal kommt.
 - Bildsprache Stellwerk/Bahn (Signal, Gleis, Fahrdienstleiter) sparsam einsetzen; sie erklärt die Idee, sie ersetzt keine Funktion.
 - Bei 375 px darf die Seite nicht horizontal scrollen. Das App-Fenster zeigt mobil nur die Seitenleiste.
 
 ## Texte
 
-Deutsch, Du-Ansprache, Rechtstexte in Sie-Form. Konkrete Beispiele statt Superlativen.
+Englisch und Deutsch, jeweils Du-Ansprache (englisch „you“), Rechtstexte deutsch in Sie-Form. Konkrete Beispiele statt Superlativen. Den Namen Stellwerk nicht übersetzen; die englische Seite erklärt ihn einmal als „railway signal box“.
 
 ## Datenschutz
 
-Die Seite setzt keine Cookies. Plausible zählt cookielos, sobald `PUBLIC_PLAUSIBLE_SCRIPT_ID` gesetzt ist. Wer einen Dienst ergänzt, ergänzt im selben Commit `src/pages/datenschutz.astro`.
+Die Seite setzt keine Cookies. Im localStorage liegen nur `theme` und `lang`, beides in der Datenschutzerklärung beschrieben. Plausible zählt cookielos, sobald `PUBLIC_PLAUSIBLE_SCRIPT_ID` gesetzt ist. Wer einen Dienst ergänzt, ergänzt im selben Commit `src/pages/datenschutz.astro`.
