@@ -28,7 +28,8 @@ Die CI liegt in `brand/` (Übersicht `brand/ci/index.html` und `stellwerk-ci.pdf
 - Schriften: Barlow Semi Condensed 700 für Überschriften und die Wortmarke, 600 in Versalien für Rubriken (`.eyebrow`); Inter für Text; JetBrains Mono für Code und alles aus dem Terminal.
 - Hell und dunkel. Ohne Wahl gilt die Systemeinstellung, der Schalter speichert in `localStorage.theme`. App-Fenster und Ausschnitte folgen dem Seiten-Theme (die App bekommt ein helles Theme); nur der Shell-Kasten trägt `.theme-dark` und bleibt dunkel.
 - Die App zeigt „wartet“ noch blau, die CI sieht Gelb vor. Texte nennen deshalb keine Statusfarbe, bis die App umgestellt ist.
-- Icons kommen aus `brand/logo/` per `pnpm scene:sync`: das reduzierte Icon als Bildmarke, `favicon.svg` mit allen Lampen, `favicon-green|yellow|red.svg` als Status (404 nutzt Rot).
+- Wortmarke klein: „stellwerk“ (Logo, Footer, OG-Bilder); im Fließtext „Stellwerk“.
+- Icons kommen aus `brand/logo/` per `pnpm scene:sync`: `favicon.svg` (alle Lampen) als Favicon und Bildmarke in Navigation und Footer, das reduzierte Icon für PWA-Icons, `logo-tracks.svg` für die Ladeanzeige, `favicon-green|yellow|red.svg` als Status (404 nutzt Rot).
 - Szene: Gleisfarben und Grund je Theme über Tokens (`--scene-*`), die CSS-Regeln am Ende von `stellwerk.css` überschreiben die Farben aus dem SVG. Scheinwerfer setzt `Scene.astro` zur Laufzeit an Loks und Straßenfahrzeuge (Stirnseite aus der Sprite-Kontur), sichtbar nur dunkel.
 - Leuchteffekte sparsam: kein Glow um Text und Buttons, kein Raster im Hintergrund.
 - Bildsprache Stellwerk/Bahn (Signal, Gleis, Fahrdienstleiter) sparsam einsetzen; sie erklärt die Idee, sie ersetzt keine Funktion.

@@ -59,7 +59,7 @@ function loadFont(filename: string): ArrayBuffer {
 
 async function loadLogo(): Promise<string> {
   if (!logoDataUri) {
-    const svg = readFileSync(resolve(process.cwd(), 'src/assets/branding/logomark.svg'));
+    const svg = readFileSync(resolve(process.cwd(), 'public/favicon.svg'));
     const png = await sharp(svg).resize(96, 96).png().toBuffer();
     logoDataUri = `data:image/png;base64,${png.toString('base64')}`;
   }
@@ -108,7 +108,7 @@ export async function generateOGImage({
           <img src="${logo}" style="width: 48px; height: 48px;" />
           <span
             style="font-family: 'Barlow Semi Condensed'; font-size: 34px; font-weight: 700; color: #f4f9fc;"
-            >Stellwerk</span
+            >stellwerk</span
           >
         </div>
         <span style="font-size: 20px; color: #8794ad;">${siteHostname}</span>

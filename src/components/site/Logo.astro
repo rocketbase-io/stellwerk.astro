@@ -1,13 +1,12 @@
 ---
 /**
- * Bildmarke plus Wortmarke. Die Bildmarke ist das reduzierte App-Icon
- * (brand/logo/stellwerk-icon-reduziert-alle-farben.svg,
- * per `pnpm scene:sync` nach public/logo.svg). Als <img>, weil es in Navigation und Footer
- * zweimal vorkommt und inline doppelte IDs hätte.
+ * Bildmarke plus Wortmarke. Die Bildmarke ist das Favicon-Signal (brand/logo/favicon.svg,
+ * per `pnpm scene:sync` nach public/favicon.svg): bei 30 px ruhiger als das App-Icon mit
+ * Gleisen. Die Wortmarke wird klein geschrieben, im Fließtext heißt es weiter „Stellwerk“.
  */
 ---
 
 <span class="brand">
-  <img class="brand-mark" src="/logo.svg" alt="" width="30" height="30" />
-  Stellwerk
+  <img class="brand-mark" src="/favicon.svg" alt="" width="30" height="30" />
+  stellwerk
 </span>
