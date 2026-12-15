@@ -112,7 +112,7 @@ const markup = svg
     group: SVGGElement,
     image: SVGImageElement,
     dir: number[],
-    size: { length: number; spread: number; lamp: number; width: number }
+    size: { length: number; spread: number; lamp: number; width: number; at: number[] }
   ) {
     const href = image.getAttribute('href') ?? '';
     const front = await readFront(href, dir === DOWN_LEFT);
@@ -135,8 +135,8 @@ const markup = svg
     g.setAttribute('class', 'headlight');
     const beams: SVGElement[] = [];
     const lamps: SVGElement[] = [];
-    // Zwei Scheinwerfer, links und rechts auf der Stirnseite
-    for (const t of [0.22, 0.78]) {
+    // Scheinwerfer an den Stellen `at` (Anteil der Breite der Stirnseite)
+    for (const t of size.at) {
       const lx = cx + ACROSS[0] * side * t * size.width;
       const ly = cy + ACROSS[1] * side * t * size.width;
       const at = (along: number, across: number, down = 0) =>
@@ -172,18 +172,32 @@ const markup = svg
     gradient(defs, 'headlight-ur', '0', '1', '1', '0');
 
     // Züge fahren immer nach links unten; die Lok ist das Sprite mit „loco“ im Namen.
+    // Ein großer Scheinwerfer mittig, Straßenfahrzeuge zwei kleine links und rechts.
     svg.querySelectorAll<SVGGElement>('.train.main').forEach((train) => {
       const loco = [...train.querySelectorAll<SVGImageElement>('image')].find((img) =>
         (img.getAttribute('href') ?? '').includes('/loco')
       );
       if (loco)
-        addHeadlight(train, loco, DOWN_LEFT, { length: 320, spread: 50, lamp: 8, width: 60 });
+        addHeadlight(train, loco, DOWN_LEFT, {
+          length: 340,
+          spread: 75,
+          lamp: 12,
+          width: 60,
+          at: [0.5],
+        });
     });
     // Straßenfahrzeuge: .rev fährt nach links unten, .fwd nach rechts oben.
     svg.querySelectorAll<SVGGElement>('.car').forEach((car) => {
       const image = car.querySelector<SVGImageElement>('image');
       const dir = car.classList.contains('fwd') ? UP_RIGHT : DOWN_LEFT;
-      if (image) addHeadlight(car, image, dir, { length: 150, spread: 22, lamp: 5, width: 30 });
+      if (image)
+        addHeadlight(car, image, dir, {
+          length: 150,
+          spread: 22,
+          lamp: 5,
+          width: 30,
+          at: [0.22, 0.78],
+        });
     });
   }
 
