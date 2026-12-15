@@ -17,7 +17,27 @@ const markup = svg
   .replace('<svg ', `<svg role="img" aria-label="${label.replaceAll('"', '&quot;')}" `);
 ---
 
-<div class="scene" data-scene set:html={markup} />
+<div class="scene is-loading" data-scene>
+  <div class="scene-loader" aria-hidden="true">
+    <img src="/logo-tracks.svg" alt="" width="320" height="154" />
+    <div class="lamps">
+      <span class="r"></span>
+      <span class="y"></span>
+      <span class="g"></span>
+    </div>
+  </div>
+  <div class="scene-art" set:html={markup} />
+</div>
+<noscript>
+  <style>
+    .scene.is-loading .scene-art {
+      opacity: 1;
+    }
+    .scene-loader {
+      display: none;
+    }
+  </style>
+</noscript>
 
 <script>
   const scene = document.querySelector<HTMLElement>('[data-scene]');
@@ -199,6 +219,21 @@ const markup = svg
           at: [0.22, 0.78],
         });
     });
+  }
+
+  // Erst zeigen, wenn alle Sprites geladen und dekodiert sind, dann alles auf einmal; bis dahin
+  // läuft die Ladeanimation und die Szene steht still. Nach spätestens 8 s auf jeden Fall.
+  if (scene && svg) {
+    const hrefs = [
+      ...new Set([...svg.querySelectorAll('image')].map((img) => img.getAttribute('href') ?? '')),
+    ].filter(Boolean);
+    const loads = hrefs.map(async (href) => {
+      const img = new Image();
+      img.src = href;
+      await img.decode().catch(() => undefined);
+    });
+    const timeout = new Promise((resolve) => setTimeout(resolve, 8000));
+    Promise.race([Promise.all(loads), timeout]).then(() => scene.classList.remove('is-loading'));
   }
 
   // Signale, Züge und Autos laufen per CSS (scene.css). Außer Sicht hält .scene-paused sie an.

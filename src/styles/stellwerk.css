@@ -420,8 +420,92 @@ section {
   background: var(--scene-bg);
 }
 .scene {
+  position: relative;
   width: 100%;
   height: 100%;
+}
+.scene-art {
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.6s ease;
+}
+/* Laden: Szene unsichtbar und angehalten, bis alle Sprites da sind (Scene.astro) */
+.scene.is-loading .scene-art {
+  opacity: 0;
+}
+.scene.is-loading #stellwerk,
+.scene.is-loading #stellwerk * {
+  animation-play-state: paused !important;
+}
+.scene-loader {
+  position: absolute;
+  left: 50%;
+  /* über der Tafel mit der Überschrift */
+  top: 36%;
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  width: min(320px, 60%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.scene.is-loading .scene-loader {
+  opacity: 1;
+}
+.scene-loader img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.scene-loader .lamps {
+  display: flex;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 99px;
+  background: #18203a;
+  border: 1.5px solid #131b2d;
+}
+.scene-loader span {
+  width: 10px;
+  height: 10px;
+  border-radius: 99px;
+  background: #3a4866;
+  animation: signal-cycle 1.5s steps(1) infinite;
+}
+.scene-loader .r {
+  --on: #ff4b4b;
+}
+.scene-loader .y {
+  --on: #ffc531;
+  animation-delay: 0.5s;
+}
+.scene-loader .g {
+  --on: #3ee06b;
+  animation-delay: 1s;
+}
+@keyframes signal-cycle {
+  0% {
+    background: var(--on);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--on) 30%, transparent);
+  }
+  33.3%,
+  100% {
+    background: #3a4866;
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-loader span {
+    animation: none;
+  }
+}
+@media (max-width: 759px) {
+  .scene-loader {
+    top: 26%;
+    gap: 14px;
+  }
 }
 .tv-plate {
   position: absolute;

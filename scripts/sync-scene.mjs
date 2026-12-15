@@ -9,6 +9,7 @@
  *   und public/logo.svg (Bildmarke in Navigation und Footer, Vorlage für PWA-Icons und OG-Bilder)
  * - brand/logo/favicon*.svg, favicon.ico, apple-touch-icon.png → public/
  *   (favicon-green|yellow|red.svg sind das Favicon als Status)
+ * - brand/logo/stellwerk-logo-3-gleise.svg → public/logo-tracks.svg (Ladeanzeige der Szene)
  *
  * Aufruf: pnpm scene:sync
  */
@@ -72,6 +73,8 @@ ${css}
 
 cpSync(icon, resolve(root, 'src/assets/branding/logomark.svg'));
 cpSync(icon, resolve(root, 'public/logo.svg'));
+// Großes Logo mit Gleisen, für die Ladeanzeige der Szene
+cpSync(resolve(logo, 'stellwerk-logo-3-gleise.svg'), resolve(root, 'public/logo-tracks.svg'));
 for (const f of favicons) cpSync(resolve(logo, f), resolve(root, 'public', f));
 
 console.warn('Szene und Icon übernommen.');
