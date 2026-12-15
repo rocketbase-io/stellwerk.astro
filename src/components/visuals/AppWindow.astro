@@ -1,0 +1,226 @@
+---
+/**
+ * Nachbau des App-Fensters (Hero) in HTML statt Screenshot: bleibt scharf, passt sich
+ * dem Namen an und lässt sich ohne neue Aufnahme ändern. Beispieldaten aus den
+ * Demo-Screenshots der App (erfundenes Projekt "webshop", Demo-Konto).
+ */
+interface Tab {
+  lamp: 'busy' | 'done' | 'wait' | 'off';
+  tool: 'claude' | 'shell';
+  name: string;
+  key: string;
+  meta: string[];
+  ask?: boolean;
+  vite?: boolean;
+  tokens?: string;
+  on?: boolean;
+}
+interface Group {
+  name: string;
+  busy?: number;
+  wait?: number;
+  total: number;
+  tabs: Tab[];
+}
+
+const groups: Group[] = [
+  {
+    name: 'webshop',
+    busy: 1,
+    wait: 1,
+    total: 3,
+    tabs: [
+      {
+        lamp: 'busy',
+        tool: 'claude',
+        name: 'Checkout: Gutscheincodes',
+        key: '⌘1',
+        meta: ['⎇ feature/checkout'],
+        tokens: '86k',
+        on: true,
+      },
+      {
+        lamp: 'wait',
+        tool: 'claude',
+        name: 'Zahlungs-Webhooks',
+        key: '⌘2',
+        meta: ['? Freigabe', '⎇ feature/webhooks'],
+        ask: true,
+        tokens: '54k',
+      },
+      {
+        lamp: 'off',
+        tool: 'shell',
+        name: 'webshop',
+        key: '⌘3',
+        meta: ['vite', '⎇ feature/checkout'],
+        vite: true,
+      },
+    ],
+  },
+  {
+    name: 'api',
+    busy: 1,
+    total: 2,
+    tabs: [
+      {
+        lamp: 'busy',
+        tool: 'claude',
+        name: 'Rate-Limiting /orders',
+        key: '⌘4',
+        meta: ['⎇ feature/rate-limit'],
+        tokens: '31k',
+      },
+      {
+        lamp: 'done',
+        tool: 'claude',
+        name: 'OpenAPI aktualisieren',
+        key: '⌘5',
+        meta: ['⎇ feature/rate-limit'],
+        tokens: '23k',
+      },
+    ],
+  },
+  {
+    name: 'docs',
+    total: 1,
+    tabs: [{ lamp: 'off', tool: 'shell', name: 'docs', key: '⌘6', meta: ['⎇ main'] }],
+  },
+];
+---
+
+<div
+  class="win"
+  role="img"
+  aria-label="Stellwerk-Fenster: links Tabs in drei Projektgruppen mit Status, Branch und Tokens, unten Zeiterfassung und Limits, rechts eine laufende Claude-Session."
+>
+  <div class="win-bar" aria-hidden="true">
+    <i></i>
+    <i></i>
+    <i></i>
+  </div>
+  <div class="win-body" aria-hidden="true">
+    <div class="side">
+      {groups.map((g) => (
+        <div class="grp">
+          <div class="grp-head">
+            ▾ {g.name}
+            <span class="cnt">
+              {g.busy && <span class="g">● {g.busy}</span>}
+              {g.wait && <span class="b">? {g.wait}</span>}
+              <span>{g.total}</span>
+            </span>
+          </div>
+          {g.tabs.map((t) => (
+            <div class:list={['tab', { on: t.on }]}>
+              <span class:list={['lamp', t.lamp]} />
+              <div class="l1">
+                {t.tool === 'claude' ? <span class="star">✳</span> : <span class="shell">›</span>}
+                <span class="n">{t.name}</span>
+                <span class="k">{t.key}</span>
+              </div>
+              <div class="l2">
+                {t.meta.map((m) => (
+                  <span
+                    class:list={{ ask: t.ask && m.startsWith('?'), vite: t.vite && m === 'vite' }}
+                  >
+                    {m}
+                  </span>
+                ))}
+                {t.tokens && <span class="tok">{t.tokens}</span>}
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+      <div class="side-foot">
+        <div class="side-row">
+          <span class="ico">◷</span>
+          <div>
+            Zeiterfassung<small>11 h 35 diese Woche</small>
+          </div>
+        </div>
+        <div class="side-row">
+          <span class="muted">↻ Wiederaufnehmen</span>
+          <span class="muted" style="margin-left:auto">
+            6
+          </span>
+        </div>
+        <div class="limits">
+          <div class="who">
+            <span>Claude · Max</span>
+            <b>Demo</b>
+            <span>vor 1 min</span>
+          </div>
+          <div class="bar">
+            <span>5h</span>
+            <span class="track">
+              <span class="fill" style="--v:38%"></span>
+            </span>
+            <span>38 %</span>
+            <span class="r">2 h 14</span>
+          </div>
+          <div class="bar">
+            <span>Woche</span>
+            <span class="track">
+              <span class="fill" style="--v:64%"></span>
+            </span>
+            <span>64 %</span>
+            <span class="r">Mo 18:45</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="win-main">
+      <div class="win-head">
+        <span class="seg">
+          <span class="on">›_ Terminal</span>
+          <span>{'{ }'} Editor</span>
+          <span>◷ Projekt</span>
+        </span>
+        <span class="crumb">Checkout: Gutscheincodes</span>
+        <span class="br">⎇ feature/checkout</span>
+        <span class="peer">
+          <span class="lamp wait"></span>
+          <b>Zahlungs-Webhooks</b> wartet auf dich
+        </span>
+      </div>
+      <div class="term">
+        <div class="box">
+          <span class="work">✳</span> <span class="bold">Welcome to Claude Code!</span>
+          {'\n\n'} <span class="dim">cwd: ~/projects/webshop</span>
+        </div>
+        <p>
+          <span class="dim">&gt;</span> Gutscheincodes im Checkout: Feld, Prüfung über /api/coupons,
+          Rabatt anzeigen
+        </p>
+        <p>
+          <span class="bul">●</span> Ich ergänze ein Feld für den Code, prüfe ihn über{' '}
+          <span class="bold">/api/coupons</span> und ziehe den Rabatt von der Summe ab.
+        </p>
+        <p>
+          <span class="bul">●</span> <span class="bold">Update</span>(src/checkout/CouponField.tsx)
+          {'\n'} <span class="dim">⎿</span> Updated{' '}
+          <span class="bold">src/checkout/CouponField.tsx</span> with <span class="bold">9</span>{' '}
+          additions and <span class="bold">2</span> removals{'\n'} <span class="dim">15</span>{' '}
+          <span class="del">- const ok = code.length &gt; 0</span>
+          {'\n'} <span class="dim">15</span>{' '}
+          <span class="add">+ const result = await validateCoupon(code.trim(), subtotal)</span>
+          {'\n'} <span class="dim">16</span>{' '}
+          <span class="add">+ if (!result.ok) return setError(result.reason)</span>
+        </p>
+        <p>
+          <span class="bul">●</span> <span class="bold">Bash</span>(pnpm test coupons){'\n'}{' '}
+          <span class="dim">⎿</span> <span class="add">✓</span> test/coupons.test.ts (4 tests) 38ms
+        </p>
+        <p>
+          <span class="work">✳ Schreibe Tests für abgelaufene Codes…</span>{' '}
+          <span class="dim">(2m 14s · ↓ 4.1k tokens)</span>
+          {'\n'}
+          <span class="cursor"></span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
