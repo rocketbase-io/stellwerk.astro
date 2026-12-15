@@ -74,6 +74,7 @@
   --stage-bg: #111829;
   --stage-frame: #27324a;
   --stage-frame-line: #3a4866;
+  --stage-texture: 0.12;
   /* Szene bei Nacht: Gleise gedämpft, Scheinwerfer an */
   --scene-rail: #7f97b5;
   --scene-rail-shade: #5d7593;
@@ -137,6 +138,7 @@
   --stage-bg: #b8c4d4;
   --stage-frame: #ffffff;
   --stage-frame-line: #a3b1c4;
+  --stage-texture: 0.8;
   --scene-rail: #a9b6c8;
   --scene-rail-shade: #8f9db2;
   --scene-sleeper-top: #cdd6e2;
@@ -201,6 +203,7 @@
     --stage-bg: #b8c4d4;
     --stage-frame: #ffffff;
     --stage-frame-line: #a3b1c4;
+    --stage-texture: 0.8;
     --scene-rail: #a9b6c8;
     --scene-rail-shade: #8f9db2;
     --scene-sleeper-top: #cdd6e2;
