@@ -16,7 +16,7 @@ export interface SiteConfig {
   /** Quellcode von Stellwerk */
   repo: {
     url: string;
-    /** Anzeige, z. B. "phiaal/stellwerk" */
+    /** Anzeige, z. B. "rocketbase-io/stellwerk" */
     label: string;
   };
   socialLinks: string[];
@@ -60,8 +60,8 @@ const siteConfig: SiteConfig = {
   },
   // TODO: endgültige Adresse des Repositorys eintragen. Alle Links der Seite lesen sie von hier.
   repo: {
-    url: 'https://github.com/phiaal/stellwerk',
-    label: 'phiaal/stellwerk',
+    url: 'https://github.com/rocketbase-io/stellwerk',
+    label: 'rocketbase-io/stellwerk',
   },
   socialLinks: [],
   verification: {

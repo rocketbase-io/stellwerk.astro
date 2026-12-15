@@ -1,6 +1,6 @@
 # Stellwerk-Website
 
-Landingpage für [Stellwerk](https://github.com/phiaal/stellwerk), ein Open-Source-Terminal für Claude Code. Jeder Tab zeigt, ob eine Session arbeitet, fertig ist oder auf dich wartet. Die Seite stellt Idee und Funktionen vor und verlinkt das Repository.
+Landingpage für [Stellwerk](https://github.com/rocketbase-io/stellwerk), ein Open-Source-Terminal für Claude Code. Jeder Tab zeigt, ob eine Session arbeitet, fertig ist oder auf dich wartet. Die Seite stellt Idee und Funktionen vor und verlinkt das Repository.
 
 Aufbau wie bei timebench.io und campaignbench.io: Astro 7, Tailwind v4, TypeScript, statisch auf Netlify. Die Seite läuft unter `https://stellwerkide.app`, so steht es auch als Vorgabe in `astro.config.mjs`.
 

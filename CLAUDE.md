@@ -4,7 +4,7 @@ Website für Stellwerk, das Open-Source-Terminal für Claude Code. Astro 7, Tail
 
 ## Produkt und Quelle
 
-- Die App lebt noch unter dem alten Namen **pitstop** in `/Users/marten/Development/github/pitstop` (Remote `phiaal/pitstop`). Auf der Website heißt sie überall **Stellwerk**.
+- Die App lebt noch unter dem alten Namen **pitstop** in `/Users/marten/Development/github/pitstop` (Remote `phiaal/pitstop`). Das Repository zieht als `rocketbase-io/stellwerk` zu rocketbase um. Auf der Website heißt sie überall **Stellwerk**.
 - Funktionen stehen in der README und `PLAN.md` dort. **Nur behaupten, was es gibt.** Getestet ist nur macOS mit Apple Silicon; Linux und Windows sind vorbereitet, aber ungetestet.
 - Stellwerk ist Open Source. Die Seite stellt Projekt und Idee vor und führt zu GitHub. Es gibt bewusst keine Warteliste, keinen Newsletter und keine Formulare.
 - Die Adresse des Repositorys steht nur in `src/config/site.config.ts` (`repo`). Alle Links lesen sie von dort.
