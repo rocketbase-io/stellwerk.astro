@@ -478,6 +478,17 @@ section {
   backdrop-filter: blur(8px);
   box-shadow: 0 20px 40px -24px rgb(15 27 33 / 0.5);
 }
+/* Die Tafel erscheint erst mit der Szene (Scene.astro nimmt .is-loading weg) */
+.tv-plate {
+  transition:
+    opacity 1.2s ease 0.5s,
+    translate 1.2s ease 0.5s;
+}
+.tv:has(.scene.is-loading) .tv-plate {
+  opacity: 0;
+  translate: 0 16px;
+  transition: none;
+}
 .tv-plate h1 {
   font-size: clamp(34px, 4.2vw, 62px);
   margin: 14px 0 0;
