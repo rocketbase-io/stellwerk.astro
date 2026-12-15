@@ -26,9 +26,10 @@ Die CI liegt in `brand/` (Übersicht `brand/ci/index.html` und `stellwerk-ci.pdf
 - Signalfarben nur für Status: Grün `#3ee06b` läuft / fertig, Gelb `#ffc531` Rückfrage wartet, Rot `#ff4b4b` Fehler / blockiert, Aus `#3a4866`. Auf hellem Grund die dunklen Töne `#12924a`, `#a86a00`, `#d92d2d`. Nie als Dekoration oder für Buttons.
 - Linienfarben für Projekte: Violett, Pink, Türkis, Koralle, Indigo, Silber.
 - Schriften: Barlow Semi Condensed 700 für Überschriften und die Wortmarke, 600 in Versalien für Rubriken (`.eyebrow`); Inter für Text; JetBrains Mono für Code und alles aus dem Terminal.
-- Hell und dunkel. Ohne Wahl gilt die Systemeinstellung, der Schalter speichert in `localStorage.theme`. Ausschnitte der App und der Shell-Kasten tragen `.theme-dark` und bleiben dunkel.
+- Hell und dunkel. Ohne Wahl gilt die Systemeinstellung, der Schalter speichert in `localStorage.theme`. App-Fenster und Ausschnitte folgen dem Seiten-Theme (die App bekommt ein helles Theme); nur der Shell-Kasten trägt `.theme-dark` und bleibt dunkel.
 - Die App zeigt „wartet“ noch blau, die CI sieht Gelb vor. Texte nennen deshalb keine Statusfarbe, bis die App umgestellt ist.
 - Icons kommen aus `brand/logo/` per `pnpm scene:sync`: das reduzierte Icon als Bildmarke, `favicon.svg` mit allen Lampen, `favicon-green|yellow|red.svg` als Status (404 nutzt Rot).
+- Szene: Gleisfarben und Grund je Theme über Tokens (`--scene-*`), die CSS-Regeln am Ende von `stellwerk.css` überschreiben die Farben aus dem SVG. Scheinwerfer setzt `Scene.astro` zur Laufzeit an Loks und Straßenfahrzeuge (Stirnseite aus der Sprite-Kontur), sichtbar nur dunkel.
 - Leuchteffekte sparsam: kein Glow um Text und Buttons, kein Raster im Hintergrund.
 - Bildsprache Stellwerk/Bahn (Signal, Gleis, Fahrdienstleiter) sparsam einsetzen; sie erklärt die Idee, sie ersetzt keine Funktion.
 - Bei 375 px darf die Seite nicht horizontal scrollen. Das App-Fenster zeigt mobil nur die Seitenleiste.
