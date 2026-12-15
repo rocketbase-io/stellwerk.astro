@@ -1,0 +1,32 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Seite nicht gefunden"
+  description="Diese Seite gibt es bei Stellwerk nicht."
+  noindex
+>
+  <header class="hero" style="min-height:60vh;display:flex;align-items:center">
+    <div class="wrap" style="max-width:720px">
+      <span class="eyebrow">
+        <span class="lamp conflict" style="position:static;display:inline-block"></span>404
+      </span>
+      <h1 style="margin-top:18px">Dieses Gleis endet hier.</h1>
+      <p class="lead" style="margin-top:18px">
+        Die Seite gibt es nicht oder nicht mehr.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
+        <a class="btn" href="/">
+          Zur Startseite
+        </a>
+      </div>
+    </div>
+  </header>
+</SiteLayout>
+
+<script>
+  import { track } from '@/lib/track';
+  // Zeigt in Plausible, welche Adressen ins Leere führen und woher die Leute kamen.
+  track('404', { pfad: location.pathname, von: document.referrer || 'direkt' });
+</script>
