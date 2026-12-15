@@ -20,10 +20,16 @@ Website für Stellwerk, das Open-Source-Terminal für Claude Code. Astro 7, Tail
 
 ## Gestaltung
 
-- Hell und dunkel. Dunkel nimmt die Farben aus der `theme.css` der App, hell ist eine eigene Palette (beide in `primitives.css`). Ohne Wahl gilt die Systemeinstellung, der Schalter speichert in `localStorage.theme`. Ausschnitte der App tragen `.theme-dark` und bleiben immer dunkel, weil es die App nur dunkel gibt.
+Die CI liegt in `brand/` (Übersicht `brand/ci/index.html` und `stellwerk-ci.pdf`, Icons, Szene). Ihre Werte stehen für die Website oben in `src/styles/tokens/primitives.css`. Änderungen an Icons oder Szene erst in `brand/`, dann `pnpm scene:sync`; die erzeugten Dateien in `src/` und `public/` nicht von Hand ändern.
+
+- Farben: Papier `#f4f9fc` als heller Grund, Nacht `#18203a` als dunkler, Tinte `#131b2d` für Text und Konturen, Schiefer `#27324a` für Flächen. Gleisblau `#3f79d6` ist die Primärfarbe für Buttons und Links, Himmel `#84d7f7` die Markenfarbe (Icon, Szene, Akzenttext auf dunklem Grund).
+- Signalfarben nur für Status: Grün `#3ee06b` läuft / fertig, Gelb `#ffc531` Rückfrage wartet, Rot `#ff4b4b` Fehler / blockiert, Aus `#3a4866`. Auf hellem Grund die dunklen Töne `#12924a`, `#a86a00`, `#d92d2d`. Nie als Dekoration oder für Buttons.
+- Linienfarben für Projekte: Violett, Pink, Türkis, Koralle, Indigo, Silber.
+- Schriften: Barlow Semi Condensed 700 für Überschriften und die Wortmarke, 600 in Versalien für Rubriken (`.eyebrow`); Inter für Text; JetBrains Mono für Code und alles aus dem Terminal.
+- Hell und dunkel. Ohne Wahl gilt die Systemeinstellung, der Schalter speichert in `localStorage.theme`. Ausschnitte der App und der Shell-Kasten tragen `.theme-dark` und bleiben dunkel.
+- Die App zeigt „wartet“ noch blau, die CI sieht Gelb vor. Texte nennen deshalb keine Statusfarbe, bis die App umgestellt ist.
+- Icons kommen aus `brand/logo/` per `pnpm scene:sync`: das reduzierte Icon als Bildmarke, `favicon.svg` mit allen Lampen, `favicon-green|yellow|red.svg` als Status (404 nutzt Rot).
 - Leuchteffekte sparsam: kein Glow um Text und Buttons, kein Raster im Hintergrund.
-- Die Signalfarben haben feste Bedeutung: Grün = arbeitet / fertig, Blau = wartet auf dich, Rot = Konflikt, Bernstein = Warnung. Primäraktionen sind Signalgrün.
-- Schriften: Space Grotesk für Text und Überschriften, JetBrains Mono für alles, was aus dem Terminal kommt.
 - Bildsprache Stellwerk/Bahn (Signal, Gleis, Fahrdienstleiter) sparsam einsetzen; sie erklärt die Idee, sie ersetzt keine Funktion.
 - Bei 375 px darf die Seite nicht horizontal scrollen. Das App-Fenster zeigt mobil nur die Seitenleiste.
 
