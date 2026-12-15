@@ -369,9 +369,8 @@ section {
    stehen; --p (0 bis 1, aus dem Skript in Home.astro) klappt den Rahmen weg. */
 .stage {
   --p: 0;
-  --fit: 1;
-  --fold: clamp(0, calc(var(--p) / 0.5), 1);
-  --show: clamp(0, calc((var(--p) - 0.45) / 0.4), 1);
+  --fold: clamp(0, calc(var(--p) / 0.45), 1);
+  --show: clamp(0, calc((var(--p) - 0.3) / 0.4), 1);
   position: relative;
 }
 .stage-pin {
@@ -420,15 +419,19 @@ section {
   margin-top: 22px;
 }
 .stage-ide {
-  margin-top: 56px;
+  width: min(92vw, 1600px);
+  margin: 40px auto 0;
 }
-.stage-ide .lead {
+.intro {
+  padding: 48px 0 32px;
+}
+.intro .lead {
   margin: 0;
 }
-.stage-win {
-  margin-top: 28px;
-}
 @media (min-width: 760px) {
+  .stage-ide {
+    width: 80vw;
+  }
   .tv {
     width: 80vw;
     height: 80vh;
@@ -463,29 +466,45 @@ section {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  perspective: 2000px;
   overflow: hidden;
 }
 .stage.is-live .tv,
 .stage.is-live .stage-ide {
   grid-area: 1 / 1;
 }
-.stage.is-live .tv {
+.stage.is-live .tv,
+.stage.is-live .stage-ide {
+  width: 80vw;
   height: min(80vh, calc(100svh - 64px - 48px));
-  transform: translateY(calc(var(--fold) * 6vh)) rotateX(calc(var(--fold) * 88deg));
-  opacity: calc(1 - var(--fold) * var(--fold));
+}
+/* Der Rahmen kippt nach hinten und blendet aus, bevor er flach liegt
+   (flach wäre er nur noch eine Linie). */
+.stage.is-live .tv {
+  transform: perspective(2000px) translateY(calc(var(--fold) * -2vh))
+    rotateX(calc(var(--fold) * 55deg)) scale(calc(1 - var(--fold) * 0.12));
+  opacity: calc(1 - var(--fold));
 }
 .stage.is-live .tv-plate {
   opacity: calc(1 - var(--fold) * 2.5);
 }
 .stage.is-live .stage-ide {
   margin: 0;
-  width: 100%;
   opacity: var(--show);
-  transform: translateY(calc((1 - var(--show)) * 80px))
-    scale(calc((0.94 + var(--show) * 0.06) * var(--fit)));
+  transform: translateY(calc((1 - var(--show)) * 60px)) scale(calc(0.92 + var(--show) * 0.08));
   pointer-events: none;
   visibility: hidden;
+}
+.stage.is-live .stage-ide .win {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.stage.is-live .stage-ide .win-body {
+  flex: 1;
+  min-height: 0;
+}
+.stage.is-live .stage-ide .side {
+  overflow: hidden;
 }
 .stage.is-live.ide-vis .stage-ide {
   visibility: visible;
@@ -499,9 +518,6 @@ section {
 }
 .stage.is-live.ide-on .tv {
   pointer-events: none;
-}
-.stage.is-live .stage-win {
-  margin-top: 22px;
 }
 
 .facts {
@@ -658,13 +674,6 @@ section {
 .lamp.busy {
   background: var(--signal);
   box-shadow: 0 0 0 3px rgb(var(--signal-rgb) / 0.18);
-}
-.lamp.busy::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 99px;
-  border: 2px solid var(--signal);
   animation: ping 1.6s ease-out infinite;
 }
 .lamp.done {
@@ -682,18 +691,18 @@ section {
   background: transparent;
   border: 1.5px solid var(--text-faint);
 }
+/* Puls als Schatten statt als skalierter Ring: transform auf einem Pseudo-Element
+   wurde im bewegten Hero-Fenster zu einer Linie über die ganze Breite. */
 @keyframes ping {
   from {
-    opacity: 0.8;
-    transform: scale(0.5);
+    box-shadow: 0 0 0 0 rgb(var(--signal-rgb) / 0.55);
   }
   to {
-    opacity: 0;
-    transform: scale(1.6);
+    box-shadow: 0 0 0 7px rgb(var(--signal-rgb) / 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lamp.busy::after {
+  .lamp.busy {
     animation: none;
   }
 }

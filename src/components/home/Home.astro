@@ -78,27 +78,28 @@ const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> 
               <GitHubIcon />
               {t.hero.ctaSource}
             </a>
-            <a class="btn btn-ghost" href="#features">
+            <a class="btn btn-ghost" href="#app" data-to-ide>
               {t.hero.ctaExcerpts}
             </a>
           </div>
         </div>
       </div>
-      <div class="stage-ide" data-ide>
-        <div class="wrap">
-          <p class="lead">{t.hero.lead}</p>
-          <div class="facts">
-            {t.hero.facts.map((fact) => (
-              <span>{fact}</span>
-            ))}
-          </div>
-          <div class="stage-win">
-            <AppWindow lang={lang} />
-          </div>
-        </div>
+      <div class="stage-ide" id="app" data-ide>
+        <AppWindow lang={lang} />
       </div>
     </div>
   </header>
+
+  <section class="intro">
+    <div class="wrap">
+      <p class="lead">{t.hero.lead}</p>
+      <div class="facts">
+        {t.hero.facts.map((fact) => (
+          <span>{fact}</span>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <script>
     // Fortschritt p (0 bis 1) über die Scrollstrecke der Bühne als --p setzen; CSS macht den Rest.
@@ -120,30 +121,24 @@ const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> 
         stage.style.setProperty('--p', p.toFixed(4));
         // Unsichtbares ganz ausblenden: spart Rendern und vermeidet Artefakte im 3D-Kontext.
         stage.classList.toggle('plate-off', p > 0.2);
-        stage.classList.toggle('ide-vis', p > 0.45);
-        stage.classList.toggle('ide-on', p > 0.7);
-        stage.classList.toggle('tv-off', p > 0.97);
-      };
-      // Fenster samt Text so weit verkleinern, dass es in die Bühne passt.
-      const ide = stage.querySelector<HTMLElement>('[data-ide]');
-      const fit = () => {
-        const pin = stage.firstElementChild as HTMLElement;
-        if (!ide) return;
-        const f = Math.min(1, (pin.offsetHeight - 24) / ide.offsetHeight);
-        stage.style.setProperty('--fit', f.toFixed(3));
+        stage.classList.toggle('ide-vis', p > 0.3);
+        stage.classList.toggle('ide-on', p > 0.6);
+        stage.classList.toggle('tv-off', p > 0.5);
       };
       const schedule = () => {
         if (!frame) frame = requestAnimationFrame(update);
       };
       addEventListener('scroll', schedule, { passive: true });
-      addEventListener('resize', () => {
-        fit();
-        schedule();
-      });
-      fit();
+      addEventListener('resize', schedule);
       update();
-      // Nach dem Laden der Schriften stimmt die Höhe erst genau.
-      document.fonts?.ready.then(fit);
+
+      // „Ausschnitte ansehen“: bis ans Ende der Bühne scrollen, der Rahmen klappt dabei um.
+      document.querySelector('[data-to-ide]')?.addEventListener('click', (event) => {
+        event.preventDefault();
+        const pin = stage.firstElementChild as HTMLElement;
+        const top = stage.getBoundingClientRect().top + scrollY;
+        scrollTo({ top: top + stage.offsetHeight - pin.offsetHeight, behavior: 'smooth' });
+      });
     }
   </script>
 
