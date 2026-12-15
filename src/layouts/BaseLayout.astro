@@ -47,7 +47,20 @@ if (extraSchemas) schemas.push(...(Array.isArray(extraSchemas) ? extraSchemas : 
     <link rel="icon" type="image/svg+xml" href={siteConfig.branding.favicon.svg} />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content={siteConfig.branding.colors.themeColor} />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content={siteConfig.branding.colors.themeColor}
+    />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f9fb" />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {
+        // ohne Speicher gilt die Systemeinstellung
+      }
+    </script>
 
     <SEO
       title={title}

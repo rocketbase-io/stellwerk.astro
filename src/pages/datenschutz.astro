@@ -83,6 +83,12 @@ const plausible = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_ID);
         Diese Website setzt keine Cookies. Schriften werden von unserem eigenen Server ausgeliefert;
         dabei wird keine Verbindung zu Google Fonts oder anderen Drittanbietern aufgebaut.
       </p>
+      <p>
+        Wenn Sie über den Schalter in der Navigation zwischen heller und dunkler Darstellung
+        wechseln, speichert Ihr Browser diese Wahl im lokalen Speicher (localStorage) unter dem
+        Schlüssel „theme“. Der Eintrag verlässt Ihr Gerät nicht und wird nicht an uns übertragen.
+        Sie können ihn jederzeit über die Einstellungen Ihres Browsers löschen.
+      </p>
       {plausible ? (
         <>
           <h3>Plausible Analytics</h3>
