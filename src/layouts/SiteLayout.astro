@@ -6,20 +6,26 @@ import BaseLayout from './BaseLayout.astro';
 import SiteNav from '@/components/site/SiteNav.astro';
 import SiteFooter from '@/components/site/SiteFooter.astro';
 import type { Thing, WithContext } from 'schema-dts';
+import type { Lang } from '@/i18n/ui';
 
 interface Props {
+  lang: Lang;
   title?: string;
   description?: string;
   noindex?: boolean;
   includeOrgSchema?: boolean;
   extraSchemas?: WithContext<Thing> | WithContext<Thing>[];
+  /** Dieselbe Seite in allen Sprachen, für hreflang und den Sprachumschalter. */
+  alternates?: Array<{ lang: Lang; href: string }>;
+  /** Nur auf der englischen Startseite: deutsche Browser nach /de/ schicken. */
+  langRedirect?: boolean;
 }
 
 const props = Astro.props;
 ---
 
 <BaseLayout {...props}>
-  <SiteNav slot="header" />
+  <SiteNav slot="header" lang={props.lang} alternates={props.alternates} />
   <slot />
-  <SiteFooter slot="footer" />
+  <SiteFooter slot="footer" lang={props.lang} />
 </BaseLayout>

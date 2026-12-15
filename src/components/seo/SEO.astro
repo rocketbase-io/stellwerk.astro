@@ -16,6 +16,7 @@ interface Props {
   };
   noindex?: boolean;
   nofollow?: boolean;
+  lang?: string;
 }
 
 const {
@@ -26,6 +27,7 @@ const {
   article,
   noindex = false,
   nofollow = false,
+  lang,
 } = Astro.props;
 
 const pageTitle = title ? `${title} - ${siteConfig.name}` : siteConfig.name;
@@ -77,7 +79,7 @@ const localeMap: Record<string, string> = {
   pl: 'pl_PL',
   sv: 'sv_SE',
 };
-const rawLocale = Astro.currentLocale || 'en_US';
+const rawLocale = lang || Astro.currentLocale || 'en_US';
 const locale =
   rawLocale.includes('_') || rawLocale.includes('-')
     ? rawLocale.replace('-', '_')

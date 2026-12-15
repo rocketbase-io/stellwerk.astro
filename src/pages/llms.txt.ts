@@ -8,17 +8,18 @@ export const GET: APIRoute = ({ site }) => {
 
 > ${siteConfig.description}
 
-Stellwerk ist eine Desktop-App (Electron, React, xterm.js) für macOS mit Apple Silicon. Tabs stehen links untereinander und sind in Projektgruppen sortiert, eine pro Projektordner. Für jede Claude-Code-Session zeigt der Tab den Status (arbeitet, wartet auf Freigabe, fertig), Session-Name, Branch und Kontextgröße. Weitere Funktionen: Warnung, wenn zwei Sessions einer Gruppe dieselbe nicht committete Datei ändern; Nachrichten und Absprachen zwischen Sessions; 5h- und Wochenlimit als Balken; Benachrichtigungen; Fortsetzen der Sessions nach einem Neustart per \`claude --resume\`; Editor (Monaco) je Projekt; Zeiterfassung aus den Sessions. Erkennt außerdem Codex, Gemini CLI, Aider und opencode.
+Stellwerk is a desktop app (Electron, React, xterm.js) for macOS on Apple Silicon. Tabs sit vertically on the left, sorted into project groups, one per project folder. For every Claude Code session, the tab shows its status (working, waiting for approval, done), session name, branch and context size. More features: a warning when two sessions in a group change the same uncommitted file; messages and agreements between sessions; the 5-hour and weekly limit as bars; notifications; resuming sessions after a restart via \`claude --resume\`; an editor (Monaco) per project; time tracking from the sessions. It also recognises Codex, Gemini CLI, Aider and opencode.
 
-Stellwerk liest nur lokale Dateien von Claude Code (~/.claude.json, ~/.claude/sessions, ~/.claude/projects) und hat keinen eigenen Server. Linux und Windows sind vorbereitet, aber ungetestet.
+Stellwerk reads only local Claude Code files (~/.claude.json, ~/.claude/sessions, ~/.claude/projects) and has no server of its own. Linux and Windows are prepared but untested.
 
-Status: Open Source, früher Stand. Quellcode: ${siteConfig.repo.url}
+Status: open source, early stage. Source code: ${siteConfig.repo.url}
 
-## Seiten
+## Pages
 
-- [Startseite](${base}/): Idee, Funktionen, Datenquellen, Mitmachen
+- [Home (English)](${base}/): idea, features, data sources, contributing
+- [Startseite (Deutsch)](${base}/de/): the same page in German
 
-## Rechtliches
+## Legal (German only)
 
 - [Impressum](${base}/impressum/)
 - [Datenschutz](${base}/datenschutz/)

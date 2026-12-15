@@ -46,7 +46,7 @@ const env = import.meta.env;
 const siteConfig: SiteConfig = {
   name: 'Stellwerk',
   description:
-    'Stellwerk ist ein Open-Source-Terminal für Claude Code. Vertikale Tabs zeigen, ob eine Session arbeitet, fertig ist oder auf dich wartet, dazu Branch, Tokens und Limits.',
+    'Stellwerk is an open-source terminal for Claude Code. Vertical tabs show whether a session is working, done or waiting for you, along with branch, tokens and limits.',
   url: env.SITE_URL || 'https://stellwerkide.app',
   author: 'rocketbase.io software productions GmbH',
   email: 'info@rocketbase.io',

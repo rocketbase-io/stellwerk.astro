@@ -12,6 +12,7 @@ const plausible = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_ID);
 ---
 
 <SiteLayout
+  lang="de"
   title="Datenschutz"
   description="Datenschutzerklärung der Stellwerk-Website: welche Daten beim Besuch verarbeitet werden."
   noindex
@@ -84,10 +85,12 @@ const plausible = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_ID);
         dabei wird keine Verbindung zu Google Fonts oder anderen Drittanbietern aufgebaut.
       </p>
       <p>
-        Wenn Sie über den Schalter in der Navigation zwischen heller und dunkler Darstellung
-        wechseln, speichert Ihr Browser diese Wahl im lokalen Speicher (localStorage) unter dem
-        Schlüssel „theme“. Der Eintrag verlässt Ihr Gerät nicht und wird nicht an uns übertragen.
-        Sie können ihn jederzeit über die Einstellungen Ihres Browsers löschen.
+        Wenn Sie über die Schalter in der Navigation zwischen heller und dunkler Darstellung oder
+        zwischen Deutsch und Englisch wechseln, speichert Ihr Browser diese Wahl im lokalen Speicher
+        (localStorage) unter den Schlüsseln „theme“ und „lang“. Die Einträge verlassen Ihr Gerät
+        nicht und werden nicht an uns übertragen. Sie können sie jederzeit über die Einstellungen
+        Ihres Browsers löschen. Ohne gespeicherte Wahl richtet sich die Sprache nach der
+        Spracheinstellung Ihres Browsers.
       </p>
       {plausible ? (
         <>

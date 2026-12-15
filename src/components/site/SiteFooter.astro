@@ -1,7 +1,13 @@
 ---
 import Logo from './Logo.astro';
 import siteConfig from '@/config/site.config';
-import { footerColumns } from '@/data/navigation';
+import { ui, footerColumns, homePath, type Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
 const year = new Date().getFullYear();
 ---
 
@@ -9,15 +15,14 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a href="/" aria-label="Stellwerk Startseite">
+        <a href={homePath(lang)} aria-label={t.homeLabel}>
           <Logo />
         </a>
         <p class="muted" style="max-width:30em;margin:12px 0 0">
-          Ein Terminal für Claude Code, das jede Session im Blick behält. Quelloffen, läuft lokal
-          auf deinem Mac.
+          {t.footerText}
         </p>
       </div>
-      {footerColumns.map((col) => (
+      {footerColumns(lang).map((col) => (
         <div>
           <h5>{col.title}</h5>
           <ul>

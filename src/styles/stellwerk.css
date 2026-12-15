@@ -115,8 +115,38 @@ a {
   background: var(--night-600);
   color: var(--text-strong);
 }
-.nav-cta {
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-left: auto;
+}
+@media (max-width: 559px) {
+  .nav .wrap {
+    gap: 8px;
+  }
+  .nav-gh-label {
+    display: none;
+  }
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-soft);
+  text-decoration: none;
+}
+.lang-switch:hover {
+  color: var(--text-strong);
+  border-color: var(--line-strong);
 }
 .theme-toggle {
   display: inline-flex;

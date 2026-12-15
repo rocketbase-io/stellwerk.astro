@@ -1,0 +1,359 @@
+---
+/**
+ * Startseite in einer Sprache. Texte in src/i18n/home.ts, eingebunden von
+ * src/pages/index.astro (en) und src/pages/de/index.astro (de).
+ */
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import AppWindow from '@/components/visuals/AppWindow.astro';
+import GitHubIcon from '@/components/site/GitHubIcon.astro';
+import siteConfig from '@/config/site.config';
+import { createSoftwareSchema } from '@/lib/schema';
+import { home } from '@/i18n/home';
+import { LANGS, homePath, type Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = home[lang];
+const v = t.viz;
+const f = t.features.items;
+const repo = siteConfig.repo;
+
+const alternates = LANGS.map((l) => ({ lang: l, href: homePath(l) }));
+
+// Zeiterfassung-Ausschnitt: Tage × Blöcke (Start/Dauer in Stunden), Planung schraffiert
+const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> = [
+  [
+    { s: 0.2, d: 0.8, c: 'var(--wait)', plan: true },
+    { s: 1.0, d: 2.2, c: 'var(--wait)' },
+  ],
+  [
+    { s: 0.5, d: 1.6, c: 'var(--signal)' },
+    { s: 2.4, d: 1.4, c: 'var(--amber)' },
+  ],
+  [
+    { s: 0, d: 0.6, c: 'var(--signal)', plan: true },
+    { s: 0.6, d: 2.6, c: 'var(--signal)' },
+  ],
+  [
+    { s: 1.2, d: 1.0, c: 'var(--magenta)', plan: true },
+    { s: 2.2, d: 1.6, c: 'var(--magenta)' },
+  ],
+  [{ s: 0.3, d: 1.2, c: 'var(--amber)' }],
+];
+---
+
+<SiteLayout
+  lang={lang}
+  title={t.title}
+  description={t.description}
+  alternates={alternates}
+  langRedirect={lang === 'en'}
+  includeOrgSchema
+  extraSchemas={createSoftwareSchema({
+    description: t.description,
+    url: new URL(homePath(lang), siteConfig.url).toString(),
+    lang,
+  })}
+>
+  <!-- Hero -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <span class="dot"></span>
+          {t.hero.eyebrow}
+        </span>
+        <h1>
+          {t.hero.h1} <span class="hl">{t.hero.h1Accent}</span>
+        </h1>
+        <p class="lead">{t.hero.lead}</p>
+        <div class="hero-actions">
+          <a class="btn" href={repo.url} data-github="hero">
+            <GitHubIcon />
+            {t.hero.ctaSource}
+          </a>
+          <a class="btn btn-ghost" href="#features">
+            {t.hero.ctaExcerpts}
+          </a>
+        </div>
+        <div class="facts">
+          {t.hero.facts.map((fact) => (
+            <span>{fact}</span>
+          ))}
+        </div>
+      </div>
+      <div class="hero-stage">
+        <AppWindow lang={lang} />
+      </div>
+    </div>
+  </header>
+
+  <!-- Idee -->
+  <section id="idea" class="ruled">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">{t.idea.eyebrow}</span>
+        <h2 style="margin:14px 0 20px">{t.idea.h2}</h2>
+        <p class="lead">{t.idea.lead}</p>
+        <p class="muted" set:html={t.idea.p1} />
+        <p class="muted">{t.idea.p2}</p>
+      </div>
+      <div class="signals">
+        {t.idea.signals.map((s) => (
+          <div class="sig">
+            <span class="head">
+              <span class:list={['lamp', s.lamp]} />
+            </span>
+            <div>
+              <strong>{s.title}</strong>
+              <span>{s.text}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Funktionen -->
+  <section id="features" class="ruled">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">{t.features.eyebrow}</span>
+        <h2>{t.features.h2}</h2>
+        <p class="lead">{t.features.lead}</p>
+      </div>
+
+      <div class="features">
+        <article class="feat">
+          <div class="viz theme-dark" aria-hidden="true">
+            <div class="mini-tab on">
+              <span class="lamp busy"></span>
+              <div class="l1">
+                <span style="color:var(--orange)">✳</span>
+                {v.tabCheckout}
+              </div>
+              <div class="l2">
+                <span>⎇ feature/checkout</span>
+                <span class="tok">86k</span>
+              </div>
+            </div>
+            <div class="mini-tab">
+              <span class="lamp wait"></span>
+              <div class="l1">
+                <span style="color:var(--orange)">✳</span>
+                {v.tabWebhooks}
+              </div>
+              <div class="l2">
+                <span style="color:var(--wait)">{v.approval}</span>
+                <span class="tok">54k</span>
+              </div>
+            </div>
+          </div>
+          <div class="txt">
+            <h3>{f.tabs.h3}</h3>
+            <p>{f.tabs.p}</p>
+          </div>
+        </article>
+
+        <article class="feat">
+          <div class="viz theme-dark" aria-hidden="true">
+            <div class="conflict">
+              <b>{v.conflict}</b> · <span class="file">src/checkout/CouponField.tsx</span>
+              <br />
+              {v.alsoChangedBy}{' '}
+              <b style="color:var(--text-strong);font-weight:400">{v.tabWebhooks}</b>
+            </div>
+            <div class="agree">
+              <b>{v.agreement}</b>
+              {v.agreementText}
+            </div>
+          </div>
+          <div class="txt">
+            <h3>{f.agree.h3}</h3>
+            <p>{f.agree.p}</p>
+          </div>
+        </article>
+
+        <article class="feat">
+          <div class="viz theme-dark" aria-hidden="true">
+            <div class="limits" style="padding:0;font-size:12px">
+              <div class="who">
+                <span>Claude · Max</span>
+                <span>{v.ago1}</span>
+              </div>
+              <div class="bar">
+                <span>5h</span>
+                <span class="track">
+                  <span class="fill" style="--v:38%"></span>
+                </span>
+                <span>38 %</span>
+                <span class="r">2 h 14</span>
+              </div>
+              <div class="bar">
+                <span>{v.week}</span>
+                <span class="track">
+                  <span class="fill" style="--v:74%;--c:var(--amber)"></span>
+                </span>
+                <span>74 %</span>
+                <span class="r">{v.days[0]} 18:45</span>
+              </div>
+            </div>
+          </div>
+          <div class="txt">
+            <h3>{f.limits.h3}</h3>
+            <p>{f.limits.p}</p>
+          </div>
+        </article>
+
+        <article class="feat">
+          <div class="viz theme-dark" aria-hidden="true">
+            <div class="toast ask">
+              <span class="lamp wait"></span>
+              <div>
+                <strong>{v.asks}</strong>
+                <small>{v.allow}</small>
+              </div>
+            </div>
+            <div class="toast ok">
+              <span class="lamp busy"></span>
+              <div>
+                <strong>{v.finished}</strong>
+                <small>api · feature/rate-limit</small>
+              </div>
+            </div>
+          </div>
+          <div class="txt">
+            <h3>{f.notify.h3}</h3>
+            <p>{f.notify.p}</p>
+          </div>
+        </article>
+
+        <article class="feat">
+          <div class="viz theme-dark" aria-hidden="true">
+            <div class="week">
+              {v.days.map((d) => (
+                <span class="d">{d}</span>
+              ))}
+              {blocks.map((day) => (
+                <div class="col">
+                  {day.map((b) => (
+                    <span
+                      class:list={['blk', { plan: b.plan }]}
+                      style={`--c:${b.c};top:${b.s * 32}px;height:${b.d * 32}px`}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+            <div class="legend">
+              <span>
+                <i class="plan"></i>
+                {v.planning}
+              </span>
+              <span>
+                <i></i>
+                {v.implementation}
+              </span>
+            </div>
+          </div>
+          <div class="txt">
+            <h3>{f.time.h3}</h3>
+            <p>{f.time.p}</p>
+          </div>
+        </article>
+
+        <article class="feat">
+          <div class="viz theme-dark" aria-hidden="true">
+            <div class="resume">
+              <div class="rh">
+                <span>{v.resume}</span>
+                <span>6</span>
+              </div>
+              <div class="rr">
+                <span>{v.resumeRows[0]}</span>
+                <span>{v.ago2h}</span>
+              </div>
+              <div class="rr">
+                <span>{v.resumeRows[1]}</span>
+                <span>{v.yesterday}</span>
+              </div>
+              <div class="cmd">$ claude --resume 4f2a…</div>
+            </div>
+          </div>
+          <div class="txt">
+            <h3>{f.resume.h3}</h3>
+            <p>{f.resume.p}</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="more-feats">
+        {t.features.more.map((m) => (
+          <div>
+            <strong set:html={m.title} />
+            <span set:html={m.html} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Daten -->
+  <section id="data" class="ruled">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">{t.data.eyebrow}</span>
+        <h2 style="margin:14px 0 20px">{t.data.h2}</h2>
+        <p class="lead">{t.data.lead}</p>
+        <p class="muted">{t.data.p}</p>
+      </div>
+      <div>
+        <div class="sources">
+          {t.data.sources.map((s) => (
+            <div class="row">
+              <span>{s.label}</span>
+              <code set:html={s.path} />
+            </div>
+          ))}
+        </div>
+        <div class="note">
+          <p set:html={t.data.note1} />
+          <p set:html={t.data.note2} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Source -->
+  <section id="open-source" class="band">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">
+          <span class="dot"></span>
+          {t.oss.eyebrow}
+        </span>
+        <h2 style="margin:14px 0 20px">{t.oss.h2}</h2>
+        <p class="lead">{t.oss.lead}</p>
+        <p class="muted">{t.oss.p}</p>
+        <div class="hero-actions">
+          <a class="btn" href={repo.url} data-github="band">
+            <GitHubIcon />
+            {t.oss.ctaRepo}
+          </a>
+          <a class="btn btn-ghost" href={`${repo.url}/issues`} data-github="issues">
+            {t.oss.ctaIssues}
+          </a>
+        </div>
+      </div>
+      <div class="shell-box theme-dark">
+        <div class="sb-head">{t.oss.shellHead}</div>
+        <pre><span class="p">$ </span>git clone {repo.url}.git
+<span class="p">$ </span>cd {repo.label.split('/')[1]}
+<span class="p">$ </span>pnpm install   <span class="c">{t.oss.shellInstall}</span>
+<span class="p">$ </span>pnpm dev       <span class="c">{t.oss.shellDev}</span></pre>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

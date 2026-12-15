@@ -1,0 +1,291 @@
+/**
+ * Texte der Startseite. Felder mit HTML werden mit set:html ausgegeben; dort nur
+ * <code>, <kbd>, <b> und Entities verwenden, nie Eingaben von außen.
+ */
+import type { Lang } from './ui';
+
+export const home = {
+  en: {
+    title: 'The terminal for Claude Code',
+    description:
+      'Stellwerk is an open-source terminal for Claude Code. Every tab shows whether Claude is working, done or waiting for you, along with branch, tokens and limits.',
+    hero: {
+      eyebrow: 'Open source · for Claude Code',
+      h1: 'Four sessions, three projects.',
+      h1Accent: 'One Stellwerk.',
+      lead: 'Stellwerk is a terminal with vertical tabs. Each tab shows whether Claude is working, finished or waiting for your approval, plus the branch, context size and how much of your 5-hour limit is left.',
+      ctaSource: 'Source on GitHub',
+      ctaExcerpts: 'See it in action',
+      facts: ['macOS, Apple Silicon', 'reads local files only', 'Electron · React · xterm.js'],
+    },
+    idea: {
+      eyebrow: 'The idea',
+      h2: 'Every track gets a signal.',
+      lead: 'With Claude Code, one task rarely runs alone. One session builds the checkout, the second writes webhooks, the third catches up on the API docs. In a regular terminal, all three tabs are called “claude”.',
+      p1: 'So you click through them to find out who is waiting on you. A <b>Stellwerk</b> is the German word for a railway signal box, and it solves the same problem for trains: from one desk, the signaller sees every track and every signal. Stellwerk gives each tab such a signal and keeps together what belongs to one project.',
+      p2: 'It also borrows the first rule of every signal box: two trains never share a track. When two sessions in a group edit the same uncommitted file, Stellwerk names the file and the session before one overwrites the other’s work.',
+      signals: [
+        {
+          lamp: 'busy',
+          title: 'Working',
+          text: 'Claude is writing code, running tests or reading files.',
+        },
+        {
+          lamp: 'wait',
+          title: 'Waiting for you',
+          text: 'An approval or a question is pending. The tab stays blue until you answer.',
+        },
+        {
+          lamp: 'done',
+          title: 'Done',
+          text: 'The answer is in, the session is free for the next task.',
+        },
+        {
+          lamp: 'conflict',
+          title: 'Conflict',
+          text: 'Two sessions in a group have changed the same uncommitted file.',
+        },
+      ],
+    },
+    features: {
+      eyebrow: 'Excerpts',
+      h2: 'What Stellwerk does today.',
+      lead: 'Everything here works in the current build. The examples come from a demo project called “webshop”.',
+      items: {
+        tabs: {
+          h3: 'Claude at a glance',
+          p: 'Each tab carries the session name, branch and context size. Group headers count how many sessions are working or waiting.',
+        },
+        agree: {
+          h3: 'Sessions coordinate',
+          p: 'Sessions in a group know about each other. Messages between them and the agreements they reach appear in the header above the terminal.',
+        },
+        limits: {
+          h3: 'Limits in view',
+          p: 'At the bottom of the sidebar: your 5-hour and weekly limit as bars with reset times, updated after every Claude reply. The bar turns yellow at 70 % and red at 90 %.',
+        },
+        notify: {
+          h3: 'Notifications',
+          p: 'Green when Claude is done, blue when it needs an approval. Clicking the toast takes you straight to the session.',
+        },
+        time: {
+          h3: 'Time tracking',
+          p: 'Claude sessions turn into work blocks on a weekly calendar, split into planning and implementation, with the ticket or branch as the topic.',
+        },
+        resume: {
+          h3: 'Sessions survive restarts',
+          p: 'When you quit, Stellwerk remembers each tab’s session and resumes it on the next launch. Closed sessions go into a drawer with search.',
+        },
+      },
+      more: [
+        {
+          title: 'Project groups',
+          html: 'One group per project folder, sorted by drag &amp; drop. Collapsed, it still shows who is working and who is waiting.',
+        },
+        {
+          title: 'An editor per project',
+          html: '<kbd>⌘E</kbd> switches to Monaco with a file tree, git markers and a diff against <code>HEAD</code>.',
+        },
+        {
+          title: 'Drop in images',
+          html: 'Dragging files into the terminal inserts their paths. Claude Code then attaches images straight to the prompt.',
+        },
+        {
+          title: 'Beyond Claude',
+          html: 'Also recognises Codex, Gemini CLI, Aider and opencode. Without an AI tool, you still get a fast WebGL terminal.',
+        },
+      ],
+    },
+    data: {
+      eyebrow: 'Your data',
+      h2: 'Stellwerk only reads along.',
+      lead: 'Everything Stellwerk shows comes from files Claude Code already keeps on your machine. Stellwerk itself has no account and no server.',
+      p: 'Claude’s files are undocumented and can change with any update. That is why all the reading happens in one place in the code and copes with missing fields. If you want to check what happens, it is all in the repository.',
+      sources: [
+        { label: 'Account, plan, limits', path: '~/.claude.json' },
+        { label: 'Status and name of a session', path: '~/.claude/sessions/&lt;pid&gt;.json' },
+        { label: 'Tokens, titles, messages, edits', path: '~/.claude/projects/*/&lt;id&gt;.jsonl' },
+        { label: 'Time blocks', path: 'the same transcripts, Stellwerk tabs only' },
+      ],
+      note1:
+        'Stellwerk writes two entries to <code>~/.claude/settings.json</code>: a status line, so limits are current after every reply, and a hook that tells sessions in a group about each other. An existing status line keeps running. You can switch both off in the menu.',
+      note2:
+        'Claude writes the titles and descriptions of time blocks itself (<code>claude -p --model haiku</code>, without tools and without a saved session). This runs on your Claude account like any other prompt, and you can switch it off as well.',
+    },
+    oss: {
+      eyebrow: 'Open source',
+      h2: 'The code is open. Build with us.',
+      lead: 'Stellwerk is built with Claude Code, for Claude Code. It is developed and tested on macOS with Apple Silicon; builds for Linux and Windows are prepared but not yet tested.',
+      p: 'Missing a signal, or want to get it running on Linux? Open an issue or send a pull request.',
+      ctaRepo: 'Open repository',
+      ctaIssues: 'Issues',
+      shellHead: 'Run it locally',
+      shellInstall: '# builds node-pty for Electron',
+      shellDev: '# app with hot reload',
+    },
+    viz: {
+      approval: '? approval',
+      conflict: 'Conflict',
+      alsoChangedBy: 'also changed by',
+      agreement: 'Agreement:',
+      agreementText: 'Webhooks leaves CouponField alone, Checkout takes the file.',
+      ago1: '1 min ago',
+      week: 'Week',
+      asks: 'Payment webhooks asks',
+      allow: 'Allow Bash(stripe listen --forward-to …)?',
+      finished: 'Update OpenAPI is done',
+      days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+      planning: 'Planning',
+      implementation: 'Implementation',
+      resume: '↻ Resume',
+      ago2h: '2 h ago',
+      yesterday: 'yesterday',
+      resumeRows: ['Secure the coupon API', 'Rate limiting /orders'],
+      tabCheckout: 'Checkout: coupon codes',
+      tabWebhooks: 'Payment webhooks',
+    },
+  },
+  de: {
+    title: 'Das Terminal für Claude Code',
+    description:
+      'Stellwerk ist ein Open-Source-Terminal für Claude Code. Jeder Tab zeigt, ob Claude arbeitet, fertig ist oder auf dich wartet, dazu Branch, Tokens und Limits.',
+    hero: {
+      eyebrow: 'Open Source · für Claude Code',
+      h1: 'Vier Sessions, drei Projekte.',
+      h1Accent: 'Ein Stellwerk.',
+      lead: 'Stellwerk ist ein Terminal mit vertikalen Tabs. Jeder Tab zeigt, ob Claude gerade arbeitet, fertig ist oder auf deine Freigabe wartet, dazu Branch, Kontextgröße und wie viel von deinem 5h-Limit übrig ist.',
+      ctaSource: 'Quellcode auf GitHub',
+      ctaExcerpts: 'Ausschnitte ansehen',
+      facts: ['macOS, Apple Silicon', 'liest nur lokale Dateien', 'Electron · React · xterm.js'],
+    },
+    idea: {
+      eyebrow: 'Die Idee',
+      h2: 'Jedes Gleis bekommt ein Signal.',
+      lead: 'Mit Claude Code läuft selten nur eine Sache. Eine Session baut den Checkout, die zweite schreibt Webhooks, die dritte bringt die API-Doku nach. Im normalen Terminal heißen alle drei Tabs „claude“.',
+      p1: 'Also klickst du reihum, um zu sehen, wo jemand auf dich wartet. Ein Stellwerk löst dasselbe Problem für die Bahn: Von einem Platz aus sieht der Fahrdienstleiter jedes Gleis und jedes Signal. Stellwerk gibt jedem Tab so ein Signal und hält zusammen, was zu einem Projekt gehört.',
+      p2: 'Dazu kommt die wichtigste Regel jedes Stellwerks: zwei Züge nie auf dasselbe Gleis. Ändern zwei Sessions einer Gruppe dieselbe Datei, die noch nicht committet ist, nennt Stellwerk Datei und Session, bevor sie sich gegenseitig die Arbeit überschreiben.',
+      signals: [
+        {
+          lamp: 'busy',
+          title: 'Arbeitet',
+          text: 'Claude schreibt gerade Code, führt Tests aus oder liest Dateien.',
+        },
+        {
+          lamp: 'wait',
+          title: 'Wartet auf dich',
+          text: 'Eine Freigabe oder Rückfrage steht an. Der Tab bleibt blau, bis du antwortest.',
+        },
+        {
+          lamp: 'done',
+          title: 'Fertig',
+          text: 'Die Antwort ist da, die Session ist frei für den nächsten Auftrag.',
+        },
+        {
+          lamp: 'conflict',
+          title: 'Konflikt',
+          text: 'Zwei Sessions einer Gruppe haben dieselbe offene Datei geändert.',
+        },
+      ],
+    },
+    features: {
+      eyebrow: 'Ausschnitte',
+      h2: 'Was Stellwerk heute schon kann.',
+      lead: 'Alles hier läuft im aktuellen Stand. Die Beispiele stammen aus einem Demo-Projekt namens „webshop“.',
+      items: {
+        tabs: {
+          h3: 'Claude im Blick',
+          p: 'Jeder Tab trägt Session-Name, Branch und Kontextgröße. Die Gruppenköpfe zählen mit, wie viele Sessions arbeiten oder warten.',
+        },
+        agree: {
+          h3: 'Sessions stimmen sich ab',
+          p: 'Sessions einer Gruppe wissen voneinander. Nachrichten zwischen ihnen und getroffene Absprachen stehen in der Kopfzeile über dem Terminal.',
+        },
+        limits: {
+          h3: 'Limits auf einen Blick',
+          p: 'Unten in der Seitenleiste: 5h- und Wochenlimit als Balken mit Reset-Zeit, nach jeder Claude-Antwort aktualisiert. Ab 70 % wird der Balken gelb, ab 90 % rot.',
+        },
+        notify: {
+          h3: 'Benachrichtigungen',
+          p: 'Grün, wenn Claude fertig ist, blau, wenn es eine Freigabe braucht. Ein Klick auf den Toast springt direkt in die Session.',
+        },
+        time: {
+          h3: 'Zeiterfassung',
+          p: 'Aus den Claude-Sessions entstehen Arbeitsblöcke im Wochenkalender, getrennt nach Planung und Umsetzung, mit Ticket oder Branch als Thema.',
+        },
+        resume: {
+          h3: 'Sessions überleben Neustarts',
+          p: 'Beim Beenden merkt sich Stellwerk die Session jedes Tabs und setzt sie beim nächsten Start fort. Geschlossene Sessions liegen in einer Schublade mit Suche.',
+        },
+      },
+      more: [
+        {
+          title: 'Projektgruppen',
+          html: 'Eine Gruppe pro Projektordner, per Drag &amp; Drop sortiert. Eingeklappt zeigt sie, wer arbeitet und wer wartet.',
+        },
+        {
+          title: 'Editor je Projekt',
+          html: '<kbd>⌘E</kbd> wechselt zu Monaco mit Dateibaum, Git-Markierungen und Diff gegen <code>HEAD</code>.',
+        },
+        {
+          title: 'Bilder per Drag &amp; Drop',
+          html: 'Dateien ins Terminal ziehen fügt ihre Pfade ein. Claude Code hängt Bilder dann direkt an den Prompt.',
+        },
+        {
+          title: 'Nicht nur Claude',
+          html: 'Erkennt auch Codex, Gemini CLI, Aider und opencode. Ohne KI-Tool bleibt ein schnelles Terminal mit WebGL.',
+        },
+      ],
+    },
+    data: {
+      eyebrow: 'Deine Daten',
+      h2: 'Stellwerk liest nur mit.',
+      lead: 'Alles, was Stellwerk anzeigt, stammt aus den Dateien, die Claude Code ohnehin auf deinem Rechner ablegt. Stellwerk selbst hat kein Konto und keinen Server.',
+      p: 'Claudes Dateien sind nicht dokumentiert und können sich mit jedem Update ändern. Deshalb steckt das Lesen an genau einer Stelle im Code und verträgt fehlende Felder. Wer nachsehen will, was passiert: Es ist alles im Repository.',
+      sources: [
+        { label: 'Konto, Plan, Limits', path: '~/.claude.json' },
+        { label: 'Status und Name einer Session', path: '~/.claude/sessions/&lt;pid&gt;.json' },
+        {
+          label: 'Tokens, Titel, Nachrichten, Edits',
+          path: '~/.claude/projects/*/&lt;id&gt;.jsonl',
+        },
+        { label: 'Zeitblöcke', path: 'dieselben Transcripts, nur aus Stellwerk-Tabs' },
+      ],
+      note1:
+        'Zwei Einträge schreibt Stellwerk in <code>~/.claude/settings.json</code>: eine Statusline, damit die Limits nach jeder Antwort aktuell sind, und einen Hook, der Sessions einer Gruppe voneinander erzählt. Eine vorhandene Statusline läuft weiter. Beides lässt sich im Menü abschalten.',
+      note2:
+        'Titel und Beschreibung der Zeitblöcke schreibt Claude selbst (<code>claude -p --model haiku</code>, ohne Tools und ohne gespeicherte Session). Das läuft über dein Claude-Konto wie jeder andere Prompt und lässt sich ebenfalls abschalten.',
+    },
+    oss: {
+      eyebrow: 'Open Source',
+      h2: 'Der Code liegt offen. Bau mit.',
+      lead: 'Stellwerk ist gebaut mit Claude Code, für Claude Code. Entwickelt und getestet auf macOS mit Apple Silicon; Builds für Linux und Windows sind vorbereitet, aber noch ungetestet.',
+      p: 'Dir fehlt ein Signal, oder du willst es unter Linux zum Laufen bringen? Schreib ein Issue oder schick einen Pull Request.',
+      ctaRepo: 'Repository öffnen',
+      ctaIssues: 'Issues',
+      shellHead: 'Lokal starten',
+      shellInstall: '# baut node-pty für Electron',
+      shellDev: '# App mit Hot Reload',
+    },
+    viz: {
+      approval: '? Freigabe',
+      conflict: 'Konflikt',
+      alsoChangedBy: 'auch geändert von',
+      agreement: 'Absprache:',
+      agreementText: 'Webhooks fasst CouponField nicht an, Checkout übernimmt die Datei.',
+      ago1: 'vor 1 min',
+      week: 'Woche',
+      asks: 'Zahlungs-Webhooks fragt nach',
+      allow: 'Bash(stripe listen --forward-to …) freigeben?',
+      finished: 'OpenAPI aktualisieren ist fertig',
+      days: ['Mo', 'Di', 'Mi', 'Do', 'Fr'],
+      planning: 'Planung',
+      implementation: 'Umsetzung',
+      resume: '↻ Wiederaufnehmen',
+      ago2h: 'vor 2 h',
+      yesterday: 'gestern',
+      resumeRows: ['Gutschein-API absichern', 'Rate-Limiting /orders'],
+      tabCheckout: 'Checkout: Gutscheincodes',
+      tabWebhooks: 'Zahlungs-Webhooks',
+    },
+  },
+} satisfies Record<Lang, unknown>;

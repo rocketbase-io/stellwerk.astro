@@ -8,14 +8,14 @@ import type {
 } from 'schema-dts';
 import siteConfig from '@/config/site.config';
 
-export function createWebsiteSchema(): WithContext<WebSite> {
+export function createWebsiteSchema(lang = 'en'): WithContext<WebSite> {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
-    inLanguage: 'de',
+    inLanguage: lang,
   };
 }
 
@@ -47,6 +47,7 @@ export function createSoftwareSchema(
     name?: string;
     description?: string;
     url?: string;
+    lang?: string;
   } = {}
 ): WithContext<SoftwareApplication> {
   return {
@@ -57,7 +58,7 @@ export function createSoftwareSchema(
     url: params.url ?? siteConfig.url,
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'macOS',
-    inLanguage: 'de',
+    inLanguage: params.lang ?? 'en',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
     sameAs: siteConfig.repo.url,

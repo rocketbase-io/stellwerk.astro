@@ -3,8 +3,9 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
 ---
 
 <SiteLayout
-  title="Seite nicht gefunden"
-  description="Diese Seite gibt es bei Stellwerk nicht."
+  lang="en"
+  title="Page not found"
+  description="This page does not exist on Stellwerk."
   noindex
 >
   <header class="hero" style="min-height:60vh;display:flex;align-items:center">
@@ -12,12 +13,18 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
       <span class="eyebrow">
         <span class="lamp conflict" style="position:static;display:inline-block"></span>404
       </span>
-      <h1 style="margin-top:18px">Dieses Gleis endet hier.</h1>
+      <h1 style="margin-top:18px">This track ends here.</h1>
       <p class="lead" style="margin-top:18px">
-        Die Seite gibt es nicht oder nicht mehr.
+        The page does not exist, or no longer does.
+      </p>
+      <p class="muted" lang="de">
+        Dieses Gleis endet hier. Die Seite gibt es nicht oder nicht mehr.
       </p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
         <a class="btn" href="/">
+          Back to the start
+        </a>
+        <a class="btn btn-ghost" href="/de/" lang="de">
           Zur Startseite
         </a>
       </div>

@@ -2,52 +2,70 @@
 import Logo from './Logo.astro';
 import GitHubIcon from './GitHubIcon.astro';
 import siteConfig from '@/config/site.config';
-import { mainLinks } from '@/data/navigation';
+import { ui, mainLinks, homePath, type Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+  alternates?: Array<{ lang: Lang; href: string }>;
+}
+const { lang, alternates } = Astro.props;
+const t = ui[lang];
+const links = mainLinks(lang);
+// Gegenstück in der anderen Sprache; ohne Übersetzung der Seite deren Startseite.
+const otherLang: Lang = lang === 'en' ? 'de' : 'en';
+const otherHref = alternates?.find((a) => a.lang === otherLang)?.href ?? homePath(otherLang);
 ---
 
-<nav class="nav" aria-label="Hauptnavigation">
+<nav class="nav" aria-label={t.navLabel}>
   <div class="wrap">
-    <a href="/" aria-label="Stellwerk Startseite">
+    <a href={homePath(lang)} aria-label={t.homeLabel}>
       <Logo />
     </a>
     <div class="nav-links">
-      {mainLinks.map((l) => (
+      {links.map((l) => (
         <a href={l.href}>{l.label}</a>
       ))}
     </div>
-    <button
-      class="theme-toggle nav-cta"
-      type="button"
-      aria-label="Hell oder dunkel"
-      data-theme-toggle
-    >
-      <svg class="moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-        <path
-          d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linejoin="round"
-        ></path>
-      </svg>
-      <svg class="sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-        <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
-        <path
-          d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-        ></path>
-      </svg>
-    </button>
-    <a class="btn btn-sm" href={siteConfig.repo.url} data-github="nav">
-      <GitHubIcon size={15} />
-      GitHub
-    </a>
+    <div class="nav-tools">
+      <a
+        class="lang-switch"
+        href={otherHref}
+        hreflang={otherLang}
+        lang={otherLang}
+        aria-label={t.langSwitch}
+        data-lang-switch={otherLang}
+      >
+        {t.langSwitchShort}
+      </a>
+      <button class="theme-toggle" type="button" aria-label={t.themeToggle} data-theme-toggle>
+        <svg class="moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+        <svg class="sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+          <path
+            d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          ></path>
+        </svg>
+      </button>
+      <a class="btn btn-sm" href={siteConfig.repo.url} aria-label="GitHub" data-github="nav">
+        <GitHubIcon size={15} />
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+    </div>
     <button
       class="nav-burger"
       type="button"
-      aria-label="Menü"
+      aria-label={t.menu}
       aria-expanded="false"
       data-nav-toggle
     >
@@ -57,7 +75,7 @@ import { mainLinks } from '@/data/navigation';
     </button>
   </div>
   <div class="nav-mobile" data-nav-menu>
-    {mainLinks.map((l) => (
+    {links.map((l) => (
       <a href={l.href}>{l.label}</a>
     ))}
   </div>
@@ -90,6 +108,17 @@ import { mainLinks } from '@/data/navigation';
       // Ohne Speicher gilt die Wahl nur bis zum Neuladen.
     }
   });
+
+  // Eine Wahl im Sprachumschalter merken; sie hat Vorrang vor der Browsersprache.
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((a) =>
+    a.addEventListener('click', () => {
+      try {
+        localStorage.setItem('lang', a.dataset.langSwitch ?? '');
+      } catch {
+        // ohne Speicher entscheidet beim nächsten Besuch wieder der Browser
+      }
+    })
+  );
 
   // Klicks auf GitHub-Links zählen, mit der Stelle auf der Seite.
   document

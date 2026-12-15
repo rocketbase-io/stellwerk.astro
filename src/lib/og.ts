@@ -86,7 +86,7 @@ export async function generateOGImage({
       <div
         style="display: flex; color: #8fb79a; font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;"
       >
-        ${eyebrow ?? 'Open Source · für Claude Code'}
+        ${eyebrow ?? 'Open source · for Claude Code'}
       </div>
       <div style="display: flex; flex-direction: column; gap: 22px;">
         <div

@@ -5,15 +5,15 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   output: 'static',
 
-  // Domain steht noch nicht fest; SITE_URL in Netlify setzen, sobald sie da ist.
   site: process.env.SITE_URL || 'https://stellwerkide.app',
 
   // Kanonische URL-Form ist MIT Trailing Slash (Canonicals und Sitemap).
   trailingSlash: 'always',
 
+  // Englisch unter /, Deutsch unter /de/. Impressum und Datenschutz gibt es nur auf Deutsch.
   i18n: {
-    defaultLocale: 'de',
-    locales: ['de'],
+    defaultLocale: 'en',
+    locales: ['en', 'de'],
     routing: {
       prefixDefaultLocale: false,
     },
@@ -22,8 +22,9 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: {
-        defaultLocale: 'de',
+        defaultLocale: 'en',
         locales: {
+          en: 'en',
           de: 'de',
         },
       },
