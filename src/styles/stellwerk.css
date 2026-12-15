@@ -384,7 +384,7 @@ section {
   isolation: isolate;
   --p: 0;
   --fold: clamp(0, calc(var(--p) / 0.45), 1);
-  --show: clamp(0, calc((var(--p) - 0.3) / 0.4), 1);
+  --show: clamp(0, calc((var(--p) - 0.45) / 0.45), 1);
   position: relative;
 }
 /* Isometrisches Raster wie der Boden der Szene, damit die Fläche nicht leer wirkt */
@@ -501,22 +501,16 @@ section {
   width: 80vw;
   height: min(80vh, calc(100svh - 64px - 48px));
 }
-/* Der Rahmen kippt nach hinten und bleibt dabei deckend (sonst scheint das Raster der
-   Bühne durch). Das App-Fenster legt sich deckend davor, danach wird er ausgeblendet. */
+/* Umklappen wie eine Fallblattanzeige: der Rahmen dreht sich um seine Mittelachse nach
+   hinten bis auf die Kante, dann dreht sich das App-Fenster von der anderen Seite herein.
+   Beide bleiben dabei deckend. */
 .stage.is-live .tv {
-  transform: perspective(2000px) translateY(calc(var(--fold) * -2vh))
-    rotateX(calc(var(--fold) * 55deg)) scale(calc(1 - var(--fold) * 0.12));
-}
-.stage.is-live .tv-plate {
-  opacity: calc(1 - var(--fold) * 2.5);
+  transform-origin: 50% 50%;
+  transform: perspective(2400px) rotateX(calc(var(--fold) * 90deg));
 }
 .stage.is-live .stage-ide {
   margin: 0;
-  /* Die Fläche ist nie durchsichtig (sonst scheinen Raster und Rahmen durch): sie schiebt
-     sich deckend von unten ins Bild, danach blendet der Inhalt ein. */
-  --reveal: min(1, calc(var(--show) * 2.5));
-  clip-path: inset(calc((1 - var(--reveal)) * 100%) 0 0 0 round 12px);
-  transform: translateY(calc((1 - var(--show)) * 60px)) scale(calc(0.92 + var(--show) * 0.08));
+  transform: perspective(2400px) rotateX(calc((1 - var(--show)) * -90deg));
   pointer-events: none;
   visibility: hidden;
 }
@@ -524,9 +518,6 @@ section {
   height: 100%;
   display: flex;
   flex-direction: column;
-}
-.stage.is-live .stage-ide .win > * {
-  opacity: var(--show);
 }
 .stage.is-live .stage-ide .win-body {
   flex: 1;
@@ -538,7 +529,6 @@ section {
 .stage.is-live.ide-vis .stage-ide {
   visibility: visible;
 }
-.stage.is-live.plate-off .tv-plate,
 .stage.is-live.tv-off .tv {
   visibility: hidden;
 }
