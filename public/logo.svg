@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Bildmarke Stellwerk: Signalschirm mit drei Lampen, oben frei (grün), darunter wartet (blau). -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#121914" stroke="#2a3a2f" stroke-width="2"/>
+  <rect x="20" y="9" width="24" height="46" rx="12" fill="#0b0e0c" stroke="#2a3a2f" stroke-width="2"/>
+  <circle cx="32" cy="21" r="10" fill="#7dff9b" opacity="0.22"/>
+  <circle cx="32" cy="21" r="6.5" fill="#7dff9b"/>
+  <circle cx="32" cy="34" r="5.5" fill="#6cb6ff" opacity="0.9"/>
+  <circle cx="32" cy="46" r="5.5" fill="#2b3d31"/>
+</svg>
