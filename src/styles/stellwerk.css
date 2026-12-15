@@ -81,7 +81,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--night) 85%, transparent);
+  background: color-mix(in srgb, var(--night) 96%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -380,6 +380,7 @@ section {
    Szene und Fenster untereinander. Mit .is-live bleibt die Bühne beim Scrollen
    stehen; --p (0 bis 1, aus dem Skript in Home.astro) klappt den Rahmen weg. */
 .stage {
+  background: var(--stage-bg);
   --p: 0;
   --fold: clamp(0, calc(var(--p) / 0.45), 1);
   --show: clamp(0, calc((var(--p) - 0.3) / 0.4), 1);
@@ -395,8 +396,8 @@ section {
   margin: 0 auto;
   padding: 10px;
   border-radius: 22px;
-  background: var(--night-700);
-  border: 1px solid var(--line-strong);
+  background: var(--stage-frame);
+  border: 1px solid var(--stage-frame-line);
   box-shadow: 0 40px 80px -40px rgb(15 27 33 / 0.45);
   transform-origin: 50% 100%;
 }

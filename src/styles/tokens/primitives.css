@@ -70,6 +70,10 @@
   --magenta: var(--violet);
 
   --scene-bg: #0b1020;
+  /* Bühne im Hero: Grund und Rahmen um Szene und App-Fenster */
+  --stage-bg: #111829;
+  --stage-frame: #27324a;
+  --stage-frame-line: #3a4866;
   /* Szene bei Nacht: Gleise gedämpft, Scheinwerfer an */
   --scene-rail: #7f97b5;
   --scene-rail-shade: #5d7593;
@@ -130,6 +134,9 @@
   --magenta: var(--violet);
 
   --scene-bg: #e8eff4;
+  --stage-bg: #b8c4d4;
+  --stage-frame: #ffffff;
+  --stage-frame-line: #a3b1c4;
   --scene-rail: #a9b6c8;
   --scene-rail-shade: #8f9db2;
   --scene-sleeper-top: #cdd6e2;
@@ -191,6 +198,9 @@
     --magenta: var(--violet);
 
     --scene-bg: #e8eff4;
+    --stage-bg: #b8c4d4;
+    --stage-frame: #ffffff;
+    --stage-frame-line: #a3b1c4;
     --scene-rail: #a9b6c8;
     --scene-rail-shade: #8f9db2;
     --scene-sleeper-top: #cdd6e2;
