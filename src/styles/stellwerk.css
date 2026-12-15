@@ -513,7 +513,8 @@ section {
 }
 .stage.is-live .stage-ide {
   margin: 0;
-  opacity: var(--show);
+  /* Fläche schnell deckend, damit das Raster nie durchscheint; der Inhalt blendet danach ein */
+  opacity: min(1, calc(var(--show) * 5));
   transform: translateY(calc((1 - var(--show)) * 60px)) scale(calc(0.92 + var(--show) * 0.08));
   pointer-events: none;
   visibility: hidden;
@@ -522,6 +523,9 @@ section {
   height: 100%;
   display: flex;
   flex-direction: column;
+}
+.stage.is-live .stage-ide .win > * {
+  opacity: var(--show);
 }
 .stage.is-live .stage-ide .win-body {
   flex: 1;
