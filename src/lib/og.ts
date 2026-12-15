@@ -46,9 +46,12 @@ function decodeEntities<T>(node: T): T {
 
 function loadFont(filename: string): ArrayBuffer {
   if (!fontCache.has(filename)) {
+    const buf = readFileSync(resolve(process.cwd(), 'public/fonts', filename));
+    // Nur den Ausschnitt dieser Datei weitergeben: buf.buffer kann ein größerer, geteilter
+    // Speicherblock sein, und satori läse dann fremde Bytes ("Unsupported OpenType signature").
     fontCache.set(
       filename,
-      readFileSync(resolve(process.cwd(), 'public/fonts', filename)).buffer as ArrayBuffer
+      buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer
     );
   }
   return fontCache.get(filename)!;
