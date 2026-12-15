@@ -70,6 +70,19 @@
   --magenta: var(--violet);
 
   --scene-bg: #0b1020;
+  /* Szene bei Nacht: Gleise gedämpft, Scheinwerfer an */
+  --scene-rail: #7f97b5;
+  --scene-rail-shade: #5d7593;
+  --scene-sleeper-top: #3b5684;
+  --scene-sleeper-side: #2e4672;
+  --scene-sleeper: #27406d;
+  --headlight: 1;
+  --scene-road-a: #2b3242;
+  --scene-road-b: #343c4e;
+  --scene-crossing-a: #3a4356;
+  --scene-crossing-b: #2c3446;
+  --scene-road-line: #8691a6;
+  --scene-tree: brightness(0.55) saturate(0.75);
   --shadow-color: 0 0 0;
 }
 
@@ -117,6 +130,18 @@
   --magenta: var(--violet);
 
   --scene-bg: #84d7f7;
+  --scene-rail: #d2f0f6;
+  --scene-rail-shade: #9fc9e2;
+  --scene-sleeper-top: #a5d2f6;
+  --scene-sleeper-side: #6aaae8;
+  --scene-sleeper: #3f79d6;
+  --headlight: 0;
+  --scene-road-a: #6fc3f0;
+  --scene-road-b: #93d6f6;
+  --scene-crossing-a: #a9dcf8;
+  --scene-crossing-b: #6db8ee;
+  --scene-road-line: #e6f6fc;
+  --scene-tree: none;
   --shadow-color: 19 27 45;
 }
 
@@ -166,6 +191,18 @@
     --magenta: var(--violet);
 
     --scene-bg: #84d7f7;
+    --scene-rail: #d2f0f6;
+    --scene-rail-shade: #9fc9e2;
+    --scene-sleeper-top: #a5d2f6;
+    --scene-sleeper-side: #6aaae8;
+    --scene-sleeper: #3f79d6;
+    --headlight: 0;
+    --scene-road-a: #6fc3f0;
+    --scene-road-b: #93d6f6;
+    --scene-crossing-a: #a9dcf8;
+    --scene-crossing-b: #6db8ee;
+    --scene-road-line: #e6f6fc;
+    --scene-tree: none;
     --shadow-color: 19 27 45;
   }
 }

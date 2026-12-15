@@ -674,7 +674,7 @@ section {
 .lamp.busy {
   background: var(--signal);
   box-shadow: 0 0 0 3px rgb(var(--signal-rgb) / 0.18);
-  animation: ping 1.6s ease-out infinite;
+  animation: lamp-pulse 1.6s ease-out infinite;
 }
 .lamp.done {
   background: var(--signal-dim);
@@ -693,7 +693,7 @@ section {
 }
 /* Puls als Schatten statt als skalierter Ring: transform auf einem Pseudo-Element
    wurde im bewegten Hero-Fenster zu einer Linie über die ganze Breite. */
-@keyframes ping {
+@keyframes lamp-pulse {
   from {
     box-shadow: 0 0 0 0 rgb(var(--signal-rgb) / 0.55);
   }
@@ -1412,4 +1412,46 @@ section {
 }
 .legal a {
   color: var(--accent-text);
+}
+
+/* ---------- Szene: Gleisfarben je Theme, Scheinwerfer ----------
+   Die Farben stehen als Attribute im SVG aus brand/scene; CSS überschreibt sie,
+   damit der Export unverändert bleiben kann. */
+#stellwerk use[stroke='#d2f0f6'] {
+  stroke: var(--scene-rail);
+}
+#stellwerk use[stroke='#9fc9e2'] {
+  stroke: var(--scene-rail-shade);
+}
+#stellwerk use[stroke='#a5d2f6'] {
+  stroke: var(--scene-sleeper-top);
+}
+#stellwerk use[stroke='#6aaae8'] {
+  stroke: var(--scene-sleeper-side);
+}
+#stellwerk use[stroke='#3f79d6'] {
+  stroke: var(--scene-sleeper);
+}
+#stellwerk #rd stop:first-child {
+  stop-color: var(--scene-road-a);
+}
+#stellwerk #rd stop:last-child {
+  stop-color: var(--scene-road-b);
+}
+#stellwerk #lc stop:first-child {
+  stop-color: var(--scene-crossing-a);
+}
+#stellwerk #lc stop:last-child {
+  stop-color: var(--scene-crossing-b);
+}
+#stellwerk path[stroke='#e6f6fc'] {
+  stroke: var(--scene-road-line);
+}
+#stellwerk image.tree {
+  filter: var(--scene-tree);
+}
+#stellwerk .headlight {
+  opacity: var(--headlight);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
 }

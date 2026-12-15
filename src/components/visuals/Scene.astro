@@ -20,8 +20,174 @@ const markup = svg
 <div class="scene" data-scene set:html={markup} />
 
 <script>
-  // Signale, Züge und Autos laufen per CSS (scene.css). Außer Sicht hält .scene-paused sie an.
   const scene = document.querySelector<HTMLElement>('[data-scene]');
+  const svg = scene?.querySelector('svg');
+
+  /*
+   * Scheinwerfer für fahrende Züge und Straßenfahrzeuge, sichtbar nur im dunklen Modus
+   * (--headlight). Zur Laufzeit gesetzt, damit ein neuer Export der Szene aus brand/scene
+   * nichts überschreibt. Die Stirnseite wird aus der Kontur des Sprites gelesen: die
+   * vorderste deckende Pixelspalte in Fahrtrichtung. Von dort fällt ein Lichtkegel entlang
+   * der Gleisachse auf den Boden. Er sitzt in der Gruppe des Fahrzeugs und fährt mit.
+   */
+  const NS = 'http://www.w3.org/2000/svg';
+  const DOWN_LEFT = [-0.866, 0.5];
+  const UP_RIGHT = [0.866, -0.5];
+  const ACROSS = [0.866, 0.5];
+
+  type Front = { x: number; top: number; bottom: number };
+  const fronts = new Map<string, Promise<Front | null>>();
+
+  // Vorderste deckende Spalte eines Sprites (links oder rechts), in Pixeln des Bildes,
+  // als Anteil von Breite und Höhe.
+  function readFront(src: string, fromLeft: boolean): Promise<Front | null> {
+    const key = `${src}|${fromLeft}`;
+    if (!fronts.has(key)) {
+      fronts.set(
+        key,
+        new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const { naturalWidth: w, naturalHeight: h } = img;
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            if (!ctx) return resolve(null);
+            ctx.drawImage(img, 0, 0);
+            const data = ctx.getImageData(0, 0, w, h).data;
+            const band = Math.max(2, Math.round(w * 0.03));
+            for (let i = 0; i < w; i++) {
+              const col = fromLeft ? i : w - 1 - i;
+              let top = -1;
+              for (let y = 0; y < h; y++)
+                if (data[(y * w + col) * 4 + 3] > 128) {
+                  top = y;
+                  break;
+                }
+              if (top < 0) continue;
+              // Höhe der Stirnseite über ein schmales Band neben der vordersten Spalte
+              let bottom = top;
+              let bandTop = top;
+              for (let c = 0; c < band; c++) {
+                const cc = fromLeft ? col + c : col - c;
+                for (let y = 0; y < h; y++) {
+                  if (data[(y * w + cc) * 4 + 3] > 128) {
+                    bandTop = Math.min(bandTop, y);
+                    bottom = Math.max(bottom, y);
+                  }
+                }
+              }
+              return resolve({ x: col / w, top: bandTop / h, bottom: bottom / h });
+            }
+            resolve(null);
+          };
+          img.onerror = () => resolve(null);
+          img.src = src;
+        })
+      );
+    }
+    return fronts.get(key)!;
+  }
+
+  function gradient(
+    defs: SVGDefsElement,
+    id: string,
+    x1: string,
+    y1: string,
+    x2: string,
+    y2: string
+  ) {
+    const g = document.createElementNS(NS, 'linearGradient');
+    g.id = id;
+    Object.entries({ x1, y1, x2, y2 }).forEach(([k, v]) => g.setAttribute(k, v));
+    g.innerHTML =
+      '<stop offset="0" stop-color="#fff3c4" stop-opacity="0.7"/>' +
+      '<stop offset="0.5" stop-color="#ffe9a3" stop-opacity="0.2"/>' +
+      '<stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/>';
+    defs.append(g);
+  }
+
+  async function addHeadlight(
+    group: SVGGElement,
+    image: SVGImageElement,
+    dir: number[],
+    size: { length: number; spread: number; lamp: number; width: number }
+  ) {
+    const href = image.getAttribute('href') ?? '';
+    const front = await readFront(href, dir === DOWN_LEFT);
+    if (!front) return;
+    const x = Number(image.getAttribute('x'));
+    const y = Number(image.getAttribute('y'));
+    const w = Number(image.getAttribute('width'));
+    const h = Number(image.getAttribute('height'));
+    // Die vorderste Spalte ist eine Ecke der Stirnseite; die Stirnseite selbst läuft quer
+    // zur Fahrtrichtung (ACROSS), bei Fahrt nach links unten von dort nach rechts unten,
+    // bei Fahrt nach rechts oben von dort nach links oben.
+    const cx = x + front.x * w;
+    const top = y + front.top * h;
+    const bottom = y + front.bottom * h;
+    const cy = top + (bottom - top) * 0.6;
+    const drop = bottom - cy;
+    const side = dir === DOWN_LEFT ? 1 : -1;
+
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'headlight');
+    const beams: SVGElement[] = [];
+    const lamps: SVGElement[] = [];
+    // Zwei Scheinwerfer, links und rechts auf der Stirnseite
+    for (const t of [0.22, 0.78]) {
+      const lx = cx + ACROSS[0] * side * t * size.width;
+      const ly = cy + ACROSS[1] * side * t * size.width;
+      const at = (along: number, across: number, down = 0) =>
+        `${(lx + dir[0] * along + ACROSS[0] * across).toFixed(1)},${(ly + dir[1] * along + ACROSS[1] * across + down).toFixed(1)}`;
+      const beam = document.createElementNS(NS, 'polygon');
+      beam.setAttribute(
+        'points',
+        [
+          at(0, -size.lamp * 0.6),
+          at(0, size.lamp * 0.6),
+          at(size.length, size.spread, drop),
+          at(size.length, -size.spread, drop),
+        ].join(' ')
+      );
+      beam.setAttribute('fill', `url(#${dir === DOWN_LEFT ? 'headlight-dl' : 'headlight-ur'})`);
+      beams.push(beam);
+      const lamp = document.createElementNS(NS, 'circle');
+      lamp.setAttribute('cx', lx.toFixed(1));
+      lamp.setAttribute('cy', ly.toFixed(1));
+      lamp.setAttribute('r', (size.lamp * 0.6).toFixed(1));
+      lamp.setAttribute('fill', '#fff6d6');
+      lamps.push(lamp);
+    }
+    g.append(...beams, ...lamps);
+    group.append(g);
+  }
+
+  if (svg) {
+    const defs =
+      svg.querySelector('defs') ??
+      (svg.insertBefore(document.createElementNS(NS, 'defs'), svg.firstChild) as SVGDefsElement);
+    gradient(defs, 'headlight-dl', '1', '0', '0', '1');
+    gradient(defs, 'headlight-ur', '0', '1', '1', '0');
+
+    // Züge fahren immer nach links unten; die Lok ist das Sprite mit „loco“ im Namen.
+    svg.querySelectorAll<SVGGElement>('.train.main').forEach((train) => {
+      const loco = [...train.querySelectorAll<SVGImageElement>('image')].find((img) =>
+        (img.getAttribute('href') ?? '').includes('/loco')
+      );
+      if (loco)
+        addHeadlight(train, loco, DOWN_LEFT, { length: 320, spread: 50, lamp: 8, width: 60 });
+    });
+    // Straßenfahrzeuge: .rev fährt nach links unten, .fwd nach rechts oben.
+    svg.querySelectorAll<SVGGElement>('.car').forEach((car) => {
+      const image = car.querySelector<SVGImageElement>('image');
+      const dir = car.classList.contains('fwd') ? UP_RIGHT : DOWN_LEFT;
+      if (image) addHeadlight(car, image, dir, { length: 150, spread: 22, lamp: 5, width: 30 });
+    });
+  }
+
+  // Signale, Züge und Autos laufen per CSS (scene.css). Außer Sicht hält .scene-paused sie an.
   if (scene) {
     new IntersectionObserver(([entry]) => {
       scene.classList.toggle('scene-paused', !entry.isIntersecting);
