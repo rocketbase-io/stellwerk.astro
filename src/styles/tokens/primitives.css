@@ -1,0 +1,50 @@
+/* =============================================================================
+   Stellwerk Primitives ("Signal")
+   Quelle: Farben der App (pitstop src/renderer/src/theme.css, dunkler Modus).
+   Grün = arbeitet / fertig, Blau = wartet auf dich, Bernstein = Warnung, Rot = Konflikt.
+   ============================================================================= */
+
+:root {
+  /* Grund (Schotter) */
+  --night: #0b0e0c;
+  --night-800: #0e1210;
+  --night-700: #121714;
+  --night-600: #141a16;
+  --night-500: #18211b;
+  --line: #1e2721;
+  --line-strong: #2a3a2f;
+
+  /* Text */
+  --text: #cdd6c9;
+  --text-strong: #f2f7ef;
+  --text-soft: #b9c4b5;
+  --text-muted: #8a978d;
+  --text-faint: #56625a;
+
+  /* Signale */
+  --signal: #7dff9b;
+  --signal-dim: #3f8f55;
+  --signal-soft: #8fb79a;
+  --signal-rgb: 125 255 155;
+  --wait: #6cb6ff;
+  --wait-rgb: 108 182 255;
+  --amber: #ffc35a;
+  --amber-rgb: 255 195 90;
+  --red: #ff6b5e;
+  --red-rgb: 255 107 94;
+  --orange: #ff9a6b;
+  --cyan: #5fe0d0;
+  --magenta: #d58cff;
+
+  /* Brand-Skala für Tailwind (brand-*), auf Signal gemappt */
+  --brand-50: #effff3;
+  --brand-100: #d6ffe0;
+  --brand-200: #b0ffc4;
+  --brand-300: #96ffb0;
+  --brand-400: #7dff9b;
+  --brand-500: #5fe07f;
+  --brand-600: #3f8f55;
+  --brand-700: #2f6b40;
+  --brand-800: #22502f;
+  --brand-900: #17361f;
+}

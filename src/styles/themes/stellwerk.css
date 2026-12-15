@@ -1,0 +1,83 @@
+/* =============================================================================
+   Stellwerk Theme
+   Dunkel wie die App. Grün ist das Signal "arbeitet / frei", Blau "wartet auf dich".
+   Primäraktionen sind Signalgrün auf Nacht.
+   ============================================================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* Semantische Tokens (Vertrag aus dem Velocity-Boilerplate) */
+  --background: var(--night);
+  --background-secondary: var(--night-800);
+  --background-tertiary: var(--night-600);
+  --background-elevated: var(--night-700);
+
+  --foreground: var(--text);
+  --foreground-secondary: var(--text-soft);
+  --foreground-muted: var(--text-muted);
+  --foreground-subtle: var(--text-faint);
+
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --border-subtle: var(--line);
+
+  --primary: var(--signal);
+  --primary-hover: var(--brand-300);
+  --primary-foreground: var(--night);
+
+  --secondary: var(--night-600);
+  --secondary-hover: var(--night-500);
+  --secondary-foreground: var(--text-strong);
+
+  --accent: var(--signal);
+  --accent-hover: var(--brand-300);
+
+  --muted: var(--night-600);
+  --muted-foreground: var(--text-muted);
+
+  --card: var(--night-700);
+  --card-border: var(--line);
+
+  --ring: var(--signal);
+
+  --success: var(--signal);
+  --warning: var(--amber);
+  --error: var(--red);
+
+  --surface-invert: var(--text-strong);
+  --surface-invert-secondary: var(--text);
+  --surface-invert-tertiary: var(--text-soft);
+  --on-invert: var(--night);
+  --on-invert-secondary: var(--night-500);
+  --on-invert-muted: var(--line-strong);
+  --border-invert: var(--text-soft);
+  --border-invert-strong: var(--text);
+
+  /* Zusatz-Tokens der Seite */
+  --radius: 8px;
+
+  /* Typografie */
+  --theme-font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --theme-font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --theme-font-mono: 'JetBrains Mono Variable', 'SF Mono', Menlo, ui-monospace, monospace;
+  --theme-heading-weight: 650;
+  --theme-heading-tracking: -0.035em;
+  --theme-body-leading: 1.6;
+
+  --font: var(--theme-font-sans);
+  --mono: var(--theme-font-mono);
+
+  /* Schatten */
+  --theme-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --theme-shadow-md: 0 8px 20px -10px rgb(0 0 0 / 0.6);
+  --theme-shadow-lg: 0 20px 40px -18px rgb(0 0 0 / 0.7);
+  --theme-shadow-xl: 0 40px 80px -40px rgb(0 0 0 / 0.8);
+
+  /* Radien */
+  --theme-radius-sm: 4px;
+  --theme-radius-md: 8px;
+  --theme-radius-lg: 12px;
+  --theme-radius-xl: 16px;
+  --theme-radius-full: 9999px;
+}

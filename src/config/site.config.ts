@@ -1,0 +1,81 @@
+export interface SiteConfig {
+  name: string;
+  description: string;
+  url: string;
+  author: string;
+  email: string;
+  /** Betreiber laut Impressum */
+  legalName: string;
+  address?: {
+    street: string;
+    city: string;
+    state: string;
+    zip: string;
+    country: string;
+  };
+  /** Quellcode von Stellwerk */
+  repo: {
+    url: string;
+    /** Anzeige, z. B. "phiaal/stellwerk" */
+    label: string;
+  };
+  socialLinks: string[];
+  twitter?: {
+    site: string;
+    creator: string;
+  };
+  verification?: {
+    google?: string;
+    bing?: string;
+  };
+  branding: {
+    logo: { alt: string };
+    /** Favicon (liegt in public/) */
+    favicon: { svg: string };
+    colors: {
+      /** Browser-Toolbar */
+      themeColor: string;
+      /** PWA-Splash-Hintergrund */
+      backgroundColor: string;
+    };
+  };
+}
+
+const env = import.meta.env;
+
+const siteConfig: SiteConfig = {
+  name: 'Stellwerk',
+  description:
+    'Stellwerk ist ein Open-Source-Terminal für Claude Code. Vertikale Tabs zeigen, ob eine Session arbeitet, fertig ist oder auf dich wartet, dazu Branch, Tokens und Limits.',
+  url: env.SITE_URL || 'https://stellwerkide.app',
+  author: 'rocketbase.io software productions GmbH',
+  email: 'info@rocketbase.io',
+  legalName: 'rocketbase.io software productions GmbH',
+  address: {
+    street: 'Am Ortsfelde 24',
+    city: 'Winsen (Luhe)',
+    state: 'Niedersachsen',
+    zip: '21423',
+    country: 'DE',
+  },
+  // TODO: endgültige Adresse des Repositorys eintragen. Alle Links der Seite lesen sie von hier.
+  repo: {
+    url: 'https://github.com/phiaal/stellwerk',
+    label: 'phiaal/stellwerk',
+  },
+  socialLinks: [],
+  verification: {
+    google: env.GOOGLE_SITE_VERIFICATION,
+    bing: env.BING_SITE_VERIFICATION,
+  },
+  branding: {
+    logo: { alt: 'Stellwerk' },
+    favicon: { svg: '/favicon.svg' },
+    colors: {
+      themeColor: '#0b0e0c',
+      backgroundColor: '#0b0e0c',
+    },
+  },
+};
+
+export default siteConfig;
