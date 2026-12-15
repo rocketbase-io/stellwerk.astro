@@ -160,6 +160,18 @@ a {
   color: var(--text-soft);
   cursor: pointer;
 }
+/* Überblendung beim Wechsel hell/dunkel (View Transitions, siehe SiteNav) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
+  animation-timing-function: ease-in-out;
+}
+.theme-toggle svg {
+  transition: transform 0.6s ease;
+}
+.theme-switching .theme-toggle svg {
+  transform: rotate(180deg);
+}
 .theme-toggle:hover {
   color: var(--text-strong);
   border-color: var(--line-strong);

@@ -94,18 +94,30 @@ const otherHref = alternates?.find((a) => a.lang === otherLang)?.href ?? homePat
     ?.querySelectorAll('a')
     .forEach((a) => a.addEventListener('click', () => menu.classList.remove('open')));
 
-  // Hell/dunkel umschalten. Die Wahl liegt im localStorage, das Kopfskript in BaseLayout liest sie vor dem ersten Rendern.
+  // Hell/dunkel umschalten. Die Wahl liegt im localStorage, das Kopfskript in BaseLayout liest
+  // sie vor dem ersten Rendern. Wo der Browser View Transitions kann, blendet die Seite über.
   document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
     const root = document.documentElement;
     const current =
       root.dataset.theme ??
       (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     const next = current === 'light' ? 'dark' : 'light';
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      // Ohne Speicher gilt die Wahl nur bis zum Neuladen.
+    const apply = () => {
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // Ohne Speicher gilt die Wahl nur bis zum Neuladen.
+      }
+    };
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && 'startViewTransition' in document) {
+      root.classList.add('theme-switching');
+      document
+        .startViewTransition(apply)
+        .finished.finally(() => root.classList.remove('theme-switching'));
+    } else {
+      apply();
     }
   });
 
