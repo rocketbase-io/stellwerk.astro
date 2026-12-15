@@ -501,20 +501,21 @@ section {
   width: 80vw;
   height: min(80vh, calc(100svh - 64px - 48px));
 }
-/* Der Rahmen kippt nach hinten und blendet aus, bevor er flach liegt
-   (flach wäre er nur noch eine Linie). */
+/* Der Rahmen kippt nach hinten und bleibt dabei deckend (sonst scheint das Raster der
+   Bühne durch). Das App-Fenster legt sich deckend davor, danach wird er ausgeblendet. */
 .stage.is-live .tv {
   transform: perspective(2000px) translateY(calc(var(--fold) * -2vh))
     rotateX(calc(var(--fold) * 55deg)) scale(calc(1 - var(--fold) * 0.12));
-  opacity: calc(1 - var(--fold));
 }
 .stage.is-live .tv-plate {
   opacity: calc(1 - var(--fold) * 2.5);
 }
 .stage.is-live .stage-ide {
   margin: 0;
-  /* Fläche schnell deckend, damit das Raster nie durchscheint; der Inhalt blendet danach ein */
-  opacity: min(1, calc(var(--show) * 5));
+  /* Die Fläche ist nie durchsichtig (sonst scheinen Raster und Rahmen durch): sie schiebt
+     sich deckend von unten ins Bild, danach blendet der Inhalt ein. */
+  --reveal: min(1, calc(var(--show) * 2.5));
+  clip-path: inset(calc((1 - var(--reveal)) * 100%) 0 0 0 round 12px);
   transform: translateY(calc((1 - var(--show)) * 60px)) scale(calc(0.92 + var(--show) * 0.08));
   pointer-events: none;
   visibility: hidden;
