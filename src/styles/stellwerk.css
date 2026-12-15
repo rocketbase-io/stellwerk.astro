@@ -71,6 +71,11 @@ a {
   height: 100%;
 }
 
+/* Bereiche, die immer dunkel bleiben (Ausschnitte der App) */
+.theme-dark {
+  color: var(--text);
+}
+
 /* ---------- Nav ---------- */
 .nav {
   position: sticky;
@@ -112,6 +117,39 @@ a {
 }
 .nav-cta {
   margin-left: auto;
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  color: var(--text-strong);
+  border-color: var(--line-strong);
+}
+.theme-toggle .sun {
+  display: none;
+}
+[data-theme='light'] .theme-toggle .sun {
+  display: block;
+}
+[data-theme='light'] .theme-toggle .moon {
+  display: none;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .theme-toggle .sun {
+    display: block;
+  }
+  :root:not([data-theme]) .theme-toggle .moon {
+    display: none;
+  }
 }
 .nav-burger {
   display: inline-flex;
@@ -166,13 +204,12 @@ a {
   color: var(--night);
   transition:
     transform 0.15s ease,
-    background 0.15s ease,
-    box-shadow 0.15s ease;
+    background 0.15s ease;
   white-space: nowrap;
 }
 .btn:hover {
-  background: var(--brand-300);
-  box-shadow: 0 0 24px -6px rgb(var(--signal-rgb) / 0.6);
+  background: var(--signal-hover);
+  border-color: var(--signal-hover);
 }
 .btn:active {
   transform: translateY(1px);
@@ -184,7 +221,7 @@ a {
 }
 .btn-ghost:hover {
   background: var(--night-600);
-  box-shadow: none;
+  border-color: var(--line-strong);
 }
 .btn-sm {
   height: 36px;
@@ -209,9 +246,7 @@ a {
   height: 8px;
   border-radius: 99px;
   background: var(--signal);
-  box-shadow:
-    0 0 0 4px rgb(var(--signal-rgb) / 0.15),
-    0 0 12px rgb(var(--signal-rgb) / 0.8);
+  box-shadow: 0 0 0 4px rgb(var(--signal-rgb) / 0.15);
 }
 h1,
 h2,
@@ -244,7 +279,6 @@ h3 {
 .hl {
   white-space: nowrap;
   color: var(--signal);
-  text-shadow: 0 0 28px rgb(var(--signal-rgb) / 0.45);
 }
 code,
 kbd {
@@ -282,18 +316,6 @@ section {
   position: relative;
   overflow: hidden;
 }
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 25%, transparent 75%);
-  opacity: 0.7;
-}
 .hero .wrap {
   position: relative;
 }
@@ -312,17 +334,6 @@ section {
 .hero-stage {
   margin-top: 64px;
   position: relative;
-}
-.hero-stage::before {
-  content: '';
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 0;
-  height: 60%;
-  background: radial-gradient(ellipse at center, rgb(var(--signal-rgb) / 0.12), transparent 70%);
-  filter: blur(40px);
-  pointer-events: none;
 }
 
 .facts {
@@ -354,9 +365,7 @@ section {
   border: 1px solid var(--line-strong);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow:
-    0 50px 100px -40px rgb(0 0 0 / 0.9),
-    0 0 0 1px rgb(0 0 0 / 0.4);
+  box-shadow: 0 30px 60px -30px rgb(15 27 33 / 0.45);
   font-family: var(--mono);
   font-size: 12.5px;
   line-height: 1.5;
@@ -480,7 +489,7 @@ section {
 }
 .lamp.busy {
   background: var(--signal);
-  box-shadow: 0 0 10px rgb(var(--signal-rgb) / 0.9);
+  box-shadow: 0 0 0 3px rgb(var(--signal-rgb) / 0.18);
 }
 .lamp.busy::after {
   content: '';
@@ -495,11 +504,11 @@ section {
 }
 .lamp.wait {
   background: var(--wait);
-  box-shadow: 0 0 10px rgb(var(--wait-rgb) / 0.9);
+  box-shadow: 0 0 0 3px rgb(var(--wait-rgb) / 0.18);
 }
 .lamp.conflict {
   background: var(--red);
-  box-shadow: 0 0 10px rgb(var(--red-rgb) / 0.9);
+  box-shadow: 0 0 0 3px rgb(var(--red-rgb) / 0.18);
 }
 .lamp.off {
   background: transparent;
@@ -913,7 +922,7 @@ section {
   background: var(--night-700);
   border-radius: 10px;
   padding: 10px 12px;
-  box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.9);
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
 }
 .toast + .toast {
   margin-top: 10px;
@@ -1093,17 +1102,6 @@ section {
   border-bottom: 1px solid var(--line);
   position: relative;
   overflow: hidden;
-}
-.band::before {
-  content: '';
-  position: absolute;
-  right: -200px;
-  top: -200px;
-  width: 600px;
-  height: 600px;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgb(var(--signal-rgb) / 0.1), transparent 65%);
-  pointer-events: none;
 }
 .band .wrap {
   position: relative;

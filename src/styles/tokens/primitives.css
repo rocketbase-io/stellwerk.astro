@@ -1,11 +1,22 @@
 /* =============================================================================
    Stellwerk Primitives ("Signal")
-   Quelle: Farben der App (pitstop src/renderer/src/theme.css, dunkler Modus).
+   Dunkel: Farben der App (pitstop src/renderer/src/theme.css).
+   Hell: eigene Palette der Website, kühles Weiß mit Himmelblau-Stich.
    Grün = arbeitet / fertig, Blau = wartet auf dich, Bernstein = Warnung, Rot = Konflikt.
+
+   Welches Theme gilt:
+   - data-theme="light" | "dark" auf <html>, gesetzt über den Umschalter in der Navigation
+   - sonst die Systemeinstellung (prefers-color-scheme)
+   - .theme-dark hält einen Bereich immer dunkel. Das nutzen alle Ausschnitte der App,
+     denn die App selbst gibt es nur dunkel.
    ============================================================================= */
 
-:root {
-  /* Grund (Schotter) */
+:root,
+[data-theme='dark'],
+.theme-dark {
+  color-scheme: dark;
+
+  /* Grund */
   --night: #0b0e0c;
   --night-800: #0e1210;
   --night-700: #121714;
@@ -23,6 +34,7 @@
 
   /* Signale */
   --signal: #7dff9b;
+  --signal-hover: #96ffb0;
   --signal-dim: #3f8f55;
   --signal-soft: #8fb79a;
   --signal-rgb: 125 255 155;
@@ -36,6 +48,88 @@
   --cyan: #5fe0d0;
   --magenta: #d58cff;
 
+  --shadow-color: 0 0 0;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --night: #f5f9fb;
+  --night-800: #ecf3f7;
+  --night-700: #ffffff;
+  --night-600: #e6eef3;
+  --night-500: #dbe6ec;
+  --line: #d9e3e9;
+  --line-strong: #bccbd4;
+
+  --text: #2c3a41;
+  --text-strong: #0f1b21;
+  --text-soft: #3f4f57;
+  --text-muted: #5b6b73;
+  --text-faint: #93a2aa;
+
+  --signal: #13863a;
+  --signal-hover: #0e6f2f;
+  --signal-dim: #74c08d;
+  --signal-soft: #2b7445;
+  --signal-rgb: 19 134 58;
+  --wait: #1d6ed4;
+  --wait-rgb: 29 110 212;
+  --amber: #a05d00;
+  --amber-rgb: 160 93 0;
+  --red: #c4372a;
+  --red-rgb: 196 55 42;
+  --orange: #c0531c;
+  --cyan: #0b8379;
+  --magenta: #8f3cc6;
+
+  --shadow-color: 40 70 90;
+}
+
+/* Systemeinstellung, solange niemand umgeschaltet hat. Gleiche Werte wie oben. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+
+    --night: #f5f9fb;
+    --night-800: #ecf3f7;
+    --night-700: #ffffff;
+    --night-600: #e6eef3;
+    --night-500: #dbe6ec;
+    --line: #d9e3e9;
+    --line-strong: #bccbd4;
+
+    --text: #2c3a41;
+    --text-strong: #0f1b21;
+    --text-soft: #3f4f57;
+    --text-muted: #5b6b73;
+    --text-faint: #93a2aa;
+
+    --signal: #13863a;
+    --signal-hover: #0e6f2f;
+    --signal-dim: #74c08d;
+    --signal-soft: #2b7445;
+    --signal-rgb: 19 134 58;
+    --wait: #1d6ed4;
+    --wait-rgb: 29 110 212;
+    --amber: #a05d00;
+    --amber-rgb: 160 93 0;
+    --red: #c4372a;
+    --red-rgb: 196 55 42;
+    --orange: #c0531c;
+    --cyan: #0b8379;
+    --magenta: #8f3cc6;
+
+    --shadow-color: 40 70 90;
+  }
+}
+
+/* Ausschnitte der App bleiben dunkel, auch wenn die Seite hell ist. */
+.theme-dark {
+  color-scheme: dark;
+}
+
+:root {
   /* Brand-Skala für Tailwind (brand-*), auf Signal gemappt */
   --brand-50: #effff3;
   --brand-100: #d6ffe0;

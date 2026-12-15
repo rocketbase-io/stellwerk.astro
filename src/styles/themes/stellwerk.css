@@ -1,12 +1,10 @@
 /* =============================================================================
    Stellwerk Theme
-   Dunkel wie die App. Grün ist das Signal "arbeitet / frei", Blau "wartet auf dich".
-   Primäraktionen sind Signalgrün auf Nacht.
+   Semantische Tokens auf die Primitives gemappt; hell und dunkel kommen aus primitives.css.
+   Grün ist das Signal "arbeitet / frei", Blau "wartet auf dich". Primäraktionen sind Signalgrün.
    ============================================================================= */
 
 :root {
-  color-scheme: dark;
-
   /* Semantische Tokens (Vertrag aus dem Velocity-Boilerplate) */
   --background: var(--night);
   --background-secondary: var(--night-800);
@@ -23,7 +21,7 @@
   --border-subtle: var(--line);
 
   --primary: var(--signal);
-  --primary-hover: var(--brand-300);
+  --primary-hover: var(--signal-hover);
   --primary-foreground: var(--night);
 
   --secondary: var(--night-600);
@@ -31,7 +29,7 @@
   --secondary-foreground: var(--text-strong);
 
   --accent: var(--signal);
-  --accent-hover: var(--brand-300);
+  --accent-hover: var(--signal-hover);
 
   --muted: var(--night-600);
   --muted-foreground: var(--text-muted);
@@ -69,10 +67,10 @@
   --mono: var(--theme-font-mono);
 
   /* Schatten */
-  --theme-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --theme-shadow-md: 0 8px 20px -10px rgb(0 0 0 / 0.6);
-  --theme-shadow-lg: 0 20px 40px -18px rgb(0 0 0 / 0.7);
-  --theme-shadow-xl: 0 40px 80px -40px rgb(0 0 0 / 0.8);
+  --theme-shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.12);
+  --theme-shadow-md: 0 8px 20px -10px rgb(var(--shadow-color) / 0.18);
+  --theme-shadow-lg: 0 20px 40px -18px rgb(var(--shadow-color) / 0.22);
+  --theme-shadow-xl: 0 40px 80px -40px rgb(var(--shadow-color) / 0.28);
 
   /* Radien */
   --theme-radius-sm: 4px;
