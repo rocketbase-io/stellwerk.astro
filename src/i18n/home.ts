@@ -11,6 +11,8 @@ export const home = {
       'Stellwerk is an open-source terminal for Claude Code. Every tab shows whether Claude is working, done or waiting for you, along with branch, tokens and limits.',
     hero: {
       eyebrow: 'Open source · for Claude Code',
+      sceneLabel:
+        'Animated rail yard seen from above: trains run on many tracks, signals switch between green, yellow and red, the Stellwerk building stands in the corner.',
       h1: 'Four sessions, three projects.',
       h1Accent: 'One Stellwerk.',
       lead: 'Stellwerk is a terminal with vertical tabs. Each tab shows whether Claude is working, finished or waiting for your approval, plus the branch, context size and how much of your 5-hour limit is left.',
@@ -33,7 +35,7 @@ export const home = {
         {
           lamp: 'wait',
           title: 'Waiting for you',
-          text: 'An approval or a question is pending. The tab stays blue until you answer.',
+          text: 'An approval or a question is pending. The tab keeps its signal until you answer.',
         },
         {
           lamp: 'done',
@@ -66,7 +68,7 @@ export const home = {
         },
         notify: {
           h3: 'Notifications',
-          p: 'Green when Claude is done, blue when it needs an approval. Clicking the toast takes you straight to the session.',
+          p: 'A notification when Claude is done, another when it needs an approval. Clicking the toast takes you straight to the session.',
         },
         time: {
           h3: 'Time tracking',
@@ -151,6 +153,8 @@ export const home = {
       'Stellwerk ist ein Open-Source-Terminal für Claude Code. Jeder Tab zeigt, ob Claude arbeitet, fertig ist oder auf dich wartet, dazu Branch, Tokens und Limits.',
     hero: {
       eyebrow: 'Open Source · für Claude Code',
+      sceneLabel:
+        'Animierter Bahnhof von oben: Züge fahren auf vielen Gleisen, Signale schalten zwischen Grün, Gelb und Rot, in der Ecke steht das Stellwerk.',
       h1: 'Vier Sessions, drei Projekte.',
       h1Accent: 'Ein Stellwerk.',
       lead: 'Stellwerk ist ein Terminal mit vertikalen Tabs. Jeder Tab zeigt, ob Claude gerade arbeitet, fertig ist oder auf deine Freigabe wartet, dazu Branch, Kontextgröße und wie viel von deinem 5h-Limit übrig ist.',
@@ -173,7 +177,7 @@ export const home = {
         {
           lamp: 'wait',
           title: 'Wartet auf dich',
-          text: 'Eine Freigabe oder Rückfrage steht an. Der Tab bleibt blau, bis du antwortest.',
+          text: 'Eine Freigabe oder Rückfrage steht an. Der Tab behält sein Signal, bis du antwortest.',
         },
         {
           lamp: 'done',
@@ -206,7 +210,7 @@ export const home = {
         },
         notify: {
           h3: 'Benachrichtigungen',
-          p: 'Grün, wenn Claude fertig ist, blau, wenn es eine Freigabe braucht. Ein Klick auf den Toast springt direkt in die Session.',
+          p: 'Eine Meldung, wenn Claude fertig ist, und eine, wenn es eine Freigabe braucht. Ein Klick auf den Toast springt direkt in die Session.',
         },
         time: {
           h3: 'Zeiterfassung',

@@ -1,0 +1,30 @@
+---
+/**
+ * Animierte Stellwerk-Szene. Das SVG steht inline, weil Browser verlinkte Sprites in
+ * einem <img>-SVG nicht laden. Quelle und Abgleich: `pnpm scene:sync`.
+ */
+import svg from '@/assets/scene/stellwerk.svg?raw';
+import '@/styles/scene.css';
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+
+// Sprites liegen unter public/scene/sprites/.
+const markup = svg
+  .replaceAll('href="sprites/', 'href="/scene/sprites/')
+  .replace('<svg ', `<svg role="img" aria-label="${label.replaceAll('"', '&quot;')}" `);
+---
+
+<div class="scene" data-scene set:html={markup} />
+
+<script>
+  // Signale, Züge und Autos laufen per CSS (scene.css). Außer Sicht hält .scene-paused sie an.
+  const scene = document.querySelector<HTMLElement>('[data-scene]');
+  if (scene) {
+    new IntersectionObserver(([entry]) => {
+      scene.classList.toggle('scene-paused', !entry.isIntersecting);
+    }).observe(scene);
+  }
+</script>
