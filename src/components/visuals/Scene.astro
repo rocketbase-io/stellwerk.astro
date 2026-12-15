@@ -54,13 +54,19 @@ const markup = svg
   const UP_RIGHT = [0.866, -0.5];
   const ACROSS = [0.866, 0.5];
 
-  type Front = { x: number; top: number; bottom: number };
-  const fronts = new Map<string, Promise<Front | null>>();
+  // Lampenpunkte auf der Stirnseite, als Anteil von Breite und Höhe des Sprites
+  type Lamp = { x: number; y: number; ground: number };
+  const fronts = new Map<string, Promise<Lamp[] | null>>();
 
-  // Vorderste deckende Spalte eines Sprites (links oder rechts), in Pixeln des Bildes,
-  // als Anteil von Breite und Höhe.
-  function readFront(src: string, fromLeft: boolean): Promise<Front | null> {
-    const key = `${src}|${fromLeft}`;
+  /*
+   * Stirnseite aus der Kontur des Sprites: Die vorderste deckende Spalte (links bei Fahrt nach
+   * links unten, rechts bei Fahrt nach rechts oben) ist die hintere Ecke der Stirnseite. Von
+   * dort läuft deren Unterkante schräg nach unten bis zur vorderen Ecke, dem tiefsten Punkt
+   * in diesem Bereich; danach steigt die Längsseite wieder an. Zwischen beiden Ecken liegen
+   * die Lampen, jeweils auf halber Höhe der Kontur an ihrer Stelle.
+   */
+  function readLamps(src: string, fromLeft: boolean, at: number[]): Promise<Lamp[] | null> {
+    const key = `${src}|${fromLeft}|${at.join(',')}`;
     if (!fronts.has(key)) {
       fronts.set(
         key,
@@ -75,31 +81,39 @@ const markup = svg
             if (!ctx) return resolve(null);
             ctx.drawImage(img, 0, 0);
             const data = ctx.getImageData(0, 0, w, h).data;
-            const band = Math.max(2, Math.round(w * 0.03));
-            for (let i = 0; i < w; i++) {
-              const col = fromLeft ? i : w - 1 - i;
-              let top = -1;
-              for (let y = 0; y < h; y++)
-                if (data[(y * w + col) * 4 + 3] > 128) {
-                  top = y;
-                  break;
-                }
-              if (top < 0) continue;
-              // Höhe der Stirnseite über ein schmales Band neben der vordersten Spalte
-              let bottom = top;
-              let bandTop = top;
-              for (let c = 0; c < band; c++) {
-                const cc = fromLeft ? col + c : col - c;
-                for (let y = 0; y < h; y++) {
-                  if (data[(y * w + cc) * 4 + 3] > 128) {
-                    bandTop = Math.min(bandTop, y);
-                    bottom = Math.max(bottom, y);
-                  }
+            const top: number[] = [];
+            const bottom: number[] = [];
+            for (let x = 0; x < w; x++) {
+              let t = -1;
+              let b = -1;
+              for (let y = 0; y < h; y++) {
+                if (data[(y * w + x) * 4 + 3] > 128) {
+                  if (t < 0) t = y;
+                  b = y;
                 }
               }
-              return resolve({ x: col / w, top: bandTop / h, bottom: bottom / h });
+              top.push(t);
+              bottom.push(b);
             }
-            resolve(null);
+            // Spalten in Fahrtrichtung von vorn nach hinten
+            const cols = [...Array(w).keys()];
+            if (!fromLeft) cols.reverse();
+            const start = cols.findIndex((x) => bottom[x] >= 0);
+            if (start < 0) return resolve(null);
+            let corner = start;
+            for (let i = start; i < start + w * 0.5 && i < w; i++) {
+              if (bottom[cols[i]] > bottom[cols[corner]]) corner = i;
+            }
+            resolve(
+              at.map((t) => {
+                const x = cols[Math.round(start + (corner - start) * t)];
+                return {
+                  x: x / w,
+                  y: (top[x] + (bottom[x] - top[x]) * 0.5) / h,
+                  ground: bottom[x] / h,
+                };
+              })
+            );
           };
           img.onerror = () => resolve(null);
           img.src = src;
@@ -131,33 +145,25 @@ const markup = svg
     group: SVGGElement,
     image: SVGImageElement,
     dir: number[],
-    size: { length: number; spread: number; lamp: number; width: number; at: number[] }
+    size: { length: number; spread: number; lamp: number; at: number[] }
   ) {
     const href = image.getAttribute('href') ?? '';
-    const front = await readFront(href, dir === DOWN_LEFT);
-    if (!front) return;
+    const points = await readLamps(href, dir === DOWN_LEFT, size.at);
+    if (!points) return;
     const x = Number(image.getAttribute('x'));
     const y = Number(image.getAttribute('y'));
     const w = Number(image.getAttribute('width'));
     const h = Number(image.getAttribute('height'));
-    // Die vorderste Spalte ist eine Ecke der Stirnseite; die Stirnseite selbst läuft quer
-    // zur Fahrtrichtung (ACROSS), bei Fahrt nach links unten von dort nach rechts unten,
-    // bei Fahrt nach rechts oben von dort nach links oben.
-    const cx = x + front.x * w;
-    const top = y + front.top * h;
-    const bottom = y + front.bottom * h;
-    const cy = top + (bottom - top) * 0.6;
-    const drop = bottom - cy;
-    const side = dir === DOWN_LEFT ? 1 : -1;
 
     const g = document.createElementNS(NS, 'g');
     g.setAttribute('class', 'headlight');
     const beams: SVGElement[] = [];
     const lamps: SVGElement[] = [];
-    // Scheinwerfer an den Stellen `at` (Anteil der Breite der Stirnseite)
-    for (const t of size.at) {
-      const lx = cx + ACROSS[0] * side * t * size.width;
-      const ly = cy + ACROSS[1] * side * t * size.width;
+    for (const point of points) {
+      const lx = x + point.x * w;
+      const ly = y + point.y * h;
+      // Der Kegel endet auf dem Boden: um den Abstand Lampe–Unterkante tiefer
+      const drop = (point.ground - point.y) * h;
       const at = (along: number, across: number, down = 0) =>
         `${(lx + dir[0] * along + ACROSS[0] * across).toFixed(1)},${(ly + dir[1] * along + ACROSS[1] * across + down).toFixed(1)}`;
       const beam = document.createElementNS(NS, 'polygon');
@@ -197,13 +203,7 @@ const markup = svg
         (img.getAttribute('href') ?? '').includes('/loco')
       );
       if (loco)
-        addHeadlight(train, loco, DOWN_LEFT, {
-          length: 340,
-          spread: 75,
-          lamp: 12,
-          width: 60,
-          at: [0.5],
-        });
+        addHeadlight(train, loco, DOWN_LEFT, { length: 340, spread: 75, lamp: 12, at: [0.5] });
     });
     // Straßenfahrzeuge: .rev fährt nach links unten, .fwd nach rechts oben.
     svg.querySelectorAll<SVGGElement>('.car').forEach((car) => {
@@ -214,8 +214,7 @@ const markup = svg
           length: 150,
           spread: 22,
           lamp: 5,
-          width: 30,
-          at: [0.22, 0.78],
+          at: [0.25, 0.75],
         });
     });
   }
