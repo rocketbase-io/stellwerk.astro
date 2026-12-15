@@ -67,3 +67,6 @@ gsc-daten/
 # Rohmaterial für Screencasts bleibt lokal (Quelle liegt außerhalb, Encodes in public/screencasts/)
 /*.mp4
 /*.mov
+
+# Arbeitsordner für Grafik (Rohdaten, Stock-EPS, Exporte); was die Website braucht, liegt in brand/
+logo-graphics/

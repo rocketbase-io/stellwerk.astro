@@ -3,3 +3,12 @@ node_modules/
 .astro/
 public/pagefind/
 pnpm-lock.yaml
+
+# Erzeugt von scripts/sync-scene.mjs
+src/styles/scene.css
+src/assets/scene/
+
+# Quellen der CI, so wie sie aus der Gestaltung kommen
+brand/ci/
+brand/logo/
+brand/scene/
