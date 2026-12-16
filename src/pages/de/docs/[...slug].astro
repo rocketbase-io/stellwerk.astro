@@ -1,0 +1,10 @@
+---
+import DocsPage from '@/components/docs/DocsPage.astro';
+import { docPaths } from '@/lib/docs';
+
+export const getStaticPaths = () => docPaths('de');
+
+const { entry } = Astro.props;
+---
+
+<DocsPage entry={entry} />

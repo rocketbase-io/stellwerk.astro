@@ -1495,6 +1495,177 @@ section {
   color: var(--accent-text);
 }
 
+/* ---------- Doku ---------- */
+.docs {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 56px;
+  padding-top: 56px;
+  padding-bottom: 96px;
+}
+.docs-nav details {
+  position: sticky;
+  top: 96px;
+}
+.docs-nav summary {
+  list-style: none;
+  cursor: default;
+  margin-bottom: 14px;
+}
+.docs-nav summary::-webkit-details-marker {
+  display: none;
+}
+.docs-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--line);
+}
+.docs-nav a {
+  display: block;
+  margin-left: -1px;
+  padding: 6px 0 6px 14px;
+  border-left: 2px solid transparent;
+  color: var(--text-soft);
+  text-decoration: none;
+  font-size: 15px;
+}
+.docs-nav a:hover {
+  color: var(--text-strong);
+}
+.docs-nav a[aria-current='page'] {
+  border-left-color: var(--accent);
+  color: var(--text-strong);
+  font-weight: 600;
+}
+.docs-body {
+  max-width: 760px;
+}
+.docs-body h1 {
+  font-size: clamp(36px, 5vw, 56px);
+  margin-bottom: 14px;
+}
+.docs-prose {
+  margin-top: 32px;
+  color: var(--text-soft);
+}
+.docs-prose h2 {
+  font-size: 28px;
+  margin: 48px 0 12px;
+}
+.docs-prose h3 {
+  font-size: 20px;
+  margin: 32px 0 8px;
+}
+.docs-prose p,
+.docs-prose ul,
+.docs-prose ol,
+.docs-prose pre,
+.docs-prose table {
+  margin: 0 0 16px;
+}
+.docs-prose ul,
+.docs-prose ol {
+  padding-left: 22px;
+}
+.docs-prose ul {
+  list-style: disc;
+}
+.docs-prose ol {
+  list-style: decimal;
+}
+.docs-prose li {
+  margin-bottom: 6px;
+}
+.docs-prose li::marker {
+  color: var(--text-muted);
+}
+.docs-prose a {
+  color: var(--accent-text);
+}
+.docs-prose strong {
+  color: var(--text-strong);
+}
+.docs-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 24px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--theme-shadow-lg);
+}
+.docs-prose pre {
+  overflow-x: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--night-700);
+}
+.docs-prose pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.docs-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.docs-prose th,
+.docs-prose td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.docs-prose th {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+.docs-prose blockquote {
+  margin: 20px 0;
+  padding: 2px 16px;
+  border-left: 3px solid var(--accent);
+}
+.docs-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.docs-pager a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--text-strong);
+  font-weight: 600;
+  text-decoration: none;
+}
+.docs-pager a.next {
+  margin-left: auto;
+  text-align: right;
+}
+.docs-pager small {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+@media (max-width: 899px) {
+  .docs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 32px;
+  }
+  .docs-nav details {
+    position: static;
+  }
+  .docs-nav summary {
+    cursor: pointer;
+  }
+}
+
 /* ---------- Szene: Gleisfarben je Theme, Scheinwerfer ----------
    Die Farben stehen als Attribute im SVG aus brand/scene; CSS überschreibt sie,
    damit der Export unverändert bleiben kann. */
