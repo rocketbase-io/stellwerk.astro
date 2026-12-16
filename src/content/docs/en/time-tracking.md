@@ -1,7 +1,7 @@
 ---
 title: Time tracking
 description: Work blocks from your Claude sessions, per project and across all projects.
-order: 5
+order: 6
 ---
 
 Stellwerk turns your Claude sessions into **work blocks** in a weekly calendar. A block ends after a break of

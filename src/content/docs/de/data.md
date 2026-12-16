@@ -1,11 +1,12 @@
 ---
 title: Daten und Datenschutz
-description: Welche lokalen Dateien Stellwerk liest, welche zwei Einträge es in Claudes Einstellungen schreibt und wie du sie abschaltest.
-order: 8
+description: Welche lokalen Dateien Stellwerk liest, welche zwei Einträge es in Claudes Einstellungen schreibt, was der Editor lädt und wie du es abschaltest.
+order: 10
 ---
 
 Stellwerk **liest** die lokalen Dateien von Claude Code und schreibt nie hinein, mit zwei Ausnahmen in
-`settings.json`, siehe unten. Nichts verlässt deinen Mac: Stellwerk hat keinen Server und kein eigenes Konto.
+`settings.json`, siehe unten. Stellwerk hat keinen Server und kein eigenes Konto. Deine Dateien und Sessions
+verlassen deinen Mac nie. Der Editor lädt seine Sprachserver, siehe unten.
 
 Die Dateien sind nicht dokumentiert und können sich mit Claude-Updates ändern. Deshalb steckt alles Lesen an einer
 Stelle im Code und verträgt fehlende Felder.
@@ -39,3 +40,19 @@ Abschalten unter **Shell › Sessions einer Gruppe abstimmen (Claude-Hook)**.
 Titel und Beschreibungen der Arbeitsblöcke schreibt Claude (`claude -p --model haiku`, ohne Tools und ohne
 gespeicherte Session). Abschalten unter **Shell › Zeitblöcke von Claude zusammenfassen**; dann nimmt Stellwerk
 Texte aus deinen Prompts und Commits.
+
+## Editor: Downloads und lokaler Verlauf
+
+Der Editor lädt einen Sprachserver, wenn du zum ersten Mal ein Projekt oder eine Datei öffnest, die ihn braucht, in
+fester Version, deren Prüfsumme Stellwerk prüft. Die Quellen sind npm, GitHub, Open VSX, die Eclipse Foundation und
+JetBrains (für Kotlin, erst nach deiner Zustimmung). Die Server landen in den App-Daten von Stellwerk, nie in deinem
+Projekt. Ist ein Server schon auf deinem Mac installiert, nimmt Stellwerk diesen und lädt nichts.
+
+Einige Server holen selbst Daten: Die Server für YAML, JSON und XML laden Schemata, etwa das für GitHub-Workflows
+oder für die `pom.xml`. Die Maven-Unterstützung liest dein lokales Maven-Repository und fragt wie Maven selbst bei
+Maven Central nach.
+
+Der **lokale Verlauf** des Editors hebt frühere Stände der Dateien, die du bearbeitest, 30 Tage lang auf, ebenfalls
+in den App-Daten. Auch Breakpoints und Editor-Einstellungen bleiben auf deinem Mac.
+
+Plugins können mit anderen Diensten sprechen, etwa das GitHub-Plugin über `gh`. Siehe [Plugins](/de/docs/plugins/).

@@ -29,6 +29,15 @@ Nachrichten, die sich Sessions schicken, stehen in der Kopfzeile über dem Termi
 
 Abschalten kannst du das im Menü **Shell**.
 
+## Diktieren
+
+Drück `⌘⇧D` oder klick auf das Mikrofon unten rechts im Terminal und sprich. Stellwerk zeigt schon beim Sprechen, was
+es verstanden hat. `↩` setzt den Text in Claudes Eingabe, ohne ihn abzuschicken, `esc` bricht ab. Steht in der
+Eingabe schon etwas, beginnt das Diktat in einer neuen Zeile.
+
+Das Diktat nutzt die Spracherkennung von macOS, auf deinem Mac, wo die Sprache es unterstützt, und in der Sprache der
+App. Beim ersten Mal fragt macOS nach Zugriff auf Mikrofon und Spracherkennung.
+
 ## Benachrichtigungen
 
 Wird eine Session fertig oder braucht eine Freigabe, während du in einem anderen Tab bist, erscheint oben rechts

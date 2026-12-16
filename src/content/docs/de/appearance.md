@@ -1,7 +1,7 @@
 ---
 title: Stile und Sprache
 description: Classic hell und dunkel, fünf weitere Stile, Akzentfarbe, Schriftgröße und die Sprache der App.
-order: 6
+order: 7
 ---
 
 ## Classic

@@ -1,7 +1,7 @@
 ---
 title: Styles and language
 description: Classic light and dark, five more styles, accent color, font size and the language of the app.
-order: 6
+order: 7
 ---
 
 ## Classic
