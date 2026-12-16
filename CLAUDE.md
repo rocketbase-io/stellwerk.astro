@@ -14,6 +14,7 @@ Website für Stellwerk, das Open-Source-Terminal für Claude Code. Astro 7, Tail
 - Zweisprachig: Englisch unter `/` (Standard), Deutsch unter `/de/`. Die Startseite ist `src/components/home/Home.astro` mit `lang`; `src/pages/index.astro` und `src/pages/de/index.astro` binden sie nur ein. Impressum, Datenschutz und 404 gibt es je einmal (Rechtstexte nur Deutsch, 404 Englisch mit deutscher Zeile).
 - Texte: Startseite in `src/i18n/home.ts`, Navigation, Footer und Schalter in `src/i18n/ui.ts`. Jede Änderung in beiden Sprachen.
 - Sprachwahl: Ein Kopfskript auf `/` schickt Browser, deren erste Sprache aus en/de Deutsch ist, nach `/de/`. Der Umschalter in der Navigation speichert die Wahl in `localStorage.lang`, die dann Vorrang hat. Beide Startseiten verweisen per `hreflang` aufeinander.
+- Doku: Markdown in `src/content/docs/<en|de>/<seite>.md` (gleiche Dateinamen in beiden Sprachen, `order` im Frontmatter), Seitenvorlage `src/components/docs/DocsPage.astro`, Bilder in `src/assets/docs/` (Aufnahmen aus der App per Dev-Hooks). Menünamen wie in der App (`src/shared/locales/*/app.json` dort). OG-Bilder und `llms.txt` lesen die Doku selbst.
 - Bei einer neuen Seite auch `src/pages/og/[...slug].ts` und `src/pages/llms.txt.ts` ergänzen, dann `pnpm og:capture <slug>`.
 - Das App-Fenster im Hero ist HTML (`src/components/visuals/AppWindow.astro`), keine Aufnahme. Die Ausschnitte in den Funktionskarten stehen in `Home.astro`. Beispieldaten aus den Demo-Screenshots der App (Projekt „webshop“).
 - Styles: Tokens in `src/styles/tokens/primitives.css` und `src/styles/themes/stellwerk.css`, Seitenkomponenten in `src/styles/stellwerk.css`. Tailwind ist für Einzelfälle da.
@@ -27,7 +28,7 @@ Die CI liegt in `brand/` (Übersicht `brand/ci/index.html` und `stellwerk-ci.pdf
 - Linienfarben für Projekte: Violett, Pink, Türkis, Koralle, Indigo, Silber.
 - Schriften: Barlow Semi Condensed 700 für Überschriften und die Wortmarke, 600 in Versalien für Rubriken (`.eyebrow`); Inter für Text; JetBrains Mono für Code und alles aus dem Terminal.
 - Hell und dunkel. Ohne Wahl gilt die Systemeinstellung, der Schalter speichert in `localStorage.theme`. App-Fenster und Ausschnitte folgen dem Seiten-Theme (die App bekommt ein helles Theme); nur der Shell-Kasten trägt `.theme-dark` und bleibt dunkel.
-- Die App zeigt „wartet“ noch blau, die CI sieht Gelb vor. Texte nennen deshalb keine Statusfarbe, bis die App umgestellt ist.
+- Die App zeigt „wartet“ im Standardstil Classic gelb wie die CI, in den übrigen Stilen blau. Texte zum Status nennen die Farbe nur, wo es um Classic geht.
 - Wortmarke klein: „stellwerk“ (Logo, Footer, OG-Bilder); im Fließtext „Stellwerk“.
 - Icons kommen aus `brand/logo/` per `pnpm scene:sync`: `favicon.svg` (alle Lampen) als Favicon und Bildmarke in Navigation und Footer, das reduzierte Icon für PWA-Icons, `logo-tracks.svg` für die Ladeanzeige, `favicon-green|yellow|red.svg` als Status (404 nutzt Rot).
 - Szene: Gleisfarben und Grund je Theme über Tokens (`--scene-*`), die CSS-Regeln am Ende von `stellwerk.css` überschreiben die Farben aus dem SVG. Scheinwerfer setzt `Scene.astro` zur Laufzeit an Loks und Straßenfahrzeuge (Stirnseite aus der Sprite-Kontur), sichtbar nur dunkel.

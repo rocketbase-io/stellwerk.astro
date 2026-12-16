@@ -37,6 +37,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Process image - priority: explicit prop > local screenshot override > generated OG template
 // Screenshots prefer .jpg (smaller for photographic content); fall back to .png if present.
 const pathnameSlug = Astro.url.pathname.replace(/^\/|\/$/g, '') || 'index';
+// Seiten mit Unterseiten (Doku-Übersicht) liegen als `<pfad>/overview.png`, sonst kollidiert die Datei mit dem Ordner.
+const ogSlug = /(^|\/)docs$/.test(pathnameSlug) ? `${pathnameSlug}/overview` : pathnameSlug;
 let ogImage: string;
 let ogImageSource: 'custom' | 'screenshot' | 'generated';
 let screenshotExt: 'jpg' | 'png' | null = null;
@@ -54,7 +56,7 @@ if (image) {
     ogImage = new URL(`/og-screenshots/${pathnameSlug}.${screenshotExt}`, Astro.site).toString();
     ogImageSource = 'screenshot';
   } else {
-    ogImage = new URL(`/og/${pathnameSlug}.png`, Astro.site).toString();
+    ogImage = new URL(`/og/${ogSlug}.png`, Astro.site).toString();
     ogImageSource = 'generated';
   }
 }

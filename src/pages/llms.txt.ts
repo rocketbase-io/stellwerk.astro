@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
 import siteConfig from '@/config/site.config';
+import { docHref, docParts, docsFor } from '@/lib/docs';
 
 /** /llms.txt: kurze Inhaltsübersicht für Sprachmodelle (llmstxt.org). */
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = async ({ site }) => {
   const base = (site?.toString() || `${siteConfig.url}/`).replace(/\/$/, '');
   const body = `# ${siteConfig.name}
 
@@ -18,6 +19,12 @@ Status: open source, early stage. Source code: ${siteConfig.repo.url}
 
 - [Home (English)](${base}/): idea, features, data sources, contributing
 - [Startseite (Deutsch)](${base}/de/): the same page in German
+
+## Documentation
+
+${(await docsFor('en')).map((e) => `- [${e.data.title}](${base}${docHref('en', docParts(e).page)}): ${e.data.description}`).join('\n')}
+
+German documentation lives under ${base}/de/docs/.
 
 ## Legal (German only)
 

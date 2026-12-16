@@ -1,0 +1,51 @@
+---
+title: Sessions and projects
+nav: Sessions and projects
+description: See at a glance which session works, which is done and which waits for you, sorted by project.
+order: 3
+---
+
+## Status in every tab
+
+Each tab shows whether Claude is **working**, **done** or **waiting for you**, together with the session name,
+the branch and the context size. When Claude waits for an approval, the tab says **approval**, and the project
+header counts how many sessions are working or waiting. Collapsed projects keep showing those counts.
+
+Hover over the context size to see context, output and total tokens of the session.
+
+## Projects and subgroups
+
+Tabs are grouped into **projects**, one per project folder. Create one with **New project** (`⌘⇧T`), add tabs
+with the **+** next to its name, and reorder projects by drag and drop. Inside a project you can create
+**subgroups** from the project's context menu and drag tabs into them.
+
+## Sessions that know about each other
+
+Claude sessions in the same project know which other sessions work there: name, topic, folder and branch.
+They only have to coordinate when there is a real conflict. If two sessions change the same file that is not
+committed yet, Stellwerk reports a **conflict** in both tabs and names the file and the other session.
+
+Messages that sessions send each other appear in the header above the terminal. Messages that start with
+“Agreement:” are listed there as **agreements**.
+
+You can switch this off in the **Shell** menu.
+
+## Notifications
+
+When a session finishes or needs an approval while you look at another tab, a small notification appears at
+the top right. Click it to jump straight into the session.
+
+## Limits
+
+At the bottom of the sidebar you see your account, your plan and the **5-hour** and **weekly limit** as bars with
+their reset time. Stellwerk updates them after every Claude reply; “2 min ago” below tells you how fresh they are.
+
+## Sessions survive restarts
+
+When you quit, Stellwerk remembers the Claude session of every tab and continues it on the next start with
+`claude --resume`. Sessions you closed land in the **Resume** drawer, with search.
+
+## Not only Claude
+
+Stellwerk also recognises **Codex**, **Gemini CLI**, **Aider** and **opencode**. Without an AI tool it is a fast
+terminal with WebGL rendering, truecolor, clickable links and drag and drop for files and images.

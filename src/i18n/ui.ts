@@ -32,6 +32,7 @@ export const ui = {
       { hash: 'features', label: 'Features' },
       { hash: 'data', label: 'Your data' },
       { hash: 'open-source', label: 'Open source' },
+      { href: '/docs/', label: 'Docs' },
     ],
     footerText:
       'A terminal for Claude Code that keeps every session in view. Open source, runs locally on your Mac.',
@@ -42,6 +43,10 @@ export const ui = {
     footerLegal: 'Legal',
     imprint: 'Imprint (German)',
     privacy: 'Privacy policy (German)',
+    docs: 'Docs',
+    docsNav: 'Documentation',
+    docsPrev: 'Previous',
+    docsNext: 'Next',
   },
   de: {
     homeLabel: 'Stellwerk Startseite',
@@ -56,6 +61,7 @@ export const ui = {
       { hash: 'features', label: 'Funktionen' },
       { hash: 'data', label: 'Deine Daten' },
       { hash: 'open-source', label: 'Open Source' },
+      { href: '/de/docs/', label: 'Doku' },
     ],
     footerText:
       'Ein Terminal für Claude Code, das jede Session im Blick behält. Quelloffen, läuft lokal auf deinem Mac.',
@@ -66,20 +72,27 @@ export const ui = {
     footerLegal: 'Rechtliches',
     imprint: 'Impressum',
     privacy: 'Datenschutz',
+    docs: 'Doku',
+    docsNav: 'Dokumentation',
+    docsPrev: 'Zurück',
+    docsNext: 'Weiter',
   },
 } satisfies Record<Lang, unknown>;
 
-/** Hauptnavigation einer Sprache, mit Sprungmarken auf die Startseite. */
+/** Hauptnavigation einer Sprache: Sprungmarken auf die Startseite oder eigene Seiten (Doku). */
 export function mainLinks(lang: Lang) {
   const home = homePath(lang);
-  return ui[lang].nav.map((l) => ({ href: `${home}#${l.hash}`, label: l.label }));
+  return ui[lang].nav.map((l) => ({
+    href: 'href' in l ? l.href : `${home}#${l.hash}`,
+    label: l.label,
+  }));
 }
 
 export function footerColumns(lang: Lang) {
   const t = ui[lang];
   const links = mainLinks(lang);
   return [
-    { title: t.footerProject, links: links.slice(0, 3) },
+    { title: t.footerProject, links: [...links.slice(0, 3), links[4]] },
     {
       title: t.footerContribute,
       links: [
