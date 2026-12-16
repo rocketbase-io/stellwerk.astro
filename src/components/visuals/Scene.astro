@@ -57,7 +57,7 @@ const markup = svg
   // Lampenpunkte auf der linken Stirnseite eines Sprites, als Anteil von Breite und Höhe,
   // dazu der Versatz bis zur gegenüberliegenden (rechten, verdeckten) Stirnseite
   type Lamp = { x: number; y: number; ground: number };
-  type Face = { points: Lamp[]; shiftX: number; shiftY: number };
+  type Face = { points: Lamp[]; shiftX: number; shiftY: number; heads?: Lamp[] };
   const faces = new Map<string, Promise<Face | null>>();
 
   /*
@@ -156,6 +156,45 @@ const markup = svg
       [24, 95],
     ],
   };
+  // Rückansichten: Frontscheinwerfer am rechten Ende (der hintere ist teils vom Dach verdeckt)
+  const HEADS: Record<string, [number, number][]> = {
+    'bus-rear-coral': [
+      [72.8, 25],
+      [91.8, 38],
+    ],
+    'bus-rear-violet': [
+      [72.8, 28],
+      [91.8, 38],
+    ],
+    'minivan-rear-violet': [
+      [76, 13],
+      [94, 31],
+    ],
+    'minivan-rear-graphite': [
+      [78, 19],
+      [95, 34],
+    ],
+    'taxi-rear-white': [
+      [72, 7],
+      [93, 23],
+    ],
+    'trolley-rear-pink': [
+      [86, 16],
+      [98, 22],
+    ],
+    'coupe-rear-indigo': [
+      [77, 21],
+      [92, 29],
+    ],
+    'mini-rear-teal': [
+      [69, 13],
+      [88, 30],
+    ],
+    'boxtruck-silver-coral': [
+      [72, 25],
+      [92, 36],
+    ],
+  };
   const spriteName = (src: string) =>
     src
       .split('/')
@@ -211,8 +250,17 @@ const markup = svg
               });
               // Verdeckte Front: so weit nach rechts oben wie die rechte Kante vom äußeren Licht
               const lengthX = right - Math.max(...points.map((p) => p.x * w));
+              const heads = HEADS[spriteName(src)]?.map(([px, py]) => {
+                const x = Math.min(w - 1, Math.round((px / 100) * w));
+                return {
+                  x: px / 100,
+                  y: py / 100,
+                  ground: Math.max(bottom[x], (py / 100) * h) / h,
+                };
+              });
               return resolve({
                 points,
+                heads,
                 shiftX: lengthX / w,
                 shiftY: (-lengthX * (0.5 / 0.866)) / h,
               });
@@ -312,8 +360,14 @@ const markup = svg
       const drop = (p.ground - p.y) * h;
       if (towardsViewer) {
         front.append(beam(lx, ly, drop, DOWN_LEFT, size), dot(lx, ly, size.lamp * 0.6, '#fff6d6'));
-      } else {
+      } else if (!face.heads) {
         front.append(beam(lx + face.shiftX * w, ly + face.shiftY * h, drop, UP_RIGHT, size));
+      }
+    }
+    // Rückansicht mit eingetragenen Frontscheinwerfern: Kegel genau dort
+    if (!towardsViewer && face.heads) {
+      for (const p of face.heads) {
+        front.append(beam(x + p.x * w, y + p.y * h, (p.ground - p.y) * h, UP_RIGHT, size));
       }
     }
     if (towardsViewer) {
