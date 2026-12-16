@@ -54,21 +54,118 @@ const markup = svg
   const UP_RIGHT = [0.866, -0.5];
   const ACROSS = [0.866, 0.5];
 
-  // Lampenpunkte auf der Stirnseite, als Anteil von Breite und Höhe des Sprites
+  // Lampenpunkte auf der linken Stirnseite eines Sprites, als Anteil von Breite und Höhe,
+  // dazu der Versatz bis zur gegenüberliegenden (rechten, verdeckten) Stirnseite
   type Lamp = { x: number; y: number; ground: number };
-  const fronts = new Map<string, Promise<Lamp[] | null>>();
+  type Face = { points: Lamp[]; shiftX: number; shiftY: number };
+  const faces = new Map<string, Promise<Face | null>>();
 
   /*
-   * Stirnseite aus der Kontur des Sprites: Die vorderste deckende Spalte (links bei Fahrt nach
-   * links unten, rechts bei Fahrt nach rechts oben) ist die hintere Ecke der Stirnseite. Von
-   * dort läuft deren Unterkante schräg nach unten bis zur vorderen Ecke, dem tiefsten Punkt
-   * in diesem Bereich; danach steigt die Längsseite wieder an. Zwischen beiden Ecken liegen
-   * die Lampen, jeweils auf halber Höhe der Kontur an ihrer Stelle.
+   * Die linke Stirnseite aus der Kontur: Die äußerste linke deckende Spalte ist ihre hintere
+   * Ecke. Von dort läuft die Unterkante schräg nach unten bis zur vorderen Ecke, dem tiefsten
+   * Punkt im vorderen Teil; danach steigt die Längsseite wieder an. Zwischen beiden Ecken liegen
+   * die Lampen, jeweils auf halber Höhe der Kontur. Bei Fahrzeugen nach links unten ist das die
+   * Front, bei Rückansichten (Fahrt nach rechts oben) das Heck. Deren Front liegt parallel dazu
+   * am anderen Ende: um die Fahrzeuglänge entlang der Gleisachse verschoben.
    */
-  function readLamps(src: string, fromLeft: boolean, at: number[]): Promise<Lamp[] | null> {
-    const key = `${src}|${fromLeft}|${at.join(',')}`;
-    if (!fronts.has(key)) {
-      fronts.set(
+  /*
+   * Eingezeichnete Scheinwerfer (Front-Sprites) und Rücklichter (Rückansichten, „-rear-“), in
+   * Prozent von Breite und Höhe des Sprites, von Hand aus den Sprites abgelesen. Die Fahrzeuge
+   * sind keine sauberen Quader, die automatische Messung landet dort sonst auf der Haube.
+   * Neue Sprites ohne Eintrag fallen auf die Messung zurück.
+   */
+  const LAMPS: Record<string, [number, number][]> = {
+    'compact-coral': [
+      [6, 57],
+      [29, 69],
+    ],
+    'minivan-white': [
+      [5, 70],
+      [25, 80],
+    ],
+    'suv-pink': [
+      [5, 67],
+      [27, 79],
+    ],
+    'pickup-indigo-white': [
+      [5, 73],
+      [27, 81],
+    ],
+    'trolley-teal': [
+      [3, 85],
+      [19, 90],
+    ],
+    'bus-coral': [
+      [3, 80],
+      [21, 86],
+    ],
+    'sedan-pink': [
+      [4, 70],
+      [25, 82],
+    ],
+    'truck-teal': [
+      [3, 76],
+      [21, 81],
+    ],
+    'van-white': [
+      [4, 68],
+      [26, 81],
+    ],
+    'taxi-white': [
+      [5, 67],
+      [23, 77],
+    ],
+    'ebus-indigo': [
+      [4, 90],
+      [19, 96],
+    ],
+    'bus-rear-coral': [
+      [3, 67],
+      [22, 80],
+    ],
+    'bus-rear-violet': [
+      [2, 68],
+      [21, 78],
+    ],
+    'minivan-rear-violet': [
+      [3, 57],
+      [21, 75],
+    ],
+    'minivan-rear-graphite': [
+      [2, 62],
+      [19, 77],
+    ],
+    'taxi-rear-white': [
+      [5, 57],
+      [26, 73],
+    ],
+    'trolley-rear-pink': [
+      [2, 82],
+      [14, 88],
+    ],
+    'coupe-rear-indigo': [
+      [7, 68],
+      [22, 76],
+    ],
+    'mini-rear-teal': [
+      [8, 52],
+      [27, 69],
+    ],
+    'boxtruck-silver-coral': [
+      [4, 84],
+      [24, 95],
+    ],
+  };
+  const spriteName = (src: string) =>
+    src
+      .split('/')
+      .pop()
+      ?.replace(/\.webp$/, '') ?? '';
+
+  function readFace(src: string, at: number[]): Promise<Face | null> {
+    const key = `${src}|${at.join(',')}`;
+    if (!faces.has(key)) {
+      faces.set(
         key,
         new Promise((resolve) => {
           const img = new Image();
@@ -95,32 +192,52 @@ const markup = svg
               top.push(t);
               bottom.push(b);
             }
-            // Spalten in Fahrtrichtung von vorn nach hinten
-            const cols = [...Array(w).keys()];
-            if (!fromLeft) cols.reverse();
-            const start = cols.findIndex((x) => bottom[x] >= 0);
-            if (start < 0) return resolve(null);
-            let corner = start;
-            for (let i = start; i < start + w * 0.5 && i < w; i++) {
-              if (bottom[cols[i]] > bottom[cols[corner]]) corner = i;
+            const left = bottom.findIndex((b) => b >= 0);
+            const right = w - 1 - [...bottom].reverse().findIndex((b) => b >= 0);
+            if (left < 0) return resolve(null);
+            let corner = left;
+            for (let x = left; x < left + w * 0.5 && x < w; x++) {
+              if (bottom[x] > bottom[corner]) corner = x;
             }
-            resolve(
-              at.map((t) => {
-                const x = cols[Math.round(start + (corner - start) * t)];
+            const known = LAMPS[spriteName(src)];
+            if (known) {
+              const points = known.map(([px, py]) => {
+                const x = Math.min(w - 1, Math.round((px / 100) * w));
+                return {
+                  x: px / 100,
+                  y: py / 100,
+                  ground: Math.max(bottom[x], (py / 100) * h) / h,
+                };
+              });
+              // Verdeckte Front: so weit nach rechts oben wie die rechte Kante vom äußeren Licht
+              const lengthX = right - Math.max(...points.map((p) => p.x * w));
+              return resolve({
+                points,
+                shiftX: lengthX / w,
+                shiftY: (-lengthX * (0.5 / 0.866)) / h,
+              });
+            }
+            // Länge entlang der Achse, als waagerechter Anteil: rechte Kante minus Stirnbreite
+            const lengthX = right - corner;
+            resolve({
+              points: at.map((t) => {
+                const x = Math.round(left + (corner - left) * t);
                 return {
                   x: x / w,
                   y: (top[x] + (bottom[x] - top[x]) * 0.5) / h,
                   ground: bottom[x] / h,
                 };
-              })
-            );
+              }),
+              shiftX: lengthX / w,
+              shiftY: (-lengthX * (0.5 / 0.866)) / h,
+            });
           };
           img.onerror = () => resolve(null);
           img.src = src;
         })
       );
     }
-    return fronts.get(key)!;
+    return faces.get(key)!;
   }
 
   function gradient(
@@ -141,52 +258,81 @@ const markup = svg
     defs.append(g);
   }
 
-  async function addHeadlight(
+  type LightSize = { length: number; spread: number; lamp: number; at: number[] };
+
+  function beam(lx: number, ly: number, drop: number, dir: number[], size: LightSize) {
+    const at = (along: number, across: number, down = 0) =>
+      `${(lx + dir[0] * along + ACROSS[0] * across).toFixed(1)},${(ly + dir[1] * along + ACROSS[1] * across + down).toFixed(1)}`;
+    const polygon = document.createElementNS(NS, 'polygon');
+    polygon.setAttribute(
+      'points',
+      [
+        at(0, -size.lamp * 0.6),
+        at(0, size.lamp * 0.6),
+        at(size.length, size.spread, drop),
+        at(size.length, -size.spread, drop),
+      ].join(' ')
+    );
+    polygon.setAttribute('fill', `url(#${dir === DOWN_LEFT ? 'headlight-dl' : 'headlight-ur'})`);
+    return polygon;
+  }
+
+  function dot(cx: number, cy: number, r: number, fill: string) {
+    const circle = document.createElementNS(NS, 'circle');
+    circle.setAttribute('cx', cx.toFixed(1));
+    circle.setAttribute('cy', cy.toFixed(1));
+    circle.setAttribute('r', r.toFixed(1));
+    circle.setAttribute('fill', fill);
+    return circle;
+  }
+
+  /*
+   * Fahrt nach links unten: Scheinwerfer auf der sichtbaren Front, Kegel davor.
+   * Fahrt nach rechts oben (Rückansicht): rote Rücklichter am sichtbaren Heck, die Kegel kommen
+   * von der verdeckten Front am anderen Ende und liegen hinter dem Fahrzeug.
+   */
+  async function addLights(
     group: SVGGElement,
     image: SVGImageElement,
-    dir: number[],
-    size: { length: number; spread: number; lamp: number; at: number[] }
+    towardsViewer: boolean,
+    size: LightSize
   ) {
-    const href = image.getAttribute('href') ?? '';
-    const points = await readLamps(href, dir === DOWN_LEFT, size.at);
-    if (!points) return;
+    const face = await readFace(image.getAttribute('href') ?? '', size.at);
+    if (!face) return;
     const x = Number(image.getAttribute('x'));
     const y = Number(image.getAttribute('y'));
     const w = Number(image.getAttribute('width'));
     const h = Number(image.getAttribute('height'));
 
-    const g = document.createElementNS(NS, 'g');
-    g.setAttribute('class', 'headlight');
-    const beams: SVGElement[] = [];
-    const lamps: SVGElement[] = [];
-    for (const point of points) {
-      const lx = x + point.x * w;
-      const ly = y + point.y * h;
-      // Der Kegel endet auf dem Boden: um den Abstand Lampe–Unterkante tiefer
-      const drop = (point.ground - point.y) * h;
-      const at = (along: number, across: number, down = 0) =>
-        `${(lx + dir[0] * along + ACROSS[0] * across).toFixed(1)},${(ly + dir[1] * along + ACROSS[1] * across + down).toFixed(1)}`;
-      const beam = document.createElementNS(NS, 'polygon');
-      beam.setAttribute(
-        'points',
-        [
-          at(0, -size.lamp * 0.6),
-          at(0, size.lamp * 0.6),
-          at(size.length, size.spread, drop),
-          at(size.length, -size.spread, drop),
-        ].join(' ')
-      );
-      beam.setAttribute('fill', `url(#${dir === DOWN_LEFT ? 'headlight-dl' : 'headlight-ur'})`);
-      beams.push(beam);
-      const lamp = document.createElementNS(NS, 'circle');
-      lamp.setAttribute('cx', lx.toFixed(1));
-      lamp.setAttribute('cy', ly.toFixed(1));
-      lamp.setAttribute('r', (size.lamp * 0.6).toFixed(1));
-      lamp.setAttribute('fill', '#fff6d6');
-      lamps.push(lamp);
+    const front = document.createElementNS(NS, 'g');
+    front.setAttribute('class', 'headlight');
+    for (const p of face.points) {
+      const lx = x + p.x * w;
+      const ly = y + p.y * h;
+      const drop = (p.ground - p.y) * h;
+      if (towardsViewer) {
+        front.append(beam(lx, ly, drop, DOWN_LEFT, size), dot(lx, ly, size.lamp * 0.6, '#fff6d6'));
+      } else {
+        front.append(beam(lx + face.shiftX * w, ly + face.shiftY * h, drop, UP_RIGHT, size));
+      }
     }
-    g.append(...beams, ...lamps);
-    group.append(g);
+    if (towardsViewer) {
+      group.append(front);
+      return;
+    }
+    // Kegel hinter das Fahrzeug, Rücklichter davor
+    group.insertBefore(front, image);
+    const tail = document.createElementNS(NS, 'g');
+    tail.setAttribute('class', 'headlight');
+    for (const p of face.points) {
+      const lx = x + p.x * w;
+      const ly = y + p.y * h;
+      tail.append(
+        dot(lx, ly, size.lamp * 1.1, 'rgb(255 75 75 / 0.35)'),
+        dot(lx, ly, size.lamp * 0.5, '#ff4b4b')
+      );
+    }
+    group.append(tail);
   }
 
   if (svg) {
@@ -202,15 +348,13 @@ const markup = svg
       const loco = [...train.querySelectorAll<SVGImageElement>('image')].find((img) =>
         (img.getAttribute('href') ?? '').includes('/loco')
       );
-      if (loco)
-        addHeadlight(train, loco, DOWN_LEFT, { length: 340, spread: 75, lamp: 12, at: [0.5] });
+      if (loco) addLights(train, loco, true, { length: 340, spread: 75, lamp: 12, at: [0.5] });
     });
     // Straßenfahrzeuge: .rev fährt nach links unten, .fwd nach rechts oben.
     svg.querySelectorAll<SVGGElement>('.car').forEach((car) => {
       const image = car.querySelector<SVGImageElement>('image');
-      const dir = car.classList.contains('fwd') ? UP_RIGHT : DOWN_LEFT;
       if (image)
-        addHeadlight(car, image, dir, {
+        addLights(car, image, !car.classList.contains('fwd'), {
           length: 150,
           spread: 22,
           lamp: 5,
