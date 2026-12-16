@@ -1,12 +1,13 @@
 ---
 title: Data and privacy
 nav: Data and privacy
-description: Which local files Stellwerk reads, the two entries it writes to Claude's settings, and how to turn them off.
-order: 8
+description: Which local files Stellwerk reads, the two entries it writes to Claude's settings, what the editor downloads, and how to turn things off.
+order: 10
 ---
 
 Stellwerk **reads** Claude Code's local files and never writes into them, with two exceptions in `settings.json`
-described below. Nothing leaves your Mac: Stellwerk has no server and no account of its own.
+described below. Stellwerk has no server and no account of its own. Your files and sessions never leave your Mac.
+The editor downloads its language servers, see below.
 
 The files are not documented and can change with Claude updates. That is why all reading happens in one place in
 the code and copes with missing fields.
@@ -40,3 +41,19 @@ Turn it off under **Shell › Coordinate sessions in a project (Claude hook)**.
 Titles and descriptions of work blocks are written by Claude (`claude -p --model haiku`, without tools and
 without a saved session). Turn it off under **Shell › Summarize work blocks with Claude**; Stellwerk then uses
 texts from your prompts and commits.
+
+## Editor: downloads and local history
+
+The editor downloads a language server the first time you open a project or file that needs it, in a fixed version
+whose checksum Stellwerk verifies. The sources are npm, GitHub, Open VSX, the Eclipse Foundation and JetBrains (for
+Kotlin, only after you agree). Servers go into Stellwerk's app data, never into your project. If a server is
+already installed on your Mac, Stellwerk uses that one and downloads nothing.
+
+Some servers fetch data themselves: the YAML, JSON and XML servers download schemas, such as the one for GitHub
+workflows or `pom.xml`. The Maven support reads your local Maven repository and can query Maven Central like
+Maven itself.
+
+The **local history** of the editor keeps earlier versions of the files you edit for 30 days, also in the app data.
+Breakpoints and editor settings stay on your Mac as well.
+
+Plugins can talk to other services, for example the GitHub plugin through `gh`. See [Plugins](/docs/plugins/).

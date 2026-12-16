@@ -17,9 +17,11 @@ Ein Stellwerk behält alle Züge im Blick und stellt die Weichen. Stellwerk mach
 
 - [Loslegen](/de/docs/getting-started/): Stellwerk installieren und das erste Projekt öffnen.
 - [Sessions und Projekte](/de/docs/sessions/): Status, Projektgruppen, Benachrichtigungen, Fortsetzen nach dem Neustart.
-- [Editor und Git](/de/docs/editor-and-git/): Dateien bearbeiten und committen, ohne das Fenster zu verlassen.
+- [Editor und Sprachen](/de/docs/editor/): Vervollständigung und Navigation für 30 Sprachen, Tests, Builds und ein Java-Debugger.
+- [Git](/de/docs/git/): die Git-Sicht, Blame, Dateiverlauf und lokaler Verlauf.
 - [Zeiterfassung](/de/docs/time-tracking/): Arbeitsblöcke aus deinen Sessions, je Projekt und gesamt.
 - [Stile und Sprache](/de/docs/appearance/): Classic hell und dunkel, fünf weitere Stile, Akzentfarbe, Sprache.
+- [Plugins](/de/docs/plugins/): Ansichten, Themes und Sprachserver, und was ein Plugin darf.
 - [Tastenkürzel](/de/docs/shortcuts/)
 - [Daten und Datenschutz](/de/docs/data/): welche Dateien Stellwerk liest und was es schreibt.
 

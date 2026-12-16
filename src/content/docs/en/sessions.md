@@ -30,6 +30,15 @@ Messages that sessions send each other appear in the header above the terminal. 
 
 You can switch this off in the **Shell** menu.
 
+## Dictation
+
+Press `⌘⇧D`, or click the microphone at the bottom right of the terminal, and speak. Stellwerk shows what it
+understands as you talk. `↩` puts the text into Claude's prompt without sending it, `esc` cancels. If the prompt
+already has text, the dictation starts on a new line.
+
+Dictation uses the speech recognition of macOS, on your Mac where the language supports it, in the language of the
+app. The first time, macOS asks for access to the microphone and to speech recognition.
+
 ## Notifications
 
 When a session finishes or needs an approval while you look at another tab, a small notification appears at

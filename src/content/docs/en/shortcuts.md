@@ -2,7 +2,7 @@
 title: Keyboard shortcuts
 nav: Shortcuts
 description: All keyboard shortcuts of Stellwerk on macOS, with the Windows and Linux variants.
-order: 7
+order: 9
 ---
 
 | macOS                      | Action                                        |
@@ -20,6 +20,23 @@ order: 7
 | `⌘C` / `⌘V` / `⌘A` / `⌘K`  | copy / paste / select all / clear             |
 | `⌘+` / `⌘-` / `⌘0`         | larger / smaller / actual size                |
 | `⇧↩`                       | line break in Claude                          |
+| `⌘⇧D`                      | dictate into Claude's prompt                  |
 
 On Windows and Linux: `Ctrl+Shift+T/W/C/V/A/K/E/P/S/J`, `Ctrl+Shift+G` (new project), `Ctrl+Alt+G/E/U`,
 `Alt+1…9`, `Ctrl+PageUp/PageDown`, `F2`.
+
+## In the editor
+
+| macOS                      | Action                                              |
+| -------------------------- | --------------------------------------------------- |
+| `⌘O`                       | find a class or symbol in the project               |
+| `⌘` + click / `F12`        | go to definition                                    |
+| `⇧F12`                     | show usages                                         |
+| `⇧F6`                      | rename                                              |
+| `⌥↩`                       | quick fixes                                         |
+| `⌃⌥O`                      | optimize imports                                    |
+| `⌃⌥H` / `⌃H`               | call hierarchy / type hierarchy                     |
+| `⌥⌘Z`                      | roll back the selected lines to the last commit     |
+| `⌘F8`                      | toggle breakpoint                                   |
+| `F9` / `F8` / `F7` / `⇧F8` | debugger: resume / step over / step into / step out |
+| `⌘F2`                      | stop the program in the debugger                    |

@@ -7,6 +7,17 @@
   # Plausible (cookielos). Die ID ist öffentlich, sie steht ohnehin im HTML.
   PUBLIC_PLAUSIBLE_SCRIPT_ID = "pa-omUDimo5-bExssDxeU43x"
 
+# Alte Doku-Seite „Editor und Git“ ist in „Editor“ und „Git“ aufgeteilt.
+[[redirects]]
+  from = "/docs/editor-and-git/*"
+  to = "/docs/editor/"
+  status = 301
+
+[[redirects]]
+  from = "/de/docs/editor-and-git/*"
+  to = "/de/docs/editor/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]

@@ -1,7 +1,7 @@
 ---
 title: Zeiterfassung
 description: Arbeitsblöcke aus deinen Claude-Sessions, je Projekt und über alle Projekte.
-order: 5
+order: 6
 ---
 
 Stellwerk macht aus deinen Claude-Sessions **Arbeitsblöcke** in einem Wochenkalender. Ein Block endet nach einer
