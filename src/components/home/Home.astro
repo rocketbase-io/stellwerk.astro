@@ -7,6 +7,8 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
 import AppWindow from '@/components/visuals/AppWindow.astro';
 import Scene from '@/components/visuals/Scene.astro';
 import GitHubIcon from '@/components/site/GitHubIcon.astro';
+import DownloadIcon from '@/components/site/DownloadIcon.astro';
+import Stars from '@/components/site/Stars.astro';
 import siteConfig from '@/config/site.config';
 import { createSoftwareSchema } from '@/lib/schema';
 import { home } from '@/i18n/home';
@@ -20,6 +22,7 @@ const t = home[lang];
 const v = t.viz;
 const f = t.features.items;
 const repo = siteConfig.repo;
+const download = siteConfig.download;
 
 const alternates = LANGS.map((l) => ({ lang: l, href: homePath(l) }));
 
@@ -74,9 +77,14 @@ const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> 
             {t.hero.h1} <span class="hl">{t.hero.h1Accent}</span>
           </h1>
           <div class="hero-actions">
-            <a class="btn" href={repo.url} data-github="hero">
+            <a class="btn" href={download.preview} data-download="hero">
+              <DownloadIcon />
+              {t.hero.ctaDownload}
+            </a>
+            <a class="btn btn-ghost" href={repo.url} data-github="hero">
               <GitHubIcon />
               {t.hero.ctaSource}
+              <Stars />
             </a>
             <a class="btn btn-ghost" href="#app" data-to-ide>
               {t.hero.ctaExcerpts}
@@ -373,6 +381,7 @@ const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> 
         <div class="note">
           <p set:html={t.data.note1} />
           <p set:html={t.data.note2} />
+          <p set:html={t.data.note3} />
         </div>
       </div>
     </div>
@@ -393,18 +402,34 @@ const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> 
           <a class="btn" href={repo.url} data-github="band">
             <GitHubIcon />
             {t.oss.ctaRepo}
+            <Stars />
           </a>
           <a class="btn btn-ghost" href={`${repo.url}/issues`} data-github="issues">
             {t.oss.ctaIssues}
           </a>
         </div>
       </div>
-      <div class="shell-box theme-dark">
-        <div class="sb-head">{t.oss.shellHead}</div>
-        <pre><span class="p">$ </span>git clone {repo.url}.git
+      <div class="get">
+        <div class="dl-box">
+          <div class="sb-head">{t.oss.downloadHead}</div>
+          <p set:html={t.oss.downloadText} />
+          <div class="dl-actions">
+            <a class="btn" href={download.preview} data-download="band">
+              <DownloadIcon />
+              {t.oss.ctaDownload}
+            </a>
+            <a class="btn btn-ghost" href={download.releases} data-github="releases">
+              {t.oss.ctaReleases}
+            </a>
+          </div>
+        </div>
+        <div class="shell-box theme-dark">
+          <div class="sb-head">{t.oss.shellHead}</div>
+          <pre><span class="p">$ </span>git clone {repo.url}.git
 <span class="p">$ </span>cd {repo.label.split('/')[1]}
 <span class="p">$ </span>pnpm install   <span class="c">{t.oss.shellInstall}</span>
 <span class="p">$ </span>pnpm dev       <span class="c">{t.oss.shellDev}</span></pre>
+        </div>
       </div>
     </div>
   </section>

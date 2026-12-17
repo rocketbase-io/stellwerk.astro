@@ -18,6 +18,15 @@ export interface SiteConfig {
     url: string;
     /** Anzeige, z. B. "rocketbase-io/stellwerk" */
     label: string;
+    /** GitHub-Sterne erscheinen erst ab dieser Zahl (src/lib/stars.ts) */
+    showStarsFrom: number;
+  };
+  /** Fertige App aus den GitHub-Releases (Dateinamen fest, siehe release.yml im App-Repo) */
+  download: {
+    /** DMG der Vorabversion vom Zweig develop, wird bei jedem Vorab-Lauf ersetzt */
+    preview: string;
+    /** Übersicht aller Releases */
+    releases: string;
   };
   socialLinks: string[];
   twitter?: {
@@ -60,10 +69,16 @@ const siteConfig: SiteConfig = {
     zip: '21423',
     country: 'DE',
   },
-  // TODO: endgültige Adresse des Repositorys eintragen. Alle Links der Seite lesen sie von hier.
+  // Alle Links der Seite lesen Repository und Downloads von hier.
   repo: {
     url: 'https://github.com/rocketbase-io/stellwerk',
     label: 'rocketbase-io/stellwerk',
+    showStarsFrom: 50,
+  },
+  download: {
+    preview:
+      'https://github.com/rocketbase-io/stellwerk/releases/download/develop-latest/stellwerk-develop-macos-arm64.dmg',
+    releases: 'https://github.com/rocketbase-io/stellwerk/releases',
   },
   socialLinks: [],
   verification: {
