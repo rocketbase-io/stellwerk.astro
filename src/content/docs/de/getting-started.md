@@ -13,11 +13,11 @@ Claude Code musst du nicht extra einrichten. Stellwerk liest, was Claude ohnehin
 
 ## Installieren
 
-**Vorabversion.** Unter den [GitHub-Releases](https://github.com/rocketbase-io/stellwerk/releases) liegt eine DMG
-aus dem Entwicklungszweig. Sie ist noch nicht notarisiert, deshalb fragt macOS einmal nach: mit Rechtsklick ›
-Öffnen starten.
+**Vorabversion.** [DMG laden](https://github.com/rocketbase-io/stellwerk/releases/download/develop-latest/stellwerk-develop-macos-arm64.dmg),
+öffnen und Stellwerk in den Programme-Ordner ziehen. Sie entsteht aus dem Zweig `develop` und ist signiert und von
+Apple notarisiert. Alle Versionen stehen unter den [GitHub-Releases](https://github.com/rocketbase-io/stellwerk/releases).
 
-**Aus dem Quellcode.** Dafür brauchst du Node.js 22 oder neuer und pnpm.
+**Aus dem Quellcode.** Dafür brauchst du Node.js 24 und pnpm.
 
 ```sh
 git clone https://github.com/rocketbase-io/stellwerk.git
@@ -28,6 +28,20 @@ pnpm install:app   # prüft, baut und legt stellwerk.app nach /Applications
 
 Neue Versionen holst du mit `git pull` und noch einmal `pnpm install:app`. Läuft Stellwerk dabei, wird es nach
 `⌘Q` ersetzt und startet neu.
+
+## Updates
+
+Die App aus den Releases schaut auf GitHub nach neuen Versionen und lädt sie im Hintergrund. Eingespielt werden sie
+beim nächsten Beenden oder sofort, wenn du auf den Hinweis klickst und bestätigst. Tabs und Claude-Sessions kommen
+nach dem Neustart wieder.
+
+Im Menü **stellwerk**:
+
+- **Update-Kanal**: **Stabil** bekommt die Releases von `main`, **Vorab (develop)** jede Vorabversion.
+- **Nach Updates suchen…** prüft sofort.
+- **Updates automatisch laden**: Abgeschaltet fragt Stellwerk GitHub gar nicht mehr.
+
+Eine selbst gebaute App bekommt keine Updates; die holst du wie oben mit `git pull`.
 
 ## Erster Start
 

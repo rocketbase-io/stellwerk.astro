@@ -5,11 +5,16 @@ order: 8
 ---
 
 Plugins add **views**, **commands**, **status bar items**, **themes** and **language servers** to Stellwerk without
-changing the app. Two come with it:
+changing the app. Three come with it:
 
 - **GitHub** shows the GitHub Actions of a project: runs, jobs and logs, with re-run and cancel. It uses the login of
   the `gh` program.
 - **Resources** shows memory and CPU per tab, including everything that runs in it.
+- **Database** opens PostgreSQL, MySQL/MariaDB and SQLite databases of a project: schemas and tables as a tree,
+  table data in a grid and a console for SQL. It suggests connections it finds in the project (Spring config,
+  `.env`, `docker-compose`, SQLite files) and keeps passwords in the macOS keychain. Rows of a table with a primary
+  key can be edited; Stellwerk saves all changes in one transaction. A connection can be set to read-only. This
+  plugin is off at first: turn it on under **Plugins › Manage Plugins…**.
 
 ## Install and manage
 

@@ -16,6 +16,7 @@ export const home = {
       h1: 'Four sessions, three projects.',
       h1Accent: 'One Stellwerk.',
       lead: 'Stellwerk is a terminal with vertical tabs. Each tab shows whether Claude is working, finished or waiting for your approval, plus the branch, context size and how much of your 5-hour limit is left.',
+      ctaDownload: 'Download for Mac',
       ctaSource: 'Source on GitHub',
       ctaExcerpts: 'See it in action',
       facts: ['macOS, Apple Silicon', 'reads local files only', 'Electron · React · xterm.js'],
@@ -86,11 +87,27 @@ export const home = {
         },
         {
           title: 'An editor per project',
-          html: '<kbd>⌘E</kbd> switches to Monaco with a file tree, git markers and a diff against <code>HEAD</code>.',
+          html: '<kbd>⌘E</kbd> opens Monaco with completion and navigation for about 30 languages, test runs and a Java debugger.',
         },
         {
-          title: 'Drop in images',
-          html: 'Dragging files into the terminal inserts their paths. Claude Code then attaches images straight to the prompt.',
+          title: 'Git view',
+          html: '<kbd>⌘⇧G</kbd> shows history as a graph. Stage single hunks, stash, amend, and switch branches with uncommitted changes.',
+        },
+        {
+          title: 'Database access',
+          html: 'A plugin for Postgres, MySQL/MariaDB and SQLite with a table grid and a query console. Connections are suggested from Spring config, <code>.env</code> and <code>docker-compose</code>.',
+        },
+        {
+          title: 'Run profiles',
+          html: 'Start a project’s dev server from the sidebar. Stellwerk finds the address and shows the page with DevTools; errors from the page can go straight to Claude.',
+        },
+        {
+          title: 'Built-in browser',
+          html: '<kbd>⌘</kbd>-click a link in the terminal and it opens next to it. Pin pages to a tab, sign in once for all tabs.',
+        },
+        {
+          title: 'Updates itself',
+          html: 'The app from GitHub loads new versions in the background and installs them when you quit. Choose stable or preview.',
         },
         {
           title: 'Beyond Claude',
@@ -113,6 +130,8 @@ export const home = {
         'Stellwerk writes two entries to <code>~/.claude/settings.json</code>: a status line, so limits are current after every reply, and a hook that tells sessions in a group about each other. An existing status line keeps running. You can switch both off in the menu.',
       note2:
         'Claude writes the titles and descriptions of time blocks itself (<code>claude -p --model haiku</code>, without tools and without a saved session). This runs on your Claude account like any other prompt, and you can switch it off as well.',
+      note3:
+        'The app from GitHub asks GitHub for new versions. Turn off <b>stellwerk › Download updates automatically</b> and it stops asking.',
     },
     oss: {
       eyebrow: 'Open source',
@@ -121,7 +140,12 @@ export const home = {
       p: 'Missing a signal, or want to get it running on Linux? Open an issue or send a pull request.',
       ctaRepo: 'Open repository',
       ctaIssues: 'Issues',
-      shellHead: 'Run it locally',
+      downloadHead: 'Download the app',
+      downloadText:
+        'The preview build comes from the <code>develop</code> branch, signed and notarized by Apple. Open the DMG and drag Stellwerk to Applications. From then on it updates itself.',
+      ctaDownload: 'Download DMG',
+      ctaReleases: 'All releases',
+      shellHead: 'Or build it yourself',
       shellInstall: '# builds node-pty for Electron',
       shellDev: '# app with hot reload',
     },
@@ -158,6 +182,7 @@ export const home = {
       h1: 'Vier Sessions, drei Projekte.',
       h1Accent: 'Ein Stellwerk.',
       lead: 'Stellwerk ist ein Terminal mit vertikalen Tabs. Jeder Tab zeigt, ob Claude gerade arbeitet, fertig ist oder auf deine Freigabe wartet, dazu Branch, Kontextgröße und wie viel von deinem 5h-Limit übrig ist.',
+      ctaDownload: 'Für Mac laden',
       ctaSource: 'Quellcode auf GitHub',
       ctaExcerpts: 'Ausschnitte ansehen',
       facts: ['macOS, Apple Silicon', 'liest nur lokale Dateien', 'Electron · React · xterm.js'],
@@ -228,11 +253,27 @@ export const home = {
         },
         {
           title: 'Editor je Projekt',
-          html: '<kbd>⌘E</kbd> wechselt zu Monaco mit Dateibaum, Git-Markierungen und Diff gegen <code>HEAD</code>.',
+          html: '<kbd>⌘E</kbd> öffnet Monaco mit Vervollständigung und Navigation für rund 30 Sprachen, Testläufen und einem Java-Debugger.',
         },
         {
-          title: 'Bilder per Drag &amp; Drop',
-          html: 'Dateien ins Terminal ziehen fügt ihre Pfade ein. Claude Code hängt Bilder dann direkt an den Prompt.',
+          title: 'Git-Sicht',
+          html: '<kbd>⌘⇧G</kbd> zeigt den Verlauf als Graph. Einzelne Blöcke stagen, Stash, Amend und Branch wechseln trotz offener Änderungen.',
+        },
+        {
+          title: 'Datenbank-Zugriff',
+          html: 'Ein Plugin für Postgres, MySQL/MariaDB und SQLite mit Tabellenansicht und Abfrage-Konsole. Verbindungen schlägt es aus Spring-Konfiguration, <code>.env</code> und <code>docker-compose</code> vor.',
+        },
+        {
+          title: 'Startprofile',
+          html: 'Den Dev-Server eines Projekts aus der Seitenleiste starten. Stellwerk findet die Adresse und zeigt die Seite mit DevTools; Fehler der Seite gehen auf Wunsch direkt an Claude.',
+        },
+        {
+          title: 'Eingebauter Browser',
+          html: '<kbd>⌘</kbd>-Klick auf einen Link im Terminal öffnet ihn daneben. Seiten lassen sich am Tab anheften, angemeldet bist du einmal für alle Tabs.',
+        },
+        {
+          title: 'Updates von selbst',
+          html: 'Die App aus GitHub lädt neue Versionen im Hintergrund und spielt sie beim Beenden ein. Kanal Stabil oder Vorab.',
         },
         {
           title: 'Nicht nur Claude',
@@ -258,6 +299,8 @@ export const home = {
         'Zwei Einträge schreibt Stellwerk in <code>~/.claude/settings.json</code>: eine Statusline, damit die Limits nach jeder Antwort aktuell sind, und einen Hook, der Sessions einer Gruppe voneinander erzählt. Eine vorhandene Statusline läuft weiter. Beides lässt sich im Menü abschalten.',
       note2:
         'Titel und Beschreibung der Zeitblöcke schreibt Claude selbst (<code>claude -p --model haiku</code>, ohne Tools und ohne gespeicherte Session). Das läuft über dein Claude-Konto wie jeder andere Prompt und lässt sich ebenfalls abschalten.',
+      note3:
+        'Die App aus GitHub fragt dort nach neuen Versionen. Mit <b>stellwerk › Updates automatisch laden</b> schaltest du das ab.',
     },
     oss: {
       eyebrow: 'Open Source',
@@ -266,7 +309,12 @@ export const home = {
       p: 'Dir fehlt ein Signal, oder du willst es unter Linux zum Laufen bringen? Schreib ein Issue oder schick einen Pull Request.',
       ctaRepo: 'Repository öffnen',
       ctaIssues: 'Issues',
-      shellHead: 'Lokal starten',
+      downloadHead: 'App laden',
+      downloadText:
+        'Die Vorabversion kommt aus dem Zweig <code>develop</code>, signiert und von Apple notarisiert. DMG öffnen, Stellwerk in den Programme-Ordner ziehen. Danach hält es sich selbst aktuell.',
+      ctaDownload: 'DMG laden',
+      ctaReleases: 'Alle Releases',
+      shellHead: 'Oder selbst bauen',
       shellInstall: '# baut node-pty für Electron',
       shellDev: '# App mit Hot Reload',
     },

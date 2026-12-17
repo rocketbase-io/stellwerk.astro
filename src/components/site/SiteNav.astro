@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import GitHubIcon from './GitHubIcon.astro';
+import Stars from './Stars.astro';
 import siteConfig from '@/config/site.config';
 import { ui, mainLinks, homePath, type Lang } from '@/i18n/ui';
 
@@ -60,6 +61,7 @@ const otherHref = alternates?.find((a) => a.lang === otherLang)?.href ?? homePat
       <a class="btn btn-sm" href={siteConfig.repo.url} aria-label="GitHub" data-github="nav">
         <GitHubIcon size={15} />
         <span class="nav-gh-label">GitHub</span>
+        <Stars />
       </a>
     </div>
     <button
@@ -137,5 +139,12 @@ const otherHref = alternates?.find((a) => a.lang === otherLang)?.href ?? homePat
     .querySelectorAll<HTMLAnchorElement>('[data-github]')
     .forEach((a) =>
       a.addEventListener('click', () => track('GitHub', { stelle: a.dataset.github ?? '' }))
+    );
+
+  // Downloads der App zählen, ebenfalls mit der Stelle.
+  document
+    .querySelectorAll<HTMLAnchorElement>('[data-download]')
+    .forEach((a) =>
+      a.addEventListener('click', () => track('Download', { stelle: a.dataset.download ?? '' }))
     );
 </script>

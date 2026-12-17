@@ -7,7 +7,7 @@ order: 10
 
 Stellwerk **reads** Claude Code's local files and never writes into them, with two exceptions in `settings.json`
 described below. Stellwerk has no server and no account of its own. Your files and sessions never leave your Mac.
-The editor downloads its language servers, see below.
+The editor downloads its language servers, and the app asks GitHub for updates, see below.
 
 The files are not documented and can change with Claude updates. That is why all reading happens in one place in
 the code and copes with missing fields.
@@ -41,6 +41,12 @@ Turn it off under **Shell › Coordinate sessions in a project (Claude hook)**.
 Titles and descriptions of work blocks are written by Claude (`claude -p --model haiku`, without tools and
 without a saved session). Turn it off under **Shell › Summarize work blocks with Claude**; Stellwerk then uses
 texts from your prompts and commits.
+
+## Updates
+
+The app from the GitHub releases asks GitHub for new versions on start and now and then while it runs, and loads
+them from there. GitHub sees your IP address, as with any download. Turn it off under
+**stellwerk › Download updates automatically**. A build from source never asks.
 
 ## Editor: downloads and local history
 

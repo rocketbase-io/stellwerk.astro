@@ -13,10 +13,11 @@ Stellwerk needs no setup in Claude Code. It reads what Claude stores locally any
 
 ## Install
 
-**Preview build.** The [GitHub releases](https://github.com/rocketbase-io/stellwerk/releases) contain a DMG built
-from the development branch. It is not notarized yet, so macOS asks once: open it with right-click › Open.
+**Preview build.** [Download the DMG](https://github.com/rocketbase-io/stellwerk/releases/download/develop-latest/stellwerk-develop-macos-arm64.dmg),
+open it and drag Stellwerk to Applications. It is built from the `develop` branch, signed and notarized by Apple.
+All versions are on the [GitHub releases](https://github.com/rocketbase-io/stellwerk/releases) page.
 
-**From source.** You need Node.js 22 or newer and pnpm.
+**From source.** You need Node.js 24 and pnpm.
 
 ```sh
 git clone https://github.com/rocketbase-io/stellwerk.git
@@ -27,6 +28,20 @@ pnpm install:app   # checks, builds and puts stellwerk.app into /Applications
 
 To update, run `git pull` and `pnpm install:app` again. If Stellwerk is running, it is replaced after you quit
 it with `⌘Q` and starts again.
+
+## Updates
+
+The app from the releases looks for new versions on GitHub and loads them in the background. It installs them the
+next time you quit, or right away when you click the notice and confirm. Tabs and Claude sessions come back after
+the restart.
+
+In the **stellwerk** menu:
+
+- **Update channel**: **Stable** gets releases from `main`, **Preview (develop)** gets every preview build.
+- **Check for updates…** checks right now.
+- **Download updates automatically**: turned off, Stellwerk does not ask GitHub at all.
+
+A build from source gets no updates; update it with `git pull` as above.
 
 ## First start
 

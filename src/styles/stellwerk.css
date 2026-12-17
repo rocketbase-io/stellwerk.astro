@@ -1394,6 +1394,53 @@ section {
   color: var(--text-faint);
 }
 
+/* Sternzahl im GitHub-Knopf (erst ab repo.showStarsFrom) */
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 2px;
+  padding-left: 9px;
+  border-left: 1px solid currentColor;
+  border-left-color: rgb(255 255 255 / 0.35);
+  font-variant-numeric: tabular-nums;
+}
+.btn-ghost .stars {
+  border-left-color: var(--line-strong);
+}
+
+/* Download über dem Shell-Kasten */
+.get {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.dl-box {
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--night);
+  overflow: hidden;
+}
+.dl-box .sb-head {
+  padding: 8px 14px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.dl-box p {
+  margin: 0;
+  padding: 16px 16px 0;
+  color: var(--text-soft);
+  font-size: 15.5px;
+}
+.dl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px;
+}
+
 /* ---------- Footer ---------- */
 .foot {
   border-top: 1px solid var(--line);

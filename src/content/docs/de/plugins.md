@@ -5,11 +5,17 @@ order: 8
 ---
 
 Plugins ergänzen Stellwerk um **Ansichten**, **Befehle**, **Einträge in der Statusleiste**, **Themes** und
-**Sprachserver**, ohne die App zu ändern. Zwei sind dabei:
+**Sprachserver**, ohne die App zu ändern. Drei sind dabei:
 
 - **GitHub** zeigt die GitHub Actions eines Projekts: Läufe, Jobs und Logs, mit erneut starten und abbrechen. Es
   nutzt die Anmeldung des Programms `gh`.
 - **Ressourcen** zeigt Arbeitsspeicher und CPU je Tab, samt allem, was darin läuft.
+- **Datenbank** öffnet PostgreSQL-, MySQL/MariaDB- und SQLite-Datenbanken eines Projekts: Schemas und Tabellen als
+  Baum, Tabellendaten in einem Raster und eine Konsole für SQL. Verbindungen, die es im Projekt findet
+  (Spring-Konfiguration, `.env`, `docker-compose`, SQLite-Dateien), schlägt es vor, Passwörter liegen im
+  macOS-Schlüsselbund. Zeilen einer Tabelle mit Primärschlüssel lassen sich bearbeiten; Stellwerk speichert alle
+  Änderungen in einer Transaktion. Eine Verbindung lässt sich auf Nur-Lesen stellen. Das Plugin ist anfangs aus:
+  einschalten unter **Plugins › Plugins verwalten …**.
 
 ## Installieren und verwalten
 
