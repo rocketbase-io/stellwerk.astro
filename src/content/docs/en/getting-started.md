@@ -45,14 +45,13 @@ A build from source gets no updates; update it with `git pull` as above.
 
 ## First start
 
-Stellwerk asks whether you want Classic dark or Classic light. Both follow the same layout; you can switch later
-under **View › Appearance**, and pick one of five more styles under **View › Style**.
+Stellwerk asks whether you want it dark or light. You can switch later under **View › Appearance**.
 
-![The first-start dialog with Classic dark and Classic light](../../../assets/docs/first-start.png)
+![The first-start dialog with the choice between dark and light](../../../assets/docs/en/first-start.png)
 
 ## Your first project
 
-1. Click **New project** at the top of the sidebar (`⌘⇧T`) and pick a project folder.
+1. Click **Open project** at the top of the sidebar (`⌘⇧T`) and pick a project folder.
 2. Stellwerk opens a tab in that folder. Start `claude` as usual.
 3. Open more tabs in the same project with the **+** next to the project name.
 

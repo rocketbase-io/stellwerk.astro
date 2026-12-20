@@ -1,0 +1,27 @@
+---
+/**
+ * Eine Datei für den Editor im App-Fenster als HTML-Fragment, fertig eingefärbt. src/scripts/app-window.ts
+ * lädt es erst beim Anklicken. Inhalte aus demo-files.json (`pnpm demo:sync`).
+ */
+import { Code } from 'astro:components';
+import type { ComponentProps } from 'astro/types';
+import sources from '@/components/visuals/demo-files.json';
+
+export const partial = true;
+
+export function getStaticPaths() {
+  return Object.entries(sources).flatMap(([project, { files }]) =>
+    files.map((file, i) => ({ params: { file: `${project}-${i}` }, props: file }))
+  );
+}
+
+const { code, lang } = Astro.props;
+---
+
+<Code
+  code={code}
+  lang={lang as ComponentProps<typeof Code>['lang']}
+  themes={{ light: 'light-plus', dark: 'dark-plus' }}
+  defaultColor={false}
+  class="aw-code"
+/>

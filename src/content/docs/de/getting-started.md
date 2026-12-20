@@ -45,14 +45,14 @@ Eine selbst gebaute App bekommt keine Updates; die holst du wie oben mit `git pu
 
 ## Erster Start
 
-Stellwerk fragt, ob du Classic dunkel oder Classic hell möchtest. Beide haben denselben Aufbau; umstellen kannst
-du später unter **Darstellung › Erscheinungsbild**, fünf weitere Stile findest du unter **Darstellung › Stil**.
+Stellwerk fragt, ob du es dunkel oder hell möchtest. Umstellen kannst du später unter **Darstellung ›
+Erscheinungsbild**.
 
-![Der Dialog beim ersten Start mit Classic dunkel und Classic hell](../../../assets/docs/first-start.png)
+![Der Dialog beim ersten Start mit der Wahl zwischen dunkel und hell](../../../assets/docs/de/first-start.png)
 
 ## Dein erstes Projekt
 
-1. Klick oben in der Seitenleiste auf **Neues Projekt** (`⌘⇧T`) und wähl einen Projektordner.
+1. Klick oben in der Seitenleiste auf **Projekt öffnen** (`⌘⇧T`) und wähl einen Projektordner.
 2. Stellwerk öffnet einen Tab in diesem Ordner. Starte `claude` wie gewohnt.
 3. Weitere Tabs im selben Projekt öffnest du mit dem **+** neben dem Projektnamen.
 

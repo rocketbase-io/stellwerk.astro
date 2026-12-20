@@ -19,7 +19,7 @@ export const home = {
       ctaDownload: 'Download for Mac',
       ctaSource: 'Source on GitHub',
       ctaExcerpts: 'See it in action',
-      facts: ['macOS, Apple Silicon', 'reads local files only', 'Electron · React · xterm.js'],
+      facts: ['macOS, Apple Silicon', 'reads local files', 'Electron · React · xterm.js'],
     },
     idea: {
       eyebrow: 'The idea',
@@ -53,7 +53,7 @@ export const home = {
     features: {
       eyebrow: 'Excerpts',
       h2: 'What Stellwerk does today.',
-      lead: 'Everything here works in the current build. The examples come from a demo project called “webshop”.',
+      lead: 'Everything here works in the current build. The examples show sessions in Stellwerk itself and in commons-rest, our open-source library for Spring Boot.',
       items: {
         tabs: {
           h3: 'Claude at a glance',
@@ -82,8 +82,12 @@ export const home = {
       },
       more: [
         {
-          title: 'Project groups',
-          html: 'One group per project folder, sorted by drag &amp; drop. Collapsed, it still shows who is working and who is waiting.',
+          title: 'Colors and symbols',
+          html: 'Every project gets one of 16 colors and a logo, emoji or initials. Both also appear in the bar below the terminal, right where you type. A collapsed project still shows who is working and who is waiting.',
+        },
+        {
+          title: 'Dictation',
+          html: '<kbd>⌘⇧D</kbd> and speak. The text goes into Claude’s prompt, and you decide when to send it.',
         },
         {
           title: 'An editor per project',
@@ -92,10 +96,6 @@ export const home = {
         {
           title: 'Git view',
           html: '<kbd>⌘⇧G</kbd> shows history as a graph. Stage single hunks, stash, amend, and switch branches with uncommitted changes.',
-        },
-        {
-          title: 'Database access',
-          html: 'A plugin for Postgres, MySQL/MariaDB and SQLite with a table grid and a query console. Connections are suggested from Spring config, <code>.env</code> and <code>docker-compose</code>.',
         },
         {
           title: 'Run profiles',
@@ -115,10 +115,40 @@ export const home = {
         },
       ],
     },
+    tools: {
+      eyebrow: 'Right next to it',
+      h2: 'Database, REST and sync included.',
+      lead: 'Three jobs that usually mean opening another app. All three are off until you need them.',
+      more: 'More in the docs',
+      items: [
+        {
+          key: 'database',
+          h3: 'Look into the database',
+          p: 'The database plugin reads your Spring configuration, <code>.env</code> or <code>docker-compose</code> and suggests the matching connection: PostgreSQL, MySQL, MariaDB or SQLite. Browse tables, filter rows, run SQL with <kbd>⌘↩</kbd>, or draw an ER diagram of the schema. Changes to rows run in one transaction, after you have seen the SQL.',
+          alt: 'Database view of the project webshop with the rows of the table orders',
+          href: '/docs/plugins/#database',
+        },
+        {
+          key: 'rest',
+          h3: 'Try out the API',
+          p: 'Requests live as <code>.bru</code> files in your project, the format of Bruno. They go through Git and review like any other code, and Claude can write them too. An OpenAPI description or a <code>curl</code> command becomes a request in one step, and checks show whether the answer is right.',
+          alt: 'REST view of commons-rest: a GET request with parameters and its JSON answer, status 200, three of three checks passed',
+          href: '/docs/plugins/#rest',
+        },
+        {
+          key: 'sync',
+          h3: 'Continue on the other Mac',
+          badge: 'Beta',
+          p: 'One code connects your Macs, without an account. Projects and settings are the same everywhere, and “Continue here” opens the tabs and Claude sessions you left on the other one. Everything is encrypted on your Mac before it leaves. You can use our service or run your own with Docker.',
+          alt: 'Sync between devices: work is happening on “MacBook Pro”, with the button “Continue here”',
+          href: '/docs/sync/',
+        },
+      ],
+    },
     data: {
       eyebrow: 'Your data',
       h2: 'Stellwerk only reads along.',
-      lead: 'Everything Stellwerk shows comes from files Claude Code already keeps on your machine. Stellwerk itself has no account and no server.',
+      lead: 'Everything Stellwerk shows comes from files Claude Code already keeps on your machine. There is no account, and nothing is sent unless you turn on sync or agree to share anonymous usage numbers.',
       p: 'Claude’s files are undocumented and can change with any update. That is why all the reading happens in one place in the code and copes with missing fields. If you want to check what happens, it is all in the repository.',
       sources: [
         { label: 'Account, plan, limits', path: '~/.claude.json' },
@@ -154,21 +184,21 @@ export const home = {
       conflict: 'Conflict',
       alsoChangedBy: 'also changed by',
       agreement: 'Agreement:',
-      agreementText: 'Webhooks leaves CouponField alone, Checkout takes the file.',
+      agreementText: 'Docs leaves theme.css alone, Project icons takes the file.',
       ago1: '1 min ago',
       week: 'Week',
-      asks: 'Payment webhooks asks',
-      allow: 'Allow Bash(stripe listen --forward-to …)?',
-      finished: 'Update OpenAPI is done',
+      asks: 'Docs for the sidebar asks',
+      allow: 'Allow Bash(git diff --stat docs/)?',
+      finished: 'Upgrade Spring Boot 4.2 is done',
       days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
       planning: 'Planning',
       implementation: 'Implementation',
       resume: '↻ Resume',
       ago2h: '2 h ago',
       yesterday: 'yesterday',
-      resumeRows: ['Secure the coupon API', 'Rate limiting /orders'],
-      tabCheckout: 'Checkout: coupon codes',
-      tabWebhooks: 'Payment webhooks',
+      resumeRows: ['Smart checkout', 'Error pages in dark mode'],
+      done: '✓ done',
+      otherSession: 'Docs for the sidebar',
     },
   },
   de: {
@@ -185,7 +215,7 @@ export const home = {
       ctaDownload: 'Für Mac laden',
       ctaSource: 'Quellcode auf GitHub',
       ctaExcerpts: 'Ausschnitte ansehen',
-      facts: ['macOS, Apple Silicon', 'liest nur lokale Dateien', 'Electron · React · xterm.js'],
+      facts: ['macOS, Apple Silicon', 'liest lokale Dateien', 'Electron · React · xterm.js'],
     },
     idea: {
       eyebrow: 'Die Idee',
@@ -219,7 +249,7 @@ export const home = {
     features: {
       eyebrow: 'Ausschnitte',
       h2: 'Was Stellwerk heute schon kann.',
-      lead: 'Alles hier läuft im aktuellen Stand. Die Beispiele stammen aus einem Demo-Projekt namens „webshop“.',
+      lead: 'Alles hier läuft im aktuellen Stand. Die Beispiele zeigen Sessions in Stellwerk selbst und in commons-rest, unserer Open-Source-Bibliothek für Spring Boot.',
       items: {
         tabs: {
           h3: 'Claude im Blick',
@@ -248,8 +278,12 @@ export const home = {
       },
       more: [
         {
-          title: 'Projektgruppen',
-          html: 'Eine Gruppe pro Projektordner, per Drag &amp; Drop sortiert. Eingeklappt zeigt sie, wer arbeitet und wer wartet.',
+          title: 'Farben und Symbole',
+          html: 'Jedes Projekt bekommt eine von 16 Farben und ein Logo, Emoji oder Kürzel. Beides steht auch in der Leiste unter dem Terminal, genau dort, wo du tippst. Eingeklappt zeigt ein Projekt weiter, wer arbeitet und wer wartet.',
+        },
+        {
+          title: 'Diktat',
+          html: '<kbd>⌘⇧D</kbd> drücken und sprechen. Der Text landet in Claudes Eingabe, und du schickst ihn ab, wenn er passt.',
         },
         {
           title: 'Editor je Projekt',
@@ -258,10 +292,6 @@ export const home = {
         {
           title: 'Git-Sicht',
           html: '<kbd>⌘⇧G</kbd> zeigt den Verlauf als Graph. Einzelne Blöcke stagen, Stash, Amend und Branch wechseln trotz offener Änderungen.',
-        },
-        {
-          title: 'Datenbank-Zugriff',
-          html: 'Ein Plugin für Postgres, MySQL/MariaDB und SQLite mit Tabellenansicht und Abfrage-Konsole. Verbindungen schlägt es aus Spring-Konfiguration, <code>.env</code> und <code>docker-compose</code> vor.',
         },
         {
           title: 'Startprofile',
@@ -281,10 +311,40 @@ export const home = {
         },
       ],
     },
+    tools: {
+      eyebrow: 'Gleich daneben',
+      h2: 'Datenbank, REST und Sync sind dabei.',
+      lead: 'Drei Aufgaben, für die du sonst eine weitere App öffnest. Alle drei sind aus, bis du sie brauchst.',
+      more: 'Mehr in der Doku',
+      items: [
+        {
+          key: 'database',
+          h3: 'In die Datenbank schauen',
+          p: 'Das Datenbank-Plugin liest deine Spring-Konfiguration, <code>.env</code> oder <code>docker-compose</code> und schlägt die passende Verbindung vor: PostgreSQL, MySQL, MariaDB oder SQLite. Du blätterst durch Tabellen, filterst Zeilen, führst SQL mit <kbd>⌘↩</kbd> aus oder lässt dir das Schema als ER-Diagramm zeichnen. Geänderte Zeilen laufen in einer Transaktion, nachdem du das SQL gesehen hast.',
+          alt: 'Datenbank-Ansicht des Projekts webshop mit den Zeilen der Tabelle orders',
+          href: '/de/docs/plugins/#datenbank',
+        },
+        {
+          key: 'rest',
+          h3: 'Die API ausprobieren',
+          p: 'Anfragen liegen als <code>.bru</code>-Dateien in deinem Projekt, dem Format von Bruno. Sie gehen wie jeder andere Code durch Git und Review, und auch Claude kann sie schreiben. Aus einer OpenAPI-Beschreibung oder einem <code>curl</code>-Befehl wird in einem Schritt eine Anfrage, und Prüfungen zeigen, ob die Antwort stimmt.',
+          alt: 'REST-Ansicht von commons-rest: eine GET-Anfrage mit Parametern und ihre JSON-Antwort, Status 200, drei von drei Prüfungen bestanden',
+          href: '/de/docs/plugins/#rest',
+        },
+        {
+          key: 'sync',
+          h3: 'Am anderen Mac weitermachen',
+          badge: 'Beta',
+          p: 'Ein Code verbindet deine Macs, ganz ohne Konto. Projekte und Einstellungen sind überall gleich, und „Hier weitermachen“ öffnet die Tabs und Claude-Sessions, die du am anderen Rechner offen hattest. Alles wird auf deinem Mac verschlüsselt, bevor es ihn verlässt. Du nutzt unseren Dienst oder betreibst mit Docker deinen eigenen.',
+          alt: 'Sync zwischen Geräten: Gerade wird auf „MacBook Pro“ gearbeitet, mit dem Knopf „Hier weitermachen“',
+          href: '/de/docs/sync/',
+        },
+      ],
+    },
     data: {
       eyebrow: 'Deine Daten',
       h2: 'Stellwerk liest nur mit.',
-      lead: 'Alles, was Stellwerk anzeigt, stammt aus den Dateien, die Claude Code ohnehin auf deinem Rechner ablegt. Stellwerk selbst hat kein Konto und keinen Server.',
+      lead: 'Alles, was Stellwerk anzeigt, stammt aus den Dateien, die Claude Code ohnehin auf deinem Rechner ablegt. Ein Konto gibt es nicht, und gesendet wird nur etwas, wenn du den Sync einschaltest oder anonymen Nutzungszahlen zustimmst.',
       p: 'Claudes Dateien sind nicht dokumentiert und können sich mit jedem Update ändern. Deshalb steckt das Lesen an genau einer Stelle im Code und verträgt fehlende Felder. Wer nachsehen will, was passiert: Es ist alles im Repository.',
       sources: [
         { label: 'Konto, Plan, Limits', path: '~/.claude.json' },
@@ -323,21 +383,21 @@ export const home = {
       conflict: 'Konflikt',
       alsoChangedBy: 'auch geändert von',
       agreement: 'Absprache:',
-      agreementText: 'Webhooks fasst CouponField nicht an, Checkout übernimmt die Datei.',
+      agreementText: 'Doku fasst theme.css nicht an, Symbole am Projekt übernimmt die Datei.',
       ago1: 'vor 1 min',
       week: 'Woche',
-      asks: 'Zahlungs-Webhooks fragt nach',
-      allow: 'Bash(stripe listen --forward-to …) freigeben?',
-      finished: 'OpenAPI aktualisieren ist fertig',
+      asks: 'Doku zur Seitenleiste fragt nach',
+      allow: 'Bash(git diff --stat docs/) freigeben?',
+      finished: 'Update auf Spring Boot 4.2 ist fertig',
       days: ['Mo', 'Di', 'Mi', 'Do', 'Fr'],
       planning: 'Planung',
       implementation: 'Umsetzung',
       resume: '↻ Wiederaufnehmen',
       ago2h: 'vor 2 h',
       yesterday: 'gestern',
-      resumeRows: ['Gutschein-API absichern', 'Rate-Limiting /orders'],
-      tabCheckout: 'Checkout: Gutscheincodes',
-      tabWebhooks: 'Zahlungs-Webhooks',
+      resumeRows: ['Smart Checkout', 'Fehlerseiten im Dunkelmodus'],
+      done: '✓ fertig',
+      otherSession: 'Doku zur Seitenleiste',
     },
   },
 } satisfies Record<Lang, unknown>;

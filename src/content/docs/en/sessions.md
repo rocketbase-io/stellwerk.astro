@@ -15,9 +15,23 @@ Hover over the context size to see context, output and total tokens of the sessi
 
 ## Projects and subgroups
 
-Tabs are grouped into **projects**, one per project folder. Create one with **New project** (`⌘⇧T`), add tabs
+Tabs are grouped into **projects**, one per project folder. Create one with **Open project** (`⌘⇧T`), add tabs
 with the **+** next to its name, and reorder projects by drag and drop. Inside a project you can create
 **subgroups** from the project's context menu and drag tabs into them.
+
+## Colors and symbols
+
+Every project has its own **color** and a **symbol**: the logo from the project folder, an emoji or initials. The
+color runs along all tabs of the project in the sidebar and returns in the bar below the terminal. That bar also
+names the project and the track, which is the number of the tab within the project. One look while typing tells you
+whose terminal you are in. When you switch to another project, its symbol shows up briefly in the middle.
+
+The icons below the project name open its times, its report, the views of plugins and the **settings**. There you
+choose one of 16 colors, the symbol, and whether it appears as a watermark in the terminal.
+
+![Project settings with 16 colors and the choice between logo, emoji and initials](../../../assets/docs/en/project-settings.png)
+
+Right-click the icons to hide or reorder them, or to move them behind the project name.
 
 ## Sessions that know about each other
 
@@ -35,6 +49,8 @@ You can switch this off in the **Shell** menu.
 Press `⌘⇧D`, or click the microphone at the bottom right of the terminal, and speak. Stellwerk shows what it
 understands as you talk. `↩` puts the text into Claude's prompt without sending it, `esc` cancels. If the prompt
 already has text, the dictation starts on a new line.
+
+![Dictation: the recognized text above the bar below the terminal](../../../assets/docs/en/dictation.png)
 
 Dictation uses the speech recognition of macOS, on your Mac where the language supports it, in the language of the
 app. The first time, macOS asks for access to the microphone and to speech recognition.

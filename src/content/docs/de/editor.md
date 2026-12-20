@@ -10,7 +10,7 @@ order: 4
 `⌘E` schaltet für das aktuelle Projekt zwischen Terminal und **Editor** um. Der Editor ist Monaco, der Editor von
 VS Code, mit einem Dateibaum, der geänderte und neue Dateien markiert.
 
-![Der Editor mit Dateibaum und Git-Markierungen](../../../assets/docs/classic-dark-editor.png)
+![Der Editor mit Dateibaum und Git-Markierungen](../../../assets/docs/de/editor.png)
 
 - `⌘P` öffnet eine Datei nach Namen, `⌘⇧F` sucht im ganzen Projekt, `⌘O` findet Klassen und Symbole.
 - `⌘J` öffnet ein Terminal-Panel unter dem Editor. Sein erster Reiter, **Probleme**, listet Fehler und Warnungen

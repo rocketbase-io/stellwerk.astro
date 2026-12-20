@@ -7,9 +7,12 @@ order: 6
 Stellwerk macht aus deinen Claude-Sessions **Arbeitsblöcke** in einem Wochenkalender. Ein Block endet nach einer
 Pause von 15 Minuten oder mehr. Es zählen nur Sessions in Stellwerk-Tabs.
 
+![Der Wochenkalender mit den Arbeitsblöcken von vier Projekten](../../../assets/docs/de/times.png)
+
 ## Je Projekt und gesamt
 
-- Die **Projekt**-Sicht eines Projekts (`⌘⇧E`) zeigt seine Zeiten, einen Report und die Einstellungen.
+- Die Stoppuhr und das Diagramm unter dem Projektnamen öffnen seine Zeiten und seinen Report. `⌘⇧E` zeigt, was du
+  zuletzt offen hattest.
 - **Zeiterfassung** unten in der Seitenleiste (`⌘⇧U`) zeigt alle Projekte zusammen.
 
 ## Titel und Beschreibungen

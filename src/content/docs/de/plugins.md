@@ -5,17 +5,48 @@ order: 8
 ---
 
 Plugins ergänzen Stellwerk um **Ansichten**, **Befehle**, **Einträge in der Statusleiste**, **Themes** und
-**Sprachserver**, ohne die App zu ändern. Drei sind dabei:
+**Sprachserver**, ohne die App zu ändern. Vier sind dabei:
 
 - **GitHub** zeigt die GitHub Actions eines Projekts: Läufe, Jobs und Logs, mit erneut starten und abbrechen. Es
   nutzt die Anmeldung des Programms `gh`.
 - **Ressourcen** zeigt Arbeitsspeicher und CPU je Tab, samt allem, was darin läuft.
-- **Datenbank** öffnet PostgreSQL-, MySQL/MariaDB- und SQLite-Datenbanken eines Projekts: Schemas und Tabellen als
-  Baum, Tabellendaten in einem Raster und eine Konsole für SQL. Verbindungen, die es im Projekt findet
-  (Spring-Konfiguration, `.env`, `docker-compose`, SQLite-Dateien), schlägt es vor, Passwörter liegen im
-  macOS-Schlüsselbund. Zeilen einer Tabelle mit Primärschlüssel lassen sich bearbeiten; Stellwerk speichert alle
-  Änderungen in einer Transaktion. Eine Verbindung lässt sich auf Nur-Lesen stellen. Das Plugin ist anfangs aus:
-  einschalten unter **Plugins › Plugins verwalten …**.
+- **Datenbank** öffnet PostgreSQL, MySQL, MariaDB und SQLite.
+- **REST** sendet Anfragen an deine API und prüft die Antworten.
+
+Datenbank und REST sind anfangs aus. Einschalten kannst du sie unter **Plugins › Plugins verwalten …**, danach stehen
+sie als Symbol unter dem Projektnamen.
+
+## Datenbank
+
+Stellwerk sucht Verbindungen im Projekt: in der Spring-Konfiguration, in `.env`, in `docker-compose` und als
+SQLite-Dateien. Nimm einen Vorschlag oder trag eine Verbindung selbst ein. Sie gehört zum Projekt, ihr Passwort landet im
+Schlüsselbund von macOS.
+
+![Die Datenbank-Ansicht mit den Tabellen eines Shops und den Zeilen der Tabelle orders](../../../assets/docs/de/database.png)
+
+- Ein Klick auf eine Tabelle zeigt Zeilen und Struktur. Das Feld **WHERE** filtert.
+- `⌥⌘N` öffnet eine Konsole. `⌘↩` führt die Anweisung am Cursor aus, `⇧⌘↩` alle.
+- In Tabellen mit Primärschlüssel kannst du Zeilen bearbeiten, anlegen und löschen. Stellwerk sammelt die Änderungen,
+  zeigt dir das SQL und führt es in einer Transaktion aus.
+- Das **ER-Diagramm** zeichnet die Tabellen eines Schemas mit ihren Beziehungen und exportiert sie als PNG, SVG oder PDF.
+
+Markierst du eine Verbindung als **nur lesen**, lehnt schon die Datenbank Änderungen ab. Bei einer als **produktiv**
+markierten fragt Stellwerk vor jeder Änderung. SSH-Tunnel fehlen noch.
+
+## REST
+
+Anfragen sind Dateien in deinem Projekt, im Format von [Bruno](https://www.usebruno.com): ein Ordner mit einer `bruno.json`,
+darin je Anfrage eine `.bru`-Datei. Du kannst sie committen, im Review ansehen und genauso in Bruno öffnen.
+
+![Die REST-Ansicht mit einer GET-Anfrage, ihren Parametern und der JSON-Antwort](../../../assets/docs/de/rest.png)
+
+- **Umgebungen** enthalten Variablen wie `{{baseUrl}}`. Geheime Werte liegen im Schlüsselbund, in der Datei steht nur ihr
+  Name.
+- **OpenAPI einlesen** legt Anfragen aus einer Beschreibung an. Ein eingefügter `curl`-Befehl wird zur Anfrage, und jede
+  Anfrage lässt sich als `curl` kopieren.
+- **Prüfungen** vergleichen die Antwort, etwa `res.status` mit `eq 200`. Auch ein ganzer Ordner läuft nacheinander durch.
+
+Skripte in `.bru`-Dateien führt Stellwerk nicht aus und lässt sie unverändert.
 
 ## Installieren und verwalten
 
@@ -26,8 +57,7 @@ Plugins ergänzen Stellwerk um **Ansichten**, **Befehle**, **Einträge in der St
 - Plugins ein- und ausschalten, aktualisieren, neu laden oder entfernen;
 - das Log eines Plugins lesen.
 
-Die Ansichten eines Plugins erscheinen im Umschalter eines Projekts (neben Terminal, Editor und Git) oder in der
-Seitenleiste. Seine Befehle stehen in der Befehlspalette, seine Themes unter **Darstellung › Stil**.
+Die Ansichten eines Plugins erscheinen als Symbol unter dem Projektnamen oder unten in der Seitenleiste. Seine Befehle stehen in der Befehlspalette, seine Themes unter **Darstellung › Stil**.
 
 ## Rechte
 

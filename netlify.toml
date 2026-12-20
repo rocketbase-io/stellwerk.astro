@@ -26,6 +26,12 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
 
+# HTML-Fragmente für das App-Fenster, keine eigenen Seiten
+[[headers]]
+  for = "/demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 [[headers]]
   for = "/fonts/*"
   [headers.values]

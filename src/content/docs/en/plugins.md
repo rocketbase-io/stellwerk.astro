@@ -5,16 +5,48 @@ order: 8
 ---
 
 Plugins add **views**, **commands**, **status bar items**, **themes** and **language servers** to Stellwerk without
-changing the app. Three come with it:
+changing the app. Four come with it:
 
 - **GitHub** shows the GitHub Actions of a project: runs, jobs and logs, with re-run and cancel. It uses the login of
   the `gh` program.
 - **Resources** shows memory and CPU per tab, including everything that runs in it.
-- **Database** opens PostgreSQL, MySQL/MariaDB and SQLite databases of a project: schemas and tables as a tree,
-  table data in a grid and a console for SQL. It suggests connections it finds in the project (Spring config,
-  `.env`, `docker-compose`, SQLite files) and keeps passwords in the macOS keychain. Rows of a table with a primary
-  key can be edited; Stellwerk saves all changes in one transaction. A connection can be set to read-only. This
-  plugin is off at first: turn it on under **Plugins › Manage Plugins…**.
+- **Database** opens PostgreSQL, MySQL, MariaDB and SQLite.
+- **REST** sends requests to your API and checks the answers.
+
+Database and REST are off at first. Turn them on under **Plugins › Manage Plugins…**; each then appears as an icon below
+the project name.
+
+## Database
+
+Stellwerk looks for connections in the project: in the Spring configuration, in `.env`, in `docker-compose` and as
+SQLite files. Pick a suggestion or enter a connection yourself. It belongs to the project, and its password goes into
+the macOS keychain.
+
+![The database view with the tables of a shop and the rows of the table orders](../../../assets/docs/en/database.png)
+
+- A click on a table shows its rows and its structure. The **WHERE** field filters them.
+- `⌥⌘N` opens a console. `⌘↩` runs the statement at the cursor, `⇧⌘↩` runs all of them.
+- In tables with a primary key you can edit, add and delete rows. Stellwerk collects the changes, shows you the SQL
+  and runs it in one transaction.
+- The **ER diagram** draws the tables of a schema with their relations and exports them as PNG, SVG or PDF.
+
+Mark a connection as **read only** and the database itself refuses changes. Mark it as **production** and Stellwerk asks
+before every change. SSH tunnels are still missing.
+
+## REST
+
+Requests are files in your project, in the format of [Bruno](https://www.usebruno.com): a folder with a `bruno.json`, with one
+`.bru` file per request. You can commit and review them, and use them in Bruno as well.
+
+![The REST view with a GET request, its parameters and the JSON answer](../../../assets/docs/en/rest.png)
+
+- **Environments** hold variables such as `{{baseUrl}}`. Secret values are stored in the keychain; the file contains only their
+  names.
+- **Read OpenAPI** creates requests from a description. A pasted `curl` command becomes a request, and every request can be
+  copied as `curl`.
+- **Checks** compare the answer, for example `res.status` with `eq 200`. You can also run a whole folder in a row.
+
+Stellwerk does not run scripts inside `.bru` files. It leaves them unchanged.
 
 ## Install and manage
 
@@ -25,7 +57,7 @@ changing the app. Three come with it:
 - turn plugins on and off, update, reload or remove them;
 - read a plugin's log.
 
-A plugin's views appear in the switcher of a project (next to Terminal, Editor and Git) or in the sidebar. Its
+A plugin's views appear as icons below the project name (next to Terminal, Editor and Git) or in the sidebar. Its
 commands appear in the command palette, and its themes under **View › Style**.
 
 ## Permissions

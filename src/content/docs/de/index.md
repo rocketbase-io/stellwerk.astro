@@ -9,7 +9,7 @@ Stellwerk ist ein Terminal für Claude Code. Die Tabs stehen links, nach Projekt
 ob Claude arbeitet, fertig ist oder auf dich wartet. Editor, Git, Zeiterfassung und deine Claude-Limits stecken
 im selben Fenster.
 
-![Stellwerk im Stil Classic: drei Projekte, Claude-Sessions mit Status und eine Session bei der Arbeit](../../../assets/docs/classic-dark.png)
+![Stellwerk mit vier Projekten in eigenen Farben, Claude-Sessions mit Status und einer Session bei der Arbeit](../../../assets/docs/de/terminal.png)
 
 Ein Stellwerk behält alle Züge im Blick und stellt die Weichen. Stellwerk macht das für deine Claude-Sessions.
 
@@ -20,8 +20,9 @@ Ein Stellwerk behält alle Züge im Blick und stellt die Weichen. Stellwerk mach
 - [Editor und Sprachen](/de/docs/editor/): Vervollständigung und Navigation für 30 Sprachen, Tests, Builds und ein Java-Debugger.
 - [Git](/de/docs/git/): die Git-Sicht, Blame, Dateiverlauf und lokaler Verlauf.
 - [Zeiterfassung](/de/docs/time-tracking/): Arbeitsblöcke aus deinen Sessions, je Projekt und gesamt.
-- [Stile und Sprache](/de/docs/appearance/): Classic hell und dunkel, fünf weitere Stile, Akzentfarbe, Sprache.
-- [Plugins](/de/docs/plugins/): Ansichten, Themes und Sprachserver, und was ein Plugin darf.
+- [Darstellung und Sprache](/de/docs/appearance/): hell und dunkel, Projektfarben, Schriftgröße, Sprache.
+- [Plugins](/de/docs/plugins/): Datenbank, REST, GitHub Actions und eigene, dazu, was ein Plugin darf.
+- [Sync](/de/docs/sync/): dieselben Projekte und Sessions auf allen deinen Macs.
 - [Tastenkürzel](/de/docs/shortcuts/)
 - [Daten und Datenschutz](/de/docs/data/): welche Dateien Stellwerk liest und was es schreibt.
 

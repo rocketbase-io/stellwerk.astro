@@ -17,7 +17,8 @@
     "validate": "pnpm lint && pnpm check && pnpm build && pnpm check:links",
     "og:capture": "tsx scripts/capture-og-screenshots.ts",
     "check:links": "tsx scripts/check-links.ts",
-    "scene:sync": "node scripts/sync-scene.mjs"
+    "scene:sync": "node scripts/sync-scene.mjs",
+    "demo:sync": "node scripts/sync-demo-files.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
