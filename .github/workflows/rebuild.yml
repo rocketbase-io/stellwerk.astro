@@ -1,0 +1,21 @@
+# Baut die Website einmal am Tag neu, damit die GitHub-Sterne aktuell bleiben (src/lib/stars.ts).
+# Braucht das Secret NETLIFY_BUILD_HOOK: Netlify › Site configuration › Build & deploy › Build hooks.
+name: Täglicher Neubau
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Netlify-Build auslösen
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "::warning::Secret NETLIFY_BUILD_HOOK fehlt"; exit 0; fi
+          curl -fsS -X POST -d '{}' "$HOOK"

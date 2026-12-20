@@ -7,7 +7,7 @@ order: 10
 Stellwerk **liest** die lokalen Dateien von Claude Code und schreibt nie hinein, mit zwei Ausnahmen in
 `settings.json`, siehe unten. Ein Konto gibt es nicht, und deine Dateien bleiben auf deinem Mac.
 Claude-Sessions verlassen ihn nur, wenn du den Sync einschaltest oder einen zweiten Mac koppelst, und dann verschlüsselt.
-Der Editor lädt seine Sprachserver, siehe unten.
+Der Editor lädt seine Sprachserver, und die App fragt GitHub nach Updates, siehe unten.
 
 Die Dateien sind nicht dokumentiert und können sich mit Claude-Updates ändern. Deshalb steckt alles Lesen an einer
 Stelle im Code und verträgt fehlende Felder.
@@ -28,8 +28,6 @@ Zwei Funktionen sprechen mit einem Dienst von uns, beide sind aus, bis du sie ei
   Mac. Der Dienst kann sie nicht lesen.
 - **Anonyme Nutzungsdaten** (Menü Shell) nennen höchstens einmal pro Woche die eingeschalteten Funktionen, die Version und
   Bereiche wie „4–7 Projekte“. Namen, Pfade und Kennungen sind nie dabei. Der Dialog zeigt genau, was gesendet würde.
-
-Außerdem sucht Stellwerk auf GitHub nach Updates. Das kannst du abschalten.
 
 ## Limits live: eine Statusline
 
@@ -52,6 +50,12 @@ Abschalten unter **Shell › Sessions einer Gruppe abstimmen (Claude-Hook)**.
 Titel und Beschreibungen der Arbeitsblöcke schreibt Claude (`claude -p --model haiku`, ohne Tools und ohne
 gespeicherte Session). Abschalten unter **Shell › Zeitblöcke von Claude zusammenfassen**; dann nimmt Stellwerk
 Texte aus deinen Prompts und Commits.
+
+## Updates
+
+Die App aus den GitHub-Releases fragt beim Start und ab und zu während des Laufs bei GitHub nach neuen Versionen und
+lädt sie von dort. GitHub sieht dabei deine IP-Adresse, wie bei jedem Download. Abschalten unter
+**stellwerk › Updates automatisch laden**. Eine selbst gebaute App fragt nie.
 
 ## Editor: Downloads und lokaler Verlauf
 

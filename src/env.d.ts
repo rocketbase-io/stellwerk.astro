@@ -8,6 +8,8 @@ interface ImportMetaEnv {
   readonly PUBLIC_PLAUSIBLE_SCRIPT_ID?: string;
   readonly GOOGLE_SITE_VERIFICATION?: string;
   readonly BING_SITE_VERIFICATION?: string;
+  /** Optional, nur beim Build: hebt das Limit der GitHub-API für die Sternzahl an */
+  readonly GITHUB_TOKEN?: string;
 }
 
 interface ImportMeta {

@@ -8,6 +8,7 @@ Website für Stellwerk, das Open-Source-Terminal für Claude Code. Astro 7, Tail
 - Funktionen stehen in der README und `PLAN.md` dort. **Nur behaupten, was es gibt.** Getestet ist nur macOS mit Apple Silicon; Linux und Windows sind vorbereitet, aber ungetestet.
 - Stellwerk ist Open Source. Die Seite stellt Projekt und Idee vor und führt zu GitHub. Es gibt bewusst keine Warteliste, keinen Newsletter und keine Formulare.
 - Die Adresse des Repositorys steht nur in `src/config/site.config.ts` (`repo`). Alle Links lesen sie von dort.
+- Download-Links (DMG der Vorabversion, Releases) stehen ebenfalls dort (`download`). GitHub-Sterne holt `src/lib/stars.ts` beim Build, Besucher fragen GitHub nie selbst; angezeigt erst ab `repo.showStarsFrom` (50). Aktuell hält sie ein täglicher Neubau (`.github/workflows/rebuild.yml`, Secret `NETLIFY_BUILD_HOOK`).
 
 ## Aufbau
 
