@@ -1,33 +1,25 @@
 ---
-title: Stile und Sprache
-description: Classic hell und dunkel, fünf weitere Stile, Akzentfarbe, Schriftgröße und die Sprache der App.
+title: Darstellung und Sprache
+description: Hell und dunkel, Projektfarben, Schriftgröße und die Sprache der App.
 order: 7
 ---
 
-## Classic
+## Hell und dunkel
 
-Neu installiert startet Stellwerk mit **Classic**: Farben und Schriften von Stellwerk, als dunkle und als helle
-Fassung. Nachtblau oder Papierweiß als Grund, Gleisblau für Knöpfe und Auswahl, Signalfarben für den Status:
-Grün heißt arbeitet oder fertig, Gelb wartet auf dich, Rot blockiert.
+Stellwerk sieht aus wie eine IDE: ruhige graue Flächen in der dunklen Fassung, Weiß und Hellgrau in der hellen. Farbe
+gehört deinen Projekten und dem Status deiner Sessions. Grün heißt arbeitet oder fertig, Gelb wartet auf dich, Rot
+steht für einen Fehler.
 
-![Classic im hellen Modus](../../../assets/docs/classic-light.png)
+![Stellwerk im hellen Modus](../../../assets/docs/de/terminal-light.png)
 
-Hell, dunkel oder wie das System wählst du unter **Darstellung › Erscheinungsbild**.
+Hell, dunkel oder wie das System wählst du unter **Darstellung › Erscheinungsbild**. Terminal, Editor,
+Benachrichtigungen und Diagramme ziehen mit.
 
-## Fünf weitere Stile
+## Symbole am Projekt
 
-Unter **Darstellung › Stil** gibt es zwei Familien:
-
-- **Terminal:** Retro (grüner Phosphor), Modern (ruhig und neutral, Block-Cursor) und Blöcke (Inhalt als Karten).
-- **Anwendung:** Classic, Web-App (weiche Karte mit Schatten) und macOS (Werkzeugleiste und Quellliste wie im Finder).
-
-Terminal, Editor, Benachrichtigungen und Diagramme ziehen jeweils mit.
-
-## Akzentfarbe
-
-**Darstellung › Akzentfarbe** bestimmt die Farbe von Auswahl, Knöpfen und Fokus. Stellwerk hebt sie bei Bedarf auf
-genug Kontrast an. Farben, die wie ein Tab-Status aussehen, gibt es nicht; Blau gibt es deshalb nur in Classic, wo
-„wartet“ Gelb ist.
+**Darstellung › Symbole am Projekt** legt fest, wo die Symbole eines Projekts stehen: in eigener Zeile, hinter dem
+Projektnamen oder nur als Menü. Die Wahl gilt für alle Projekte. Farben und Zeichen beschreibt
+[Sessions und Projekte](/de/docs/sessions/).
 
 ## Schriftgröße
 
@@ -35,5 +27,6 @@ genug Kontrast an. Farben, die wie ein Tab-Status aussehen, gibt es nicht; Blau 
 
 ## Sprache
 
-Stellwerk folgt bei Deutsch und Englisch der Systemsprache. Eine feste Sprache wählst du unter
-**Darstellung › Sprache**; das Fenster lädt neu, deine Tabs laufen weiter.
+Stellwerk spricht Deutsch, Englisch, Spanisch, Französisch, Italienisch, brasilianisches Portugiesisch, Japanisch und
+vereinfachtes Chinesisch. Es folgt der Systemsprache, bis du unter **Darstellung › Sprache** eine feste wählst. Der
+Wechsel wirkt sofort, deine Tabs laufen weiter.

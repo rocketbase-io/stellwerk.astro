@@ -11,6 +11,7 @@ pnpm install
 pnpm dev            # http://localhost:4321
 pnpm build          # → dist/
 pnpm validate       # lint, astro check, build, externe Links
+pnpm demo:sync      # Dateien für das App-Fenster aus den Repositorys holen
 pnpm og:capture     # OG-Bilder als Screenshot nach public/og-screenshots/
 ```
 
@@ -25,7 +26,7 @@ pnpm og:capture     # OG-Bilder als Screenshot nach public/og-screenshots/
 | ------------------------------------------ | ---------------------------------------------------- |
 | `src/components/home/Home.astro`           | Startseite: Hero, Idee, Funktionen, Daten, Mitmachen |
 | `src/i18n/home.ts`, `src/i18n/ui.ts`       | Texte auf Englisch und Deutsch                       |
-| `src/components/visuals/AppWindow.astro`   | App-Fenster im Hero als HTML                         |
+| `src/components/visuals/AppWindow.astro`   | klickbares App-Fenster im Hero                       |
 | `src/config/site.config.ts`                | Name, Beschreibung, Betreiber, Repository            |
 | `src/styles/stellwerk.css`                 | Seitenkomponenten                                    |
 | `src/styles/tokens/`, `src/styles/themes/` | Farben und Schriften                                 |

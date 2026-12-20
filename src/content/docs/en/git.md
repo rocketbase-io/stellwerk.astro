@@ -9,7 +9,7 @@ order: 5
 `⌘⇧G` shows changes, commits, branches and worktrees of a project. Stage, commit, push, pull and merge with a
 click.
 
-![The Git view with working folders, branches and changes](../../../assets/docs/classic-dark-git.png)
+![The Git view with working folders, branches and changes](../../../assets/docs/en/git.png)
 
 Anything that could lose work, like discarding changes or deleting a branch, asks first, and asks again if a
 Claude session is working in that folder. `--force` and `reset --hard` do not exist in Stellwerk.

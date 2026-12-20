@@ -5,11 +5,14 @@
  */
 import SiteLayout from '@/layouts/SiteLayout.astro';
 import AppWindow from '@/components/visuals/AppWindow.astro';
+import { demoProjects } from '@/components/visuals/app-demo';
 import Scene from '@/components/visuals/Scene.astro';
 import GitHubIcon from '@/components/site/GitHubIcon.astro';
 import siteConfig from '@/config/site.config';
 import { createSoftwareSchema } from '@/lib/schema';
 import { home } from '@/i18n/home';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { LANGS, homePath, type Lang } from '@/i18n/ui';
 
 interface Props {
@@ -20,6 +23,13 @@ const t = home[lang];
 const v = t.viz;
 const f = t.features.items;
 const repo = siteConfig.repo;
+const shots = import.meta.glob<{ default: ImageMetadata }>('/src/assets/home/*/*.png', {
+  eager: true,
+});
+const shot = (key: string, theme: 'dark' | 'light') =>
+  shots[`/src/assets/home/${lang}/${key}-${theme}.png`].default;
+/** Zwei Projekte der Demo für die Karte „Claude im Blick“. */
+const sidebar = demoProjects(lang).slice(0, 2);
 
 const alternates = LANGS.map((l) => ({ lang: l, href: homePath(l) }));
 
@@ -117,7 +127,8 @@ const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> 
         const r = stage.getBoundingClientRect();
         const pin = stage.firstElementChild as HTMLElement;
         const span = r.height - pin.offsetHeight;
-        const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
+        const start = parseFloat(getComputedStyle(pin).top) || 0; // Höhe der Navigation
+        const p = span > 0 ? Math.min(1, Math.max(0, (start - r.top) / span)) : 1;
         stage.style.setProperty('--p', p.toFixed(4));
         // Unsichtbares ganz ausblenden: spart Rendern und vermeidet Artefakte im 3D-Kontext.
         // Wechsel genau auf der Kante (p = 0.45): davor nur der Rahmen, danach nur das Fenster.
@@ -137,7 +148,8 @@ const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> 
         event.preventDefault();
         const pin = stage.firstElementChild as HTMLElement;
         const top = stage.getBoundingClientRect().top + scrollY;
-        scrollTo({ top: top + stage.offsetHeight - pin.offsetHeight, behavior: 'smooth' });
+        const start = parseFloat(getComputedStyle(pin).top) || 0;
+        scrollTo({ top: top - start + stage.offsetHeight - pin.offsetHeight, behavior: 'smooth' });
       });
     }
   </script>
@@ -180,27 +192,44 @@ const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> 
       <div class="features">
         <article class="feat">
           <div class="viz" aria-hidden="true">
-            <div class="mini-tab on">
-              <span class="lamp busy"></span>
-              <div class="l1">
-                <span style="color:var(--orange)">✳</span>
-                {v.tabCheckout}
-              </div>
-              <div class="l2">
-                <span>⎇ feature/checkout</span>
-                <span class="tok">86k</span>
-              </div>
-            </div>
-            <div class="mini-tab">
-              <span class="lamp wait"></span>
-              <div class="l1">
-                <span style="color:var(--orange)">✳</span>
-                {v.tabWebhooks}
-              </div>
-              <div class="l2">
-                <span style="color:var(--wait)">{v.approval}</span>
-                <span class="tok">54k</span>
-              </div>
+            <div class="aw-mini">
+              {sidebar.map((p) => (
+                <div class="aw-group" data-pc={p.color}>
+                  <div class="aw-head">
+                    <div class="aw-title">
+                      <span class="aw-name">
+                        <span class:list={['aw-mark', p.mark]}>
+                          {p.mark === 'logo' ? <img src={p.logo} alt="" /> : p[p.mark]}
+                        </span>
+                        {p.id}
+                      </span>
+                      <span class="aw-count">{p.tabs.length}</span>
+                    </div>
+                  </div>
+                  <div class="aw-tabs">
+                    {p.tabs
+                      .filter((tab) => tab.tool === 'claude')
+                      .map((tab, i) => (
+                        <div
+                          class="aw-tab"
+                          aria-current={p === sidebar[0] && i === 0 ? 'true' : undefined}
+                        >
+                          <span class="l1">
+                            <span class={`aw-lamp ${tab.lamp}`} />
+                            <span class="aw-tool claude">✳</span>
+                            <span class="aw-ell">{tab.name}</span>
+                          </span>
+                          <span class="l2">
+                            {tab.lamp === 'wait' && <span class="aw-badge wait">{v.approval}</span>}
+                            {tab.lamp === 'done' && <span class="aw-badge done">{v.done}</span>}
+                            <span class="aw-ell">⎇ {p.branch}</span>
+                            <span class="tok">{tab.tokens}</span>
+                          </span>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
           <div class="txt">
@@ -212,10 +241,10 @@ const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> 
         <article class="feat">
           <div class="viz" aria-hidden="true">
             <div class="conflict-box">
-              <b>{v.conflict}</b> · <span class="file">src/checkout/CouponField.tsx</span>
+              <b>{v.conflict}</b> · <span class="file">src/renderer/src/theme.css</span>
               <br />
               {v.alsoChangedBy}{' '}
-              <b style="color:var(--text-strong);font-weight:400">{v.tabWebhooks}</b>
+              <b style="color:var(--text-strong);font-weight:400">{v.otherSession}</b>
             </div>
             <div class="agree">
               <b>{v.agreement}</b>
@@ -272,7 +301,7 @@ const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> 
               <span class="lamp busy"></span>
               <div>
                 <strong>{v.finished}</strong>
-                <small>api · feature/rate-limit</small>
+                <small>commons-rest</small>
               </div>
             </div>
           </div>
@@ -347,6 +376,42 @@ const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> 
             <strong set:html={m.title} />
             <span set:html={m.html} />
           </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Datenbank, REST, Sync -->
+  <section id="tools" class="ruled">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">{t.tools.eyebrow}</span>
+        <h2>{t.tools.h2}</h2>
+        <p class="lead">{t.tools.lead}</p>
+      </div>
+      <div class="tools">
+        {t.tools.items.map((tool) => (
+          <article class="tool">
+            <div>
+              <h3>
+                {tool.h3}
+                {'badge' in tool && <span class="badge">{tool.badge}</span>}
+              </h3>
+              <p class="muted" set:html={tool.p} />
+              <a href={tool.href}>{t.tools.more}</a>
+            </div>
+            <div class="tool-shot">
+              {(['dark', 'light'] as const).map((theme) => (
+                <Image
+                  class={`only-${theme}`}
+                  src={shot(tool.key, theme)}
+                  alt={tool.alt}
+                  widths={[480, 750, 1120, 1420]}
+                  sizes="(min-width: 960px) 660px, 92vw"
+                />
+              ))}
+            </div>
+          </article>
         ))}
       </div>
     </div>

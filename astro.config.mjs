@@ -28,7 +28,8 @@ export default defineConfig({
           de: 'de',
         },
       },
-      filter: (page) => !/\/(impressum|datenschutz)\/?$/.test(page),
+      // /demo/… sind Fragmente für das App-Fenster, keine Seiten.
+      filter: (page) => !/\/(impressum|datenschutz)\/?$|\/demo\//.test(page),
     }),
   ],
 

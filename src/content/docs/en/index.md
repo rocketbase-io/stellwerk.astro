@@ -9,7 +9,7 @@ Stellwerk is a terminal for Claude Code. Tabs sit on the left, grouped by projec
 Claude is working, done or waiting for you. Editor, Git, time tracking and your Claude limits live in the same
 window.
 
-![Stellwerk in the Classic style: three projects, Claude sessions with their status, and a session at work](../../../assets/docs/classic-dark.png)
+![Stellwerk with four projects in their own colors, Claude sessions with their status, and a session at work](../../../assets/docs/en/terminal.png)
 
 The name comes from the railway signal box: one room that keeps every train in view and sets the points.
 Stellwerk does that for your Claude sessions.
@@ -21,8 +21,9 @@ Stellwerk does that for your Claude sessions.
 - [Editor and languages](/docs/editor/): completion and navigation for 30 languages, tests, builds and a Java debugger.
 - [Git](/docs/git/): the Git view, blame, file history and local history.
 - [Time tracking](/docs/time-tracking/): work blocks from your sessions, per project and in total.
-- [Styles and language](/docs/appearance/): Classic light and dark, five more styles, accent color, language.
-- [Plugins](/docs/plugins/): views, themes and language servers, and what a plugin may do.
+- [Appearance and language](/docs/appearance/): light and dark, project colors, font size, language.
+- [Plugins](/docs/plugins/): database, REST, GitHub Actions and your own, and what a plugin may do.
+- [Sync](/docs/sync/): the same projects and sessions on all your Macs.
 - [Keyboard shortcuts](/docs/shortcuts/)
 - [Data and privacy](/docs/data/): which files Stellwerk reads and what it writes.
 

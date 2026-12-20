@@ -1,33 +1,25 @@
 ---
-title: Styles and language
-description: Classic light and dark, five more styles, accent color, font size and the language of the app.
+title: Appearance and language
+description: Light and dark, project colors, font size and the language of the app.
 order: 7
 ---
 
-## Classic
+## Light and dark
 
-New installations start with **Classic**: the colors and fonts of Stellwerk, in a dark and a light version.
-Night blue or paper white as the background, track blue for buttons and selection, and signal colors for status:
-green means working or done, yellow means waiting for you, red means blocked.
+Stellwerk looks like an IDE: calm gray surfaces in the dark version, white and light gray in the light one. Color
+belongs to your projects and to the status of your sessions. Green means working or done, yellow means waiting for
+you, red means an error.
 
-![Classic in light mode](../../../assets/docs/classic-light.png)
+![Stellwerk in light mode](../../../assets/docs/en/terminal-light.png)
 
-Choose light, dark or the system setting under **View › Appearance**.
+Choose light, dark or the system setting under **View › Appearance**. Terminal, editor, notifications and charts
+follow.
 
-## Five more styles
+## Project icons
 
-Under **View › Style** there are two families:
-
-- **Terminal:** Retro (green phosphor), Modern (calm and neutral, block cursor) and Blocks (content as cards).
-- **Application:** Classic, Web app (soft card with shadow) and macOS (toolbar and source list like the Finder).
-
-Terminal, editor, notifications and charts follow the style.
-
-## Accent color
-
-**View › Accent color** sets the color of selection, buttons and focus. Stellwerk raises it to enough contrast
-when needed. Colors that look like a tab status are not offered, so blue is only available in Classic, where
-waiting is yellow.
+**View › Project icons** sets where the icons of a project sit: in their own row, behind the project name or only
+in a menu. The choice applies to all projects. [Sessions and projects](/docs/sessions/) describes the colors and
+symbols.
 
 ## Font size
 
@@ -35,5 +27,6 @@ waiting is yellow.
 
 ## Language
 
-Stellwerk follows your system language for English and German. Pick a fixed language under **View › Language**;
-the window reloads, your tabs keep running.
+Stellwerk speaks English, German, Spanish, French, Italian, Brazilian Portuguese, Japanese and Simplified Chinese.
+It follows your system language until you pick a fixed one under **View › Language**. The switch takes effect right
+away, and your tabs keep running.

@@ -9,7 +9,7 @@ order: 5
 `⌘⇧G` zeigt Änderungen, Commits, Branches und Worktrees eines Projekts. Stagen, committen, pushen, pullen und mergen
 gehen per Klick.
 
-![Die Git-Sicht mit Arbeitsordnern, Branches und Änderungen](../../../assets/docs/classic-dark-git.png)
+![Die Git-Sicht mit Arbeitsordnern, Branches und Änderungen](../../../assets/docs/de/git.png)
 
 Alles, was Arbeit kosten könnte, etwa Änderungen verwerfen oder einen Branch löschen, fragt vorher nach, und noch
 einmal, wenn in dem Ordner gerade eine Claude-Session arbeitet. `--force` und `reset --hard` gibt es in Stellwerk nicht.

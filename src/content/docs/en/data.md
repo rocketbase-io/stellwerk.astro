@@ -6,8 +6,8 @@ order: 10
 ---
 
 Stellwerk **reads** Claude Code's local files and never writes into them, with two exceptions in `settings.json`
-described below. Stellwerk has no server and no account of its own. Your files and sessions never leave your Mac.
-The editor downloads its language servers, see below.
+described below. There is no account, and your files stay on your Mac. Claude sessions leave it only
+if you turn on sync or pair a second Mac, and then encrypted. The editor downloads its language servers, see below.
 
 The files are not documented and can change with Claude updates. That is why all reading happens in one place in
 the code and copes with missing fields.
@@ -19,6 +19,17 @@ the code and copes with missing fields.
 | Session of a process, status, name    | `~/.claude/sessions/<pid>.json`                             |
 | Tokens, title, messages, edited files | `~/.claude/projects/*/<sessionId>.jsonl`                    |
 | Work blocks                           | the same transcripts, only from sessions in Stellwerk tabs  |
+
+## What Stellwerk sends
+
+Two features talk to a service of ours, and both are off until you turn them on:
+
+- **[Sync](/docs/sync/)** stores projects, settings, open tabs and Claude sessions, encrypted on your Mac. The service cannot
+  read them.
+- **Anonymous usage data** (Shell menu) sends at most once a week which features are on, the version and ranges such as
+  “4–7 projects”. It contains no names, paths or identifiers. The dialog shows exactly what would be sent.
+
+Stellwerk also looks for updates on GitHub. You can turn that off.
 
 ## Live limits: a status line
 

@@ -10,7 +10,7 @@ order: 4
 `⌘E` switches between terminal and **editor** for the current project. The editor is Monaco, the editor of
 VS Code, with a file tree that marks changed and new files.
 
-![The editor with file tree and Git markers](../../../assets/docs/classic-dark-editor.png)
+![The editor with file tree and Git markers](../../../assets/docs/en/editor.png)
 
 - `⌘P` opens a file by name, `⌘⇧F` searches the whole project, `⌘O` finds classes and symbols.
 - `⌘J` opens a terminal panel below the editor. Its first tab, **Problems**, lists errors and warnings of the open

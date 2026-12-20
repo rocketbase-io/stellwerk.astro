@@ -14,10 +14,10 @@ Claude Code musst du nicht extra einrichten. Stellwerk liest, was Claude ohnehin
 ## Installieren
 
 **Vorabversion.** Unter den [GitHub-Releases](https://github.com/rocketbase-io/stellwerk/releases) liegt eine DMG
-aus dem Entwicklungszweig. Sie ist noch nicht notarisiert, deshalb fragt macOS einmal nach: mit Rechtsklick ›
-Öffnen starten.
+aus dem Entwicklungszweig, von Apple signiert und notarisiert. Öffne sie und zieh Stellwerk in den Ordner Programme.
+Ab dann aktualisiert es sich selbst.
 
-**Aus dem Quellcode.** Dafür brauchst du Node.js 22 oder neuer und pnpm.
+**Aus dem Quellcode.** Dafür brauchst du Node.js 24 oder neuer und pnpm.
 
 ```sh
 git clone https://github.com/rocketbase-io/stellwerk.git
@@ -31,14 +31,14 @@ Neue Versionen holst du mit `git pull` und noch einmal `pnpm install:app`. Läuf
 
 ## Erster Start
 
-Stellwerk fragt, ob du Classic dunkel oder Classic hell möchtest. Beide haben denselben Aufbau; umstellen kannst
-du später unter **Darstellung › Erscheinungsbild**, fünf weitere Stile findest du unter **Darstellung › Stil**.
+Stellwerk fragt, ob du es dunkel oder hell möchtest. Umstellen kannst du später unter **Darstellung ›
+Erscheinungsbild**.
 
-![Der Dialog beim ersten Start mit Classic dunkel und Classic hell](../../../assets/docs/first-start.png)
+![Der Dialog beim ersten Start mit der Wahl zwischen dunkel und hell](../../../assets/docs/de/first-start.png)
 
 ## Dein erstes Projekt
 
-1. Klick oben in der Seitenleiste auf **Neues Projekt** (`⌘⇧T`) und wähl einen Projektordner.
+1. Klick oben in der Seitenleiste auf **Projekt öffnen** (`⌘⇧T`) und wähl einen Projektordner.
 2. Stellwerk öffnet einen Tab in diesem Ordner. Starte `claude` wie gewohnt.
 3. Weitere Tabs im selben Projekt öffnest du mit dem **+** neben dem Projektnamen.
 

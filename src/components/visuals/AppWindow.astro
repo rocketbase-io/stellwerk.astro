@@ -1,10 +1,14 @@
 ---
 /**
- * Nachbau des App-Fensters (Hero) in HTML statt Screenshot: bleibt scharf, passt sich
- * dem Namen an und lässt sich ohne neue Aufnahme ändern. Beispieldaten aus den
- * Demo-Screenshots der App (erfundenes Projekt "webshop", Demo-Konto).
+ * Nachbau des App-Fensters (Hero) in HTML statt Screenshot: bleibt scharf, folgt dem Seiten-Theme und
+ * lässt sich anklicken. Alle Ansichten stehen fertig im HTML, das Skript unten blendet sie nur um; ohne
+ * JavaScript bleibt die erste Session zu sehen. Daten in app-demo.ts, Styles in app-window.css.
+ * Aufbau, Symbole und Begriffe wie in der App (Stand Dezember 2026, Stil IDE).
  */
+import { Code } from 'astro:components';
 import type { Lang } from '@/i18n/ui';
+import repoFiles from './demo-files.json';
+import { PROJECT_COLORS, demoBlocks, demoProjects, type DemoProject } from './app-demo';
 
 interface Props {
   lang: Lang;
@@ -13,262 +17,658 @@ const { lang } = Astro.props;
 
 const text = {
   en: {
-    label:
-      'Stellwerk window: tabs in three project groups on the left with status, branch and tokens, time tracking and limits below, a running Claude session on the right.',
-    checkout: 'Checkout: coupon codes',
-    webhooks: 'Payment webhooks',
+    label: 'Interactive demo of the Stellwerk window',
+    tryIt: 'Click around: tabs, project icons, colors, dictation. Everything here is sample data.',
+    projects: 'Projects and tabs',
+    views: 'Views',
     approval: '? approval',
-    openapi: 'Update OpenAPI',
+    done: '✓ done',
+    track: 'Track',
     time: 'Time tracking',
-    thisWeek: '11 h 35 this week',
-    resume: '↻ Resume',
+    thisWeek: 'this week',
+    resume: 'Resume',
     ago: '1 min ago',
     week: 'Week',
-    mon: 'Mon',
-    project: 'Project',
-    waiting: 'is waiting for you',
-    prompt: 'Coupon codes in checkout: field, check via /api/coupons, show the discount',
-    answer: [
-      'I’m adding a field for the code, checking it via',
-      'and taking the discount off the total.',
-    ],
-    working: '✳ Writing tests for expired codes…',
+    reset: 'Tue 19:21',
+    allProjects: 'all projects',
+    times: 'Times',
+    report: 'Report',
+    ci: 'GitHub Actions',
+    settings: 'Settings',
+    close: 'Close',
+    back: 'Back to the tabs',
+    newTab: 'New terminal in',
+    run: 'Start',
+    stop: 'Stop',
+    dictate: 'Dictate',
+    listening: 'Speak now …',
+    hint: '↩ insert · esc cancel',
+    insert: 'Insert',
+    cancel: 'Cancel',
+    send: 'Send',
+    files: 'Files',
+    changes: 'Changes',
+    color: 'Color',
+    symbol: 'Symbol',
+    logo: 'Logo',
+    emoji: 'Emoji',
+    initials: 'Initials',
+    colorHint:
+      'Shown on the group in the sidebar and as a bar below the terminal, so you don’t type into another project’s terminal.',
+    working: 'Claude is working',
+    waiting: 'Claude is waiting for you',
+    idle: 'Claude is done',
+    sessions: 'sessions working',
+    context: 'Context',
+    sent: 'Reading the sidebar…',
+    days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+    loadError: 'Could not load the file.',
+    old: ['Smart checkout', 'Error pages in dark mode'],
+    resumed: 'Session resumed',
   },
   de: {
-    label:
-      'Stellwerk-Fenster: links Tabs in drei Projektgruppen mit Status, Branch und Tokens, unten Zeiterfassung und Limits, rechts eine laufende Claude-Session.',
-    checkout: 'Checkout: Gutscheincodes',
-    webhooks: 'Zahlungs-Webhooks',
+    label: 'Klickbare Demo des Stellwerk-Fensters',
+    tryIt:
+      'Klick dich durch: Tabs, Symbole am Projekt, Farben, Diktat. Alles hier sind Beispieldaten.',
+    projects: 'Projekte und Tabs',
+    views: 'Ansichten',
     approval: '? Freigabe',
-    openapi: 'OpenAPI aktualisieren',
+    done: '✓ fertig',
+    track: 'Gleis',
     time: 'Zeiterfassung',
-    thisWeek: '11 h 35 diese Woche',
-    resume: '↻ Wiederaufnehmen',
+    thisWeek: 'diese Woche',
+    resume: 'Wiederaufnehmen',
     ago: 'vor 1 min',
     week: 'Woche',
-    mon: 'Mo',
-    project: 'Projekt',
-    waiting: 'wartet auf dich',
-    prompt: 'Gutscheincodes im Checkout: Feld, Prüfung über /api/coupons, Rabatt anzeigen',
-    answer: [
-      'Ich ergänze ein Feld für den Code, prüfe ihn über',
-      'und ziehe den Rabatt von der Summe ab.',
-    ],
-    working: '✳ Schreibe Tests für abgelaufene Codes…',
+    reset: 'Di 19:21',
+    allProjects: 'alle Projekte',
+    times: 'Zeiten',
+    report: 'Report',
+    ci: 'GitHub Actions',
+    settings: 'Einstellungen',
+    close: 'Schließen',
+    back: 'Zurück zu den Tabs',
+    newTab: 'Neues Terminal in',
+    run: 'Starten',
+    stop: 'Stoppen',
+    dictate: 'Diktieren',
+    listening: 'Sprich jetzt …',
+    hint: '↩ einfügen · esc abbrechen',
+    insert: 'Einfügen',
+    cancel: 'Abbrechen',
+    send: 'Absenden',
+    files: 'Dateien',
+    changes: 'Änderungen',
+    color: 'Farbe',
+    symbol: 'Symbol',
+    logo: 'Logo',
+    emoji: 'Emoji',
+    initials: 'Kürzel',
+    colorHint:
+      'Steht an der Gruppe in der Seitenleiste und als Leiste unter dem Terminal, damit du nicht ins Terminal eines anderen Projekts tippst.',
+    working: 'Claude arbeitet',
+    waiting: 'Claude wartet auf dich',
+    idle: 'Claude ist fertig',
+    sessions: 'Sessions arbeiten',
+    context: 'Kontext',
+    sent: 'Lese die Seitenleiste…',
+    days: ['Mo', 'Di', 'Mi', 'Do', 'Fr'],
+    loadError: 'Die Datei ließ sich nicht laden.',
+    old: ['Smart Checkout', 'Fehlerseiten im Dunkelmodus'],
+    resumed: 'Session fortgesetzt',
   },
 }[lang];
-interface Tab {
-  lamp: 'busy' | 'done' | 'wait' | 'off';
-  tool: 'claude' | 'shell';
-  name: string;
-  key: string;
-  meta: string[];
-  ask?: boolean;
-  vite?: boolean;
-  tokens?: string;
-  on?: boolean;
-}
-interface Group {
-  name: string;
-  busy?: number;
-  wait?: number;
-  total: number;
-  tabs: Tab[];
-}
 
-const groups: Group[] = [
-  {
-    name: 'webshop',
-    busy: 1,
-    wait: 1,
-    total: 3,
-    tabs: [
-      {
-        lamp: 'busy',
-        tool: 'claude',
-        name: text.checkout,
-        key: '⌘1',
-        meta: ['⎇ feature/checkout'],
-        tokens: '86k',
-        on: true,
-      },
-      {
-        lamp: 'wait',
-        tool: 'claude',
-        name: text.webhooks,
-        key: '⌘2',
-        meta: [text.approval, '⎇ feature/webhooks'],
-        ask: true,
-        tokens: '54k',
-      },
-      {
-        lamp: 'off',
-        tool: 'shell',
-        name: 'webshop',
-        key: '⌘3',
-        meta: ['vite', '⎇ feature/checkout'],
-        vite: true,
-      },
-    ],
-  },
-  {
-    name: 'api',
-    busy: 1,
-    total: 2,
-    tabs: [
-      {
-        lamp: 'busy',
-        tool: 'claude',
-        name: 'Rate-Limiting /orders',
-        key: '⌘4',
-        meta: ['⎇ feature/rate-limit'],
-        tokens: '31k',
-      },
-      {
-        lamp: 'done',
-        tool: 'claude',
-        name: text.openapi,
-        key: '⌘5',
-        meta: ['⎇ feature/rate-limit'],
-        tokens: '23k',
-      },
-    ],
-  },
-  {
-    name: 'docs',
-    total: 1,
-    tabs: [{ lamp: 'off', tool: 'shell', name: 'docs', key: '⌘6', meta: ['⎇ main'] }],
-  },
-];
+const projects = demoProjects(lang);
+const blocks = demoBlocks(lang);
+const first = projects[0];
+
+const hours = (h: number) => {
+  const min = Math.round(h * 60);
+  return `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')}`;
+};
+const sum = (id?: string, day?: number) =>
+  blocks
+    .filter((b) => (!id || b.p === id) && (day === undefined || b.day === day))
+    .reduce((n, b) => n + b.h, 0);
+/** Echte Dateien aus den Repositorys; nur Pfade, der Inhalt lädt beim Anklicken. */
+const moreFiles = (id: string) =>
+  (Object.entries(repoFiles).find(([project]) => project === id)?.[1].files ?? []).map((f, i) => ({
+    path: f.path,
+    src: `/demo/${id}-${i}/`,
+  }));
+const colorOf = (id: string) => projects.find((p) => p.id === id)?.color;
+
+// Strichsymbole der App (16er-Raster)
+const ICON = {
+  chart: 'M2.5 13.5h11M4.5 11V8M8 11V3.5M11.5 11V6',
+  ci: 'M8 2.25a5.75 5.75 0 1 0 5.75 5.75M6.5 5.75 10 8l-3.5 2.25ZM11 2.5l2.5 1.5-1 2.5',
+  sliders: 'M2.5 5h6M11.5 5h2M2.5 11h2M7.5 11h6M10 3.5v3M6 9.5v3',
+  clock:
+    'M6.5 1.75h3M8 1.75v1.5M12.6 3.9l.9-.9M8 3.75a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11M8 9.25l2.1-2.1',
+  close: 'm4 4 8 8M12 4l-8 8',
+  plus: 'M8 3.5v9M3.5 8h9',
+  caret: 'm6 4 4 4-4 4',
+  back: 'm10 4-4 4 4 4',
+  undo: 'M3.5 6.5A5 5 0 1 1 3 9M3.5 3v3.5H7',
+  mic: 'M8 2a2 2 0 0 0-2 2v3.5a2 2 0 0 0 4 0V4a2 2 0 0 0-2-2M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2M6 14h4',
+};
+const bar = (p: DemoProject) =>
+  (
+    [
+      ['times', text.times, ICON.clock],
+      ['report', text.report, ICON.chart],
+      ['ci', text.ci, ICON.ci],
+      ['settings', text.settings, ICON.sliders],
+    ] as const
+  ).map(([place, title, icon]) => ({ place, title: `${title}: ${p.id}`, tip: title, icon }));
+
+const texts = {
+  approval: text.approval,
+  done: text.done,
+  track: text.track,
+  working: text.working,
+  waiting: text.waiting,
+  idle: text.idle,
+  sessions: text.sessions,
+  context: text.context,
+  listening: text.listening,
+  sent: text.sent,
+  resumed: text.resumed,
+  loadError: text.loadError,
+  run: text.run,
+  stop: text.stop,
+  allProjects: text.allProjects,
+  time: text.time,
+  places: { times: text.times, report: text.report, ci: text.ci, settings: text.settings },
+};
+const H0 = 8.5;
+const H1 = 17.5;
+let key = 0;
 ---
 
-<div class="win" role="img" aria-label={text.label}>
-  <div class="win-bar" aria-hidden="true">
-    <i></i>
-    <i></i>
-    <i></i>
-  </div>
-  <div class="win-body" aria-hidden="true">
-    <div class="side">
-      {groups.map((g) => (
-        <div class="grp">
-          <div class="grp-head">
-            ▾ {g.name}
-            <span class="cnt">
-              {g.busy && <span class="g">● {g.busy}</span>}
-              {g.wait && <span class="b">? {g.wait}</span>}
-              <span>{g.total}</span>
-            </span>
+<div class="aw" role="group" aria-label={text.label} data-aw data-texts={JSON.stringify(texts)}>
+  <div class="aw-side" role="group" aria-label={text.projects}>
+    <div class="aw-brand" aria-hidden="true">
+      <span class="aw-dots">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+      <svg viewBox="18 2.5 28 59" width="9" height="19">
+        <rect x="19" y="3.5" width="26" height="57" rx="10" fill="#18203a"></rect>
+        <circle cx="32" cy="15.5" r="6.8" fill="#ff4b4b"></circle>
+        <circle cx="32" cy="32" r="6.8" fill="#ffc531"></circle>
+        <circle cx="32" cy="48.5" r="6.8" fill="#3ee06b"></circle>
+      </svg>
+      stellwerk
+    </div>
+    <div class="aw-list">
+      {projects.map((p) => (
+        <section class="aw-group" data-pc={p.color} data-project={p.id}>
+          <div class="aw-head" data-head>
+            <div class="aw-title">
+              <button type="button" class="aw-name" aria-expanded="true" data-toggle>
+                <svg class="aw-ico aw-caret" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d={ICON.caret} />
+                </svg>
+                <span class:list={['aw-mark', p.mark]} data-mark aria-hidden="true">
+                  {p.mark === 'logo' ? <img src={p.logo} alt="" /> : p[p.mark]}
+                </span>
+                <span class="aw-ell">{p.id}</span>
+              </button>
+              <span class="aw-stat wait" data-count="wait" />
+              <span class="aw-stat busy" data-count="busy" />
+              <span class="aw-count" data-count="all">
+                {p.tabs.length}
+              </span>
+              <button
+                type="button"
+                class="aw-icon"
+                aria-label={`${text.newTab} ${p.id}`}
+                title={`${text.newTab} ${p.id}`}
+                data-new
+              >
+                <svg class="aw-ico" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d={ICON.plus} />
+                </svg>
+              </button>
+            </div>
+            <div class="aw-bar">
+              {bar(p).map((b) => (
+                <button
+                  type="button"
+                  class="aw-icon"
+                  aria-label={b.title}
+                  title={b.tip}
+                  aria-pressed="false"
+                  data-place={b.place}
+                >
+                  <svg class="aw-ico" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d={b.icon} />
+                  </svg>
+                </button>
+              ))}
+            </div>
           </div>
-          {g.tabs.map((t) => (
-            <div class:list={['tab', { on: t.on }]}>
-              <span class:list={['lamp', t.lamp]} />
-              <div class="l1">
-                {t.tool === 'claude' ? <span class="star">✳</span> : <span class="shell">›</span>}
-                <span class="n">{t.name}</span>
-                <span class="k">{t.key}</span>
-              </div>
-              <div class="l2">
-                {t.meta.map((m) => (
-                  <span
-                    class:list={{ ask: t.ask && m.startsWith('?'), vite: t.vite && m === 'vite' }}
-                  >
-                    {m}
+          <div class="aw-tabs" data-tabs>
+            {p.run && (
+              <button
+                type="button"
+                class="aw-run"
+                aria-pressed="false"
+                title={text.run}
+                data-run={p.run.port}
+              >
+                <span class="aw-lamp off" data-lamp />
+                <span>{p.run.name}</span>
+                <small data-port />
+                <span class="aw-play" aria-hidden="true" />
+              </button>
+            )}
+            {p.tabs.map((t) => (
+              <button
+                type="button"
+                class="aw-tab"
+                aria-current={p === first && t === p.tabs[0] ? 'true' : undefined}
+                data-tab={t.id}
+                data-lamp-state={t.lamp}
+                data-tokens={t.tokens}
+              >
+                <span class="l1">
+                  <span class={`aw-lamp ${t.lamp}`} data-lamp />
+                  <span class={`aw-tool ${t.tool}`} aria-hidden="true">
+                    {t.tool === 'claude' ? '✳' : '›'}
                   </span>
+                  <span class="aw-ell" data-name>
+                    {t.name}
+                  </span>
+                  <kbd>⌘{++key}</kbd>
+                </span>
+                <span class="l2">
+                  <span class={`aw-badge ${t.lamp}`} data-badge>
+                    {t.lamp === 'wait' ? text.approval : t.lamp === 'done' ? text.done : ''}
+                  </span>
+                  <span class="aw-ell">⎇ {p.branch}</span>
+                  {t.tokens && <span class="tok">{t.tokens}</span>}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+    <div class="aw-foot">
+      <button type="button" class="aw-entry" aria-pressed="false" data-place="times" data-all>
+        <svg class="aw-ico" viewBox="0 0 16 16" aria-hidden="true">
+          <path d={ICON.clock} />
+        </svg>
+        <span>
+          {text.time}
+          <small>
+            {hours(sum())} {text.thisWeek}
+          </small>
+        </span>
+      </button>
+      <button type="button" class="aw-entry slim" aria-expanded="false" data-resume>
+        <svg class="aw-ico" viewBox="0 0 16 16" aria-hidden="true">
+          <path d={ICON.undo} />
+        </svg>
+        <span>{text.resume}</span>
+        <span class="aw-count" data-old>
+          {text.old.length}
+        </span>
+      </button>
+      <div class="aw-old" hidden>
+        {text.old.map((name, i) => (
+          <button type="button" data-session={projects[i].id}>
+            <span class="aw-ell">{name}</span>
+            <small>{projects[i].id}</small>
+          </button>
+        ))}
+      </div>
+      <div class="aw-limits">
+        <div class="who">
+          <b>Claude · Max</b> Demo <small>{text.ago}</small>
+        </div>
+        {(
+          [
+            ['5h', 38, '2 h 14'],
+            [text.week, 64, text.reset],
+          ] as const
+        ).map(([label, pct, reset]) => (
+          <div class="row">
+            <span>{label}</span>
+            <span class="track">
+              <span style={`width:${pct}%`} />
+            </span>
+            <span>{pct} %</span>
+            <small>{reset}</small>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="aw-main" data-pc={first.color} data-main>
+    <div class="aw-top">
+      <button type="button" class="aw-icon aw-back" aria-label={text.back} data-back>
+        <svg class="aw-ico" viewBox="0 0 16 16" aria-hidden="true">
+          <path d={ICON.back} />
+        </svg>
+      </button>
+      <div class="aw-views" role="group" aria-label={text.views} data-views>
+        <button type="button" aria-pressed="true" data-view="term">
+          <span aria-hidden="true">❯_</span> Terminal
+        </button>
+        <button type="button" aria-pressed="false" data-view="editor">
+          <span aria-hidden="true">{'{ }'}</span> Editor
+        </button>
+        <button type="button" aria-pressed="false" data-view="git">
+          <span aria-hidden="true">⎇</span> Git
+        </button>
+      </div>
+      <div class="aw-away" hidden data-away>
+        <b data-away-main></b>
+        <span data-away-sub></span>
+        <button type="button" class="aw-icon" aria-label={text.close} data-close>
+          <svg class="aw-ico" viewBox="0 0 16 16" aria-hidden="true">
+            <path d={ICON.close} />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="aw-stage">
+      <div class="aw-watermark" aria-hidden="true" data-watermark></div>
+      <div class="aw-flash" aria-hidden="true" data-flash></div>
+
+      {projects.map((p) =>
+        p.tabs.map((t, i) => (
+          <div
+            class="aw-pane aw-term"
+            tabindex="0"
+            role="region"
+            aria-label={t.name}
+            data-pane={`term:${t.id}`}
+            hidden={p !== first || i > 0}
+          >
+            {t.tool === 'claude' && (
+              <div class="box">
+                <span class="w">✳</span> Welcome to <span class="b">Claude Code</span>!{'\n\n'}
+                <span class="d">cwd: ~/projects/{p.id}</span>
+              </div>
+            )}
+            {t.out.map((html) => (
+              <p set:html={html} />
+            ))}
+            {t.ask && (
+              <div class="box ask" data-ask data-after={t.ask.after}>
+                <span class="b">Bash command</span>
+                {'\n\n'} {t.ask.command}
+                {'\n\n'}Do you want to proceed?
+                <button type="button" data-yes>
+                  ❯ 1. Yes
+                </button>
+                <button type="button" data-yes>
+                  {'  '}2. Yes, and don’t ask again
+                </button>
+              </div>
+            )}
+            {t.working && (
+              <p class="work" data-work hidden={t.lamp !== 'busy'}>
+                <span class="w">
+                  ✻ <span data-work-text>{t.working}</span>
+                </span>{' '}
+                <span class="d">(esc to interrupt)</span>
+              </p>
+            )}
+            {t.tool === 'claude' ? (
+              <div class="box prompt" data-prompt>
+                <span class="d">&gt;</span> <span data-input />
+                <i class="cursor" />
+                <button type="button" hidden data-send>
+                  ↩ {text.send}
+                </button>
+              </div>
+            ) : (
+              <p>
+                <span class="d">{p.id} %</span> <i class="cursor" />
+              </p>
+            )}
+          </div>
+        ))
+      )}
+
+      {projects.map((p) => (
+        <>
+          <div class="aw-pane aw-cols" data-pane={`editor:${p.id}`} hidden>
+            <div class="aw-files" role="group" aria-label={text.files}>
+              <b>{p.id}</b>
+              {p.files.map((f, i) => (
+                <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-file={i}>
+                  <span class="aw-ell">{f.path.split('/').at(-1)}</span>
+                  <small class={f.kind}>{f.kind}</small>
+                </button>
+              ))}
+              {moreFiles(p.id).map((f, i) => (
+                <button
+                  type="button"
+                  aria-pressed="false"
+                  title={f.path}
+                  data-file={p.files.length + i}
+                >
+                  <span class="aw-ell">{f.path.split('/').at(-1)}</span>
+                </button>
+              ))}
+            </div>
+            <div class="aw-docs">
+              {p.files.map((f, i) => (
+                <div data-doc={i} hidden={i > 0}>
+                  <div class="aw-path">{f.path.replaceAll('/', ' › ')}</div>
+                  <Code
+                    code={f.code}
+                    lang={f.lang}
+                    themes={{ light: 'light-plus', dark: 'dark-plus' }}
+                    defaultColor={false}
+                    class="aw-code"
+                  />
+                </div>
+              ))}
+              {moreFiles(p.id).map((f, i) => (
+                <div data-doc={p.files.length + i} data-src={f.src} hidden>
+                  <div class="aw-path">{f.path.replaceAll('/', ' › ')}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="aw-pane aw-cols" data-pane={`git:${p.id}`} hidden>
+            <div class="aw-files" role="group" aria-label={text.changes}>
+              <b>
+                {text.changes} <span class="aw-count">{p.files.length}</span>
+              </b>
+              {p.files.map((f, i) => (
+                <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-file={i}>
+                  <span class:list={['aw-ell', f.kind]}>{f.path.split('/').at(-1)}</span>
+                  <small class={f.kind}>{f.kind}</small>
+                </button>
+              ))}
+            </div>
+            <div class="aw-docs">
+              {p.files.map((f, i) => (
+                <div data-doc={i} hidden={i > 0}>
+                  <div class="aw-path">HEAD → {f.path.split('/').at(-1)}</div>
+                  <pre class="aw-diff" tabindex="0">
+                  {f.diff.map((l) => (
+                    <span class:list={[{ a: l[0] === '+', r: l[0] === '-' }]}>{l || ' '}</span>
+                  ))}
+                </pre>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="aw-pane aw-pad" data-pane={`report:${p.id}`} hidden>
+            <p class="aw-sum">
+              <b>{hours(sum(p.id))}</b> {text.thisWeek}
+            </p>
+            <div class="aw-chart" data-pc={p.color} data-project={p.id}>
+              {text.days.map((d, i) => (
+                <div>
+                  <small>{sum(p.id, i) ? hours(sum(p.id, i)) : '–'}</small>
+                  <i style={`height:${(sum(p.id, i) / 3.2) * 100}%`} />
+                  <span>{d}</span>
+                </div>
+              ))}
+            </div>
+            <ul class="aw-rows">
+              {blocks
+                .filter((b) => b.p === p.id)
+                .sort((a, b) => b.h - a.h)
+                .slice(0, 4)
+                .map((b) => (
+                  <li>
+                    <span>{b.title}</span>
+                    <small>{hours(b.h)}</small>
+                  </li>
                 ))}
-                {t.tokens && <span class="tok">{t.tokens}</span>}
+            </ul>
+          </div>
+          <div class="aw-pane aw-pad" data-pane={`ci:${p.id}`} hidden>
+            <ul class="aw-rows">
+              {p.ci.map((r) => (
+                <li>
+                  <span class:list={['aw-ci', r.ok === null ? 'run' : r.ok ? 'ok' : 'bad']}>
+                    {r.ok === null ? '●' : r.ok ? '✓' : '✕'}
+                  </span>
+                  <span>{r.name}</span>
+                  <small>{r.detail}</small>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="aw-pane aw-pad" data-pane={`settings:${p.id}`} hidden>
+            <div class="aw-card">
+              <b>{text.color}</b>
+              <div class="aw-swatches" role="group" aria-label={text.color}>
+                {PROJECT_COLORS.map((c) => (
+                  <button
+                    type="button"
+                    aria-label={c}
+                    title={c}
+                    aria-pressed={c === p.color ? 'true' : 'false'}
+                    data-pc={c}
+                    data-color={c}
+                  />
+                ))}
+              </div>
+              <small>{text.colorHint}</small>
+              <b>{text.symbol}</b>
+              <div
+                class="aw-marks"
+                role="group"
+                aria-label={text.symbol}
+                data-pc={p.color}
+                data-project={p.id}
+              >
+                {(['logo', 'emoji', 'initials'] as const)
+                  .filter((m) => m !== 'logo' || p.logo)
+                  .map((m) => (
+                    <button
+                      type="button"
+                      aria-pressed={m === p.mark ? 'true' : 'false'}
+                      data-set-mark={m}
+                    >
+                      <span class:list={['aw-mark big', m]} aria-hidden="true">
+                        {m === 'logo' ? <img src={p.logo} alt="" /> : p[m]}
+                      </span>
+                      {text[m]}
+                    </button>
+                  ))}
+              </div>
+            </div>
+          </div>
+        </>
+      ))}
+
+      <div class="aw-pane aw-pad" data-pane="times" hidden>
+        <div class="aw-week">
+          {text.days.map((d, day) => (
+            <div>
+              <span class="day">{d}</span>
+              <div class="col">
+                {blocks
+                  .filter((b) => b.day === day)
+                  .map((b) => (
+                    <span
+                      class:list={['blk', { plan: b.plan }]}
+                      data-pc={colorOf(b.p)}
+                      data-project={b.p}
+                      data-block
+                      style={`top:${((b.at - H0) / (H1 - H0)) * 100}%;height:${(b.h / (H1 - H0)) * 100}%`}
+                    >
+                      {b.title}
+                      <small>{hours(b.h)}</small>
+                    </span>
+                  ))}
               </div>
             </div>
           ))}
         </div>
-      ))}
-      <div class="side-foot">
-        <div class="side-row">
-          <span class="ico">◷</span>
-          <div>
-            {text.time}
-            <small>{text.thisWeek}</small>
-          </div>
-        </div>
-        <div class="side-row">
-          <span class="muted">{text.resume}</span>
-          <span class="muted" style="margin-left:auto">
-            6
-          </span>
-        </div>
-        <div class="limits">
-          <div class="who">
-            <span>Claude · Max</span>
-            <b>Demo</b>
-            <span>{text.ago}</span>
-          </div>
-          <div class="bar">
-            <span>5h</span>
-            <span class="track">
-              <span class="fill" style="--v:38%"></span>
-            </span>
-            <span>38 %</span>
-            <span class="r">2 h 14</span>
-          </div>
-          <div class="bar">
-            <span>{text.week}</span>
-            <span class="track">
-              <span class="fill" style="--v:64%"></span>
-            </span>
-            <span>64 %</span>
-            <span class="r">{text.mon} 18:45</span>
-          </div>
-        </div>
+      </div>
+
+      <div class="aw-dictation" role="status" hidden data-dictation>
+        <i aria-hidden="true"></i>
+        <span class="say" data-say></span>
+        <small aria-hidden="true">{text.hint}</small>
+        <button type="button" class="ins" data-insert>
+          {text.insert}
+        </button>
+        <button type="button" class="aw-icon" aria-label={text.cancel} data-cancel>
+          <svg class="aw-ico" viewBox="0 0 16 16" aria-hidden="true">
+            <path d={ICON.close}></path>
+          </svg>
+        </button>
       </div>
     </div>
 
-    <div class="win-main">
-      <div class="win-head">
-        <span class="seg">
-          <span class="on">›_ Terminal</span>
-          <span>{'{ }'} Editor</span>
-          <span>◷ {text.project}</span>
-        </span>
-        <span class="crumb">{text.checkout}</span>
-        <span class="br">⎇ feature/checkout</span>
-        <span class="peer">
-          <span class="lamp wait"></span>
-          <b>{text.webhooks}</b> {text.waiting}
-        </span>
-      </div>
-      <div class="term">
-        <div class="box">
-          <span class="work">✳</span> <span class="bold">Welcome to Claude Code!</span>
-          {'\n\n'} <span class="dim">cwd: ~/projects/webshop</span>
-        </div>
-        <p>
-          <span class="dim">&gt;</span> {text.prompt}
-        </p>
-        <p>
-          <span class="bul">●</span> {text.answer[0]} <span class="bold">/api/coupons</span>{' '}
-          {text.answer[1]}
-        </p>
-        <p>
-          <span class="bul">●</span> <span class="bold">Update</span>(src/checkout/CouponField.tsx)
-          {'\n'} <span class="dim">⎿</span> Updated{' '}
-          <span class="bold">src/checkout/CouponField.tsx</span> with <span class="bold">9</span>{' '}
-          additions and <span class="bold">2</span> removals{'\n'} <span class="dim">15</span>{' '}
-          <span class="del">- const ok = code.length &gt; 0</span>
-          {'\n'} <span class="dim">15</span>{' '}
-          <span class="add">+ const result = await validateCoupon(code.trim(), subtotal)</span>
-          {'\n'} <span class="dim">16</span>{' '}
-          <span class="add">+ if (!result.ok) return setError(result.reason)</span>
-        </p>
-        <p>
-          <span class="bul">●</span> <span class="bold">Bash</span>(pnpm test coupons){'\n'}{' '}
-          <span class="dim">⎿</span> <span class="add">✓</span> test/coupons.test.ts (4 tests) 38ms
-        </p>
-        <p>
-          <span class="work">{text.working}</span> <span class="dim">(2m 14s · ↓ 4.1k tokens)</span>
-          {'\n'}
-          <span class="cursor"></span>
-        </p>
-      </div>
+    <div class="aw-track" data-track>
+      <span class="aw-mark" aria-hidden="true" data-track-mark></span>
+      <b data-track-project>{first.id}</b>
+      <span class="no" data-track-no>
+        {text.track} 1
+      </span>
+      <span class="aw-ell" data-track-tab>
+        {first.tabs[0].name}
+      </span>
+      <button type="button" aria-pressed="false" data-mic>
+        <svg class="aw-ico" viewBox="0 0 16 16" aria-hidden="true">
+          <path d={ICON.mic}></path>
+        </svg>
+        {text.dictate}
+        <kbd>⌘⇧D</kbd>
+      </button>
+    </div>
+    <div class="aw-status" data-status>
+      <span data-st-project>{first.id}</span>
+      <span class="br" data-st-branch>
+        ⎇ {first.branch}
+      </span>
+      <span class="end" data-st-busy></span>
+      <span data-st-ctx></span>
+      <span data-st-claude></span>
     </div>
   </div>
+  <script
+    type="application/json"
+    data-aw-data
+    set:html={JSON.stringify(
+      Object.fromEntries(projects.map((p) => [p.id, { branch: p.branch, say: p.dictation }]))
+    )}
+  />
 </div>
+<p class="aw-note">{text.tryIt}</p>
+
+<script>
+  import { mountAppWindow } from '@/scripts/app-window';
+  document.querySelectorAll<HTMLElement>('[data-aw]').forEach(mountAppWindow);
+</script>

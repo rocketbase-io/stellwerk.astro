@@ -7,9 +7,11 @@ order: 6
 Stellwerk turns your Claude sessions into **work blocks** in a weekly calendar. A block ends after a break of
 15 minutes or more. Only sessions in Stellwerk tabs count.
 
+![The weekly calendar with the work blocks of four projects](../../../assets/docs/en/times.png)
+
 ## Per project and in total
 
-- The **Project** view of a project (`⌘⇧E`) shows its times, a report and its settings.
+- The stopwatch and the chart below a project name open its times and its report. `⌘⇧E` shows the one you opened last.
 - **Time tracking** at the bottom of the sidebar (`⌘⇧U`) shows all projects together.
 
 ## Titles and descriptions
