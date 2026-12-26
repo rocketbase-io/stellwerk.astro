@@ -28,6 +28,10 @@ export interface SiteConfig {
     /** Übersicht aller Releases */
     releases: string;
   };
+  /** Sync-Dienst; seine öffentlichen Zähler zeigt die Seite Nutzungsstatistik (src/lib/usage.ts) */
+  stats: {
+    url: string;
+  };
   socialLinks: string[];
   twitter?: {
     site: string;
@@ -79,6 +83,9 @@ const siteConfig: SiteConfig = {
     preview:
       'https://github.com/rocketbase-io/stellwerk/releases/download/develop-latest/stellwerk-develop-macos-arm64.dmg',
     releases: 'https://github.com/rocketbase-io/stellwerk/releases',
+  },
+  stats: {
+    url: env.STATS_URL || 'https://sync.stellwerkide.app',
   },
   socialLinks: [],
   verification: {

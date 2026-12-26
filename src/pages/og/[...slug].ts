@@ -20,6 +20,18 @@ const PAGES = [
   },
   { slug: 'impressum', eyebrow: 'Open Source · für Claude Code', title: 'Impressum' },
   { slug: 'datenschutz', eyebrow: 'Open Source · für Claude Code', title: 'Datenschutz' },
+  {
+    slug: 'stats',
+    eyebrow: 'Open numbers',
+    title: 'How Stellwerk is used',
+    description: 'Reports per week, platforms, operating systems, countries and features.',
+  },
+  {
+    slug: 'de/stats',
+    eyebrow: 'Offene Zahlen',
+    title: 'Wie Stellwerk genutzt wird',
+    description: 'Berichte je Woche, Plattformen, Betriebssysteme, Länder und Funktionen.',
+  },
   { slug: '404', title: 'Page not found' },
 ];
 

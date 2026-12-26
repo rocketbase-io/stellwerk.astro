@@ -21,6 +21,7 @@ All releases: ${siteConfig.download.releases}
 
 - [Home (English)](${base}/): idea, features, data sources, contributing
 - [Startseite (Deutsch)](${base}/de/): the same page in German
+- [Usage statistics](${base}/stats/): anonymous, opt-in usage numbers per week: platforms, operating systems, countries, features
 
 ## Documentation
 
