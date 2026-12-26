@@ -26,4 +26,4 @@ Ein Stellwerk behält alle Züge im Blick und stellt die Weichen. Stellwerk mach
 - [Tastenkürzel](/de/docs/shortcuts/)
 - [Daten und Datenschutz](/de/docs/data/): welche Dateien Stellwerk liest und was es schreibt.
 
-Stellwerk ist Open Source. Es läuft auf macOS mit Apple Silicon; Linux und Windows sind vorbereitet, aber ungetestet.
+Stellwerk ist Open Source. Es läuft auf macOS mit Apple Silicon und unter Linux (x64, arm64); Windows ist vorbereitet, aber ungetestet.

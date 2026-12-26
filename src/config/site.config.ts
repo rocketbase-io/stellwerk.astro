@@ -23,8 +23,10 @@ export interface SiteConfig {
   };
   /** Fertige App aus den GitHub-Releases (Dateinamen fest, siehe release.yml im App-Repo) */
   download: {
-    /** DMG der Vorabversion vom Zweig develop, wird bei jedem Vorab-Lauf ersetzt */
+    /** DMG der Vorabversion vom Zweig develop (Apple Silicon), wird bei jedem Vorab-Lauf ersetzt */
     preview: string;
+    /** Linux-Pakete derselben Vorabversion je Architektur: AppImage aktualisiert sich selbst, .deb nicht */
+    linux: Record<'x64' | 'arm64', { appImage: string; deb: string }>;
     /** Übersicht aller Releases */
     releases: string;
   };
@@ -54,6 +56,10 @@ export interface SiteConfig {
 
 const env = import.meta.env;
 
+const REPO = 'https://github.com/rocketbase-io/stellwerk';
+/** Dateien der Vorabversion `develop-latest`; die Namen legt release.yml im App-Repo fest. */
+const PREVIEW = `${REPO}/releases/download/develop-latest`;
+
 const siteConfig: SiteConfig = {
   name: 'Stellwerk',
   description:
@@ -71,14 +77,23 @@ const siteConfig: SiteConfig = {
   },
   // Alle Links der Seite lesen Repository und Downloads von hier.
   repo: {
-    url: 'https://github.com/rocketbase-io/stellwerk',
+    url: REPO,
     label: 'rocketbase-io/stellwerk',
     showStarsFrom: 50,
   },
   download: {
-    preview:
-      'https://github.com/rocketbase-io/stellwerk/releases/download/develop-latest/stellwerk-develop-macos-arm64.dmg',
-    releases: 'https://github.com/rocketbase-io/stellwerk/releases',
+    preview: `${PREVIEW}/stellwerk-develop-macos-arm64.dmg`,
+    linux: {
+      x64: {
+        appImage: `${PREVIEW}/stellwerk-develop-linux-x64.AppImage`,
+        deb: `${PREVIEW}/stellwerk-develop-linux-x64.deb`,
+      },
+      arm64: {
+        appImage: `${PREVIEW}/stellwerk-develop-linux-arm64.AppImage`,
+        deb: `${PREVIEW}/stellwerk-develop-linux-arm64.deb`,
+      },
+    },
+    releases: `${REPO}/releases`,
   },
   socialLinks: [],
   verification: {

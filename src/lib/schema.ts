@@ -57,7 +57,7 @@ export function createSoftwareSchema(
     description: params.description ?? siteConfig.description,
     url: params.url ?? siteConfig.url,
     applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'macOS',
+    operatingSystem: 'macOS, Linux',
     inLanguage: params.lang ?? 'en',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
