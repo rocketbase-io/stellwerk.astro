@@ -1,0 +1,424 @@
+---
+/**
+ * Nutzungsstatistik: die anonymen Zähler des Sync-Dienstes als Diagramme. Alles wird beim Build gezeichnet
+ * (`src/lib/usage.ts`, Karte aus `src/lib/worldmap.ts`); im Browser läuft nur der Hinweis beim Darüberfahren
+ * (`src/scripts/stats.ts`). Ohne Zahlen steht ein Satz statt der Diagramme.
+ */
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import siteConfig from '@/config/site.config';
+import { stats, statsPath, valueLabel } from '@/i18n/stats';
+import type { Lang } from '@/i18n/ui';
+import { niceMax, PLATFORMS, platformsOf, rowsOf, usage, type UsageWeek } from '@/lib/usage';
+import { countryName, mapCountries, MAP_HEIGHT, MAP_WIDTH } from '@/lib/worldmap';
+import '@/styles/stats.css';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = stats[lang];
+const data = await usage();
+const locale = lang === 'de' ? 'de-DE' : 'en-US';
+const num = (n: number): string => n.toLocaleString(locale);
+const fill = (text: string, values: Record<string, string | number>): string =>
+  text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ''));
+const day = (week: string, year = false): string =>
+  new Date(`${week}T00:00:00Z`).toLocaleDateString(locale, {
+    day: 'numeric',
+    month: 'short',
+    year: year ? 'numeric' : undefined,
+    timeZone: 'UTC',
+  });
+
+const weeks = data?.weeks ?? [];
+const last = weeks.at(-1);
+const before = weeks.at(-2);
+const change =
+  last && before && before.reports
+    ? Math.round(((last.reports - before.reports) / before.reports) * 100)
+    : null;
+
+// Zeitachse beider Diagramme
+const W = 720;
+const H = 220;
+const M = { top: 14, right: 16, bottom: 26, left: 44 };
+const innerW = W - M.left - M.right;
+const innerH = H - M.top - M.bottom;
+const top = niceMax(Math.max(1, ...weeks.map((w) => w.reports)));
+const band = weeks.length ? innerW / weeks.length : innerW;
+const x = (i: number): number => M.left + band * (i + 0.5);
+const y = (v: number): number => M.top + innerH - (v / top) * innerH;
+const ticks = [0, 1, 2, 3, 4].map((k) => (top / 4) * k);
+const every = Math.max(1, Math.ceil(weeks.length / 8));
+const labelled = (i: number): boolean => (weeks.length - 1 - i) % every === 0;
+const linePoints = weeks.map((w, i) => `${x(i).toFixed(1)},${y(w.reports).toFixed(1)}`);
+const barWidth = Math.min(24, Math.max(2, band - 4));
+
+/** Segmente einer Woche von unten nach oben; nur das oberste Ende ist gerundet, dazwischen 2 px Grund. */
+function stack(w: UsageWeek, i: number): { platform: string; d: string }[] {
+  const parts = PLATFORMS.map((p) => ({ platform: p, n: platformsOf(w)[p] })).filter(
+    (p) => p.n > 0
+  );
+  let sum = 0;
+  return parts.map((p, k) => {
+    const y0 = y(sum);
+    const y1 = y((sum += p.n));
+    const lastPart = k === parts.length - 1;
+    const h = Math.max(0, y0 - y1 - (lastPart ? 0 : 2));
+    const topY = y0 - h;
+    const left = x(i) - barWidth / 2;
+    const right = left + barWidth;
+    const r = lastPart ? Math.min(4, h, barWidth / 2) : 0;
+    return {
+      platform: p.platform,
+      d: `M${left.toFixed(1)},${y0.toFixed(1)}V${(topY + r).toFixed(1)}Q${left.toFixed(1)},${topY.toFixed(1)} ${(left + r).toFixed(1)},${topY.toFixed(1)}H${(right - r).toFixed(1)}Q${right.toFixed(1)},${topY.toFixed(1)} ${right.toFixed(1)},${(topY + r).toFixed(1)}V${y0.toFixed(1)}Z`,
+    };
+  });
+}
+
+const weekTip = (w: UsageWeek): string =>
+  [fill(t.week, { week: day(w.week, true) }), `${t.reportsLabel}: ${num(w.reports)}`].join('\n');
+const platformTip = (w: UsageWeek): string => {
+  const p = platformsOf(w);
+  return [
+    fill(t.week, { week: day(w.week, true) }),
+    ...PLATFORMS.filter((k) => p[k] > 0).map(
+      (k) => `${t.platformNames[k]}: ${num(p[k])} · ${Math.round((p[k] / w.reports) * 100)} %`
+    ),
+    `${t.all}: ${num(w.reports)}`,
+  ].join('\n');
+};
+
+// Karte: Länder der letzten Woche in fünf Stufen einer Farbe
+const byCountry = last?.counts.country ?? {};
+const named = Object.entries(byCountry)
+  .filter(([code]) => code !== 'other')
+  .sort(([, a], [, b]) => b - a);
+const countryMax = Math.max(0, ...named.map(([, n]) => n));
+const STEPS = 5;
+const step = (n: number): number =>
+  n > 0 && countryMax ? Math.min(STEPS, Math.max(1, Math.ceil((n / countryMax) * STEPS))) : 0;
+const legend = Array.from({ length: STEPS }, (_, k) => {
+  // Unter dem Minimum nennt der Dienst kein Land: die erste Stufe beginnt dort.
+  const from = Math.max(data?.minimum ?? 1, Math.floor((countryMax * k) / STEPS) + 1);
+  const to = Math.floor((countryMax * (k + 1)) / STEPS);
+  return { step: k + 1, label: from >= to ? num(to) : `${num(from)}–${num(to)}` };
+}).filter((l) => named.some(([, n]) => step(n) === l.step));
+const countryRows = last ? rowsOf(last, 'country') : [];
+
+const LISTS: [keyof typeof t.lists, 'count' | 'range' | 'version' | 'share'][] = [
+  ['os', 'count'],
+  ['version', 'version'],
+  ['pkg', 'count'],
+  ['display', 'count'],
+  ['arch', 'count'],
+  ['lang', 'count'],
+  ['appearance', 'count'],
+  ['projects', 'range'],
+  ['tabs', 'range'],
+  ['plugins', 'share'],
+  ['otherPlugins', 'range'],
+  ['on', 'share'],
+];
+const repo = siteConfig.repo.url;
+---
+
+<SiteLayout
+  lang={lang}
+  title={t.title}
+  description={t.description}
+  alternates={[
+    { lang: 'en', href: statsPath('en') },
+    { lang: 'de', href: statsPath('de') },
+  ]}
+>
+  <section class="ruled stats" style="border-top:0;padding:56px 0 88px">
+    <div class="wrap">
+      <span class="eyebrow">{t.eyebrow}</span>
+      <h1 class="stats-title">{t.heading}</h1>
+      <p class="stats-lede">{t.intro}</p>
+      <p class="stats-lede muted">{fill(t.caveat, { min: data?.minimum ?? 5 })}</p>
+
+      {!last && (
+        <div class="stats-card">
+          <p class="muted" style="margin:0">
+            {t.empty}
+          </p>
+        </div>
+      )}
+
+      {last && (
+        <>
+          <div class="stats-tiles">
+            <div class="stats-card">
+              <div class="stats-label">{t.tileReports}</div>
+              <div class="stats-number">{num(last.reports)}</div>
+              <div class="stats-note">
+                {fill(t.tileReportsNote, { week: day(last.week, true) })}
+              </div>
+            </div>
+            <div class="stats-card">
+              <div class="stats-label">{t.tileChange}</div>
+              <div class="stats-number">
+                {change === null ? '–' : `${change > 0 ? '+' : ''}${change} %`}
+              </div>
+              <div class="stats-note">
+                {before ? fill(t.tileChangeNote, { n: num(before.reports) }) : t.tileChangeNone}
+              </div>
+            </div>
+            <div class="stats-card">
+              <div class="stats-label">{t.tileCountries}</div>
+              <div class="stats-number">{num(named.length)}</div>
+              <div class="stats-note">{fill(t.tileCountriesNote, { min: data?.minimum ?? 5 })}</div>
+            </div>
+            <div class="stats-card">
+              <div class="stats-label">{t.tileWeeks}</div>
+              <div class="stats-number">{num(weeks.length)}</div>
+              <div class="stats-note">
+                {fill(t.tileWeeksNote, { week: day(weeks[0].week, true) })}
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-card">
+            <h2>{t.reports}</h2>
+            <p class="stats-sub">{t.reportsSub}</p>
+            <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.reports}>
+              {ticks.map((v) => (
+                <>
+                  <line class="stats-grid" x1={M.left} x2={W - M.right} y1={y(v)} y2={y(v)} />
+                  <text x={M.left - 8} y={y(v) + 4} text-anchor="end">
+                    {num(v)}
+                  </text>
+                </>
+              ))}
+              {weeks.map(
+                (w, i) =>
+                  labelled(i) && (
+                    <text x={x(i)} y={H - 6} text-anchor="middle">
+                      {day(w.week)}
+                    </text>
+                  )
+              )}
+              <line class="stats-cross" y1={M.top} y2={M.top + innerH} />
+              {weeks.length > 1 && (
+                <>
+                  <path
+                    class="stats-area"
+                    d={`M${x(0)},${y(0)}L${linePoints.join('L')}L${x(weeks.length - 1)},${y(0)}Z`}
+                  />
+                  <path class="stats-line" d={`M${linePoints.join('L')}`} />
+                </>
+              )}
+              <circle class="stats-dot" cx={x(weeks.length - 1)} cy={y(last.reports)} r="4" />
+              <text x={x(weeks.length - 1)} y={y(last.reports) - 10} text-anchor="end">
+                {num(last.reports)}
+              </text>
+              {weeks.map((w, i) => (
+                <rect
+                  class="stats-hit"
+                  x={M.left + band * i}
+                  y={M.top}
+                  width={band}
+                  height={innerH}
+                  data-x={x(i)}
+                  data-tip={weekTip(w)}
+                />
+              ))}
+            </svg>
+            <details>
+              <summary>{t.table}</summary>
+              <table>
+                <tr>
+                  <th>{t.weekOf}</th>
+                  <th>{t.reportsLabel}</th>
+                </tr>
+                {weeks.map((w) => (
+                  <tr>
+                    <td>{day(w.week, true)}</td>
+                    <td>{num(w.reports)}</td>
+                  </tr>
+                ))}
+              </table>
+            </details>
+          </div>
+
+          <div class="stats-card">
+            <h2>{t.platforms}</h2>
+            <p class="stats-sub">{t.platformsSub}</p>
+            <div class="stats-legend">
+              {PLATFORMS.map((p) => (
+                <span>
+                  <i class={`stats-swatch p-${p}`} />
+                  {t.platformNames[p]}
+                </span>
+              ))}
+            </div>
+            <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.platforms}>
+              {ticks.map((v) => (
+                <>
+                  <line class="stats-grid" x1={M.left} x2={W - M.right} y1={y(v)} y2={y(v)} />
+                  <text x={M.left - 8} y={y(v) + 4} text-anchor="end">
+                    {num(v)}
+                  </text>
+                </>
+              ))}
+              {weeks.map(
+                (w, i) =>
+                  labelled(i) && (
+                    <text x={x(i)} y={H - 6} text-anchor="middle">
+                      {day(w.week)}
+                    </text>
+                  )
+              )}
+              <line class="stats-cross" y1={M.top} y2={M.top + innerH} />
+              {weeks.map((w, i) =>
+                stack(w, i).map((s) => <path class={`p-${s.platform}`} d={s.d} />)
+              )}
+              {weeks.map((w, i) => (
+                <rect
+                  class="stats-hit"
+                  x={M.left + band * i}
+                  y={M.top}
+                  width={band}
+                  height={innerH}
+                  data-x={x(i)}
+                  data-tip={platformTip(w)}
+                />
+              ))}
+            </svg>
+            <details>
+              <summary>{t.table}</summary>
+              <table>
+                <tr>
+                  <th>{t.weekOf}</th>
+                  {PLATFORMS.map((p) => (
+                    <th>{t.platformNames[p]}</th>
+                  ))}
+                  <th>{t.all}</th>
+                </tr>
+                {weeks.map((w) => (
+                  <tr>
+                    <td>{day(w.week, true)}</td>
+                    {PLATFORMS.map((p) => (
+                      <td>{num(platformsOf(w)[p])}</td>
+                    ))}
+                    <td>{num(w.reports)}</td>
+                  </tr>
+                ))}
+              </table>
+            </details>
+          </div>
+
+          <div class="stats-card">
+            <h2>{t.map}</h2>
+            <p class="stats-sub">{t.mapSub}</p>
+            <div class="stats-map">
+              <div>
+                <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-label={t.map}>
+                  {mapCountries().map((c) => {
+                    const n = byCountry[c.code] ?? 0;
+                    return (
+                      <path
+                        class={`stats-land s-${step(n)}`}
+                        d={c.d}
+                        data-tip={
+                          c.code && n
+                            ? `${countryName(c.code, lang)}\n${fill(t.of, { n: num(n), total: num(last.reports) })}`
+                            : undefined
+                        }
+                      />
+                    );
+                  })}
+                </svg>
+                {countryMax > 0 && (
+                  <div class="stats-legend stats-scale">
+                    <span>{t.mapLegend}</span>
+                    {legend.map((l) => (
+                      <span>
+                        <i class={`stats-swatch s-${l.step}`} />
+                        {l.label}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div class="stats-rows">
+                {!countryRows.length && <p class="stats-sub">{t.mapNone}</p>}
+                {countryRows.map((r) => (
+                  <div
+                    class={`stats-row ${r.value === 'other' ? 'other' : ''}`}
+                    data-tip={`${r.value === 'other' ? t.other : countryName(r.value, lang)}\n${fill(t.of, { n: num(r.n), total: num(last.reports) })}`}
+                  >
+                    <span class="name">
+                      {r.value === 'other' ? t.other : countryName(r.value, lang)}
+                    </span>
+                    <span class="track">
+                      <span class="bar" style={`width:${r.width}%`} />
+                    </span>
+                    <span class="pct">{r.share} %</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <p class="stats-credit">
+              {t.mapCredit} <a href="https://db-ip.com">IP Geolocation by DB-IP</a>
+            </p>
+          </div>
+
+          <h2 class="stats-section">{t.detail}</h2>
+          <p class="stats-sub">{fill(t.week, { week: day(last.week, true) })}</p>
+          <div class="stats-lists">
+            {LISTS.map(([name, order]) => {
+              const rows = rowsOf(last, name, order);
+              const total = order === 'share' ? last.reports : rows.reduce((s, r) => s + r.n, 0);
+              return (
+                <div class="stats-card">
+                  <h3>{t.lists[name][0]}</h3>
+                  <p class="stats-sub">{t.lists[name][1] || ' '}</p>
+                  <div class="stats-rows">
+                    {!rows.length && <p class="stats-sub">{t.nothing}</p>}
+                    {rows.map((r) => (
+                      <div
+                        class={`stats-row ${r.value === 'other' ? 'other' : ''}`}
+                        data-tip={`${valueLabel(lang, name, r.value)}\n${fill(t.of, { n: num(r.n), total: num(total) })}`}
+                      >
+                        <span class="name">{valueLabel(lang, name, r.value)}</span>
+                        <span class="track">
+                          <span class="bar" style={`width:${r.width}%`} />
+                        </span>
+                        <span class="pct">{r.share} %</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <p class="stats-sub" style="margin-top:20px">
+            {fill(t.updated, { week: day(last.week, true) })}
+          </p>
+        </>
+      )}
+
+      <h2 class="stats-section">{t.sources}</h2>
+      <p class="stats-lede muted">{t.sourcesText}</p>
+      <ul class="stats-sources">
+        <li>
+          <a href={`${repo}/blob/main/src/shared/stats.ts`}>{t.sourceReport}</a>
+        </li>
+        <li>
+          <a href={`${repo}/blob/main/services/sync/server.ts`}>{t.sourceService}</a>
+        </li>
+        <li>
+          <a href={`${siteConfig.stats.url}/v1/stats/public`}>{t.sourceRaw}</a>
+        </li>
+      </ul>
+    </div>
+    <div class="stats-tip" hidden></div>
+  </section>
+
+  <script>
+    import '@/scripts/stats';
+  </script>
+</SiteLayout>
