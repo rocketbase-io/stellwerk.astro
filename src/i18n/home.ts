@@ -107,6 +107,10 @@ export const home = {
           html: 'Start a project’s dev server from the sidebar. Stellwerk finds the address and shows the page with DevTools; errors from the page can go straight to Claude.',
         },
         {
+          title: 'Projects on a server',
+          html: 'Open a project over SSH, in a container or a dev container. Claude runs there and keeps working when you close the laptop; the tab reattaches afterwards. Beta, in the preview build.',
+        },
+        {
           title: 'Built-in browser',
           html: '<kbd>⌘</kbd>-click a link in the terminal and it opens next to it. Pin pages to a tab, sign in once for all tabs.',
         },
@@ -308,6 +312,10 @@ export const home = {
         {
           title: 'Startprofile',
           html: 'Den Dev-Server eines Projekts aus der Seitenleiste starten. Stellwerk findet die Adresse und zeigt die Seite mit DevTools; Fehler der Seite gehen auf Wunsch direkt an Claude.',
+        },
+        {
+          title: 'Projekte auf einem Server',
+          html: 'Öffne ein Projekt per SSH, im Container oder im Dev Container. Claude läuft dort und arbeitet weiter, wenn du den Laptop zuklappst; der Tab hängt sich danach wieder an. Beta, in der Vorabversion.',
         },
         {
           title: 'Eingebauter Browser',
