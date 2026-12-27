@@ -8,6 +8,8 @@ order: 3.5
 Stellwerk also opens projects that live on a server, in a container or in WSL. The window stays on your computer. Files,
 Git, language servers and Claude Code run where the project is. The feature is **beta** and ships in the preview build.
 
+![A project in a container: the badge on the project names the machine, and the Claude session works there](../../../assets/docs/en/remote-projects.png)
+
 ## Opening one
 
 Clicking **Open project** in the sidebar offers three ways. The same entries are in the **Shell** menu.

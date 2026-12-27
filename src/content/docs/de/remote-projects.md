@@ -9,6 +9,8 @@ Stellwerk öffnet auch Projekte, die auf einem Server, in einem Container oder i
 Rechner. Dateien, Git, Sprachserver und Claude Code laufen dort, wo das Projekt liegt. Die Funktion ist **Beta** und
 steckt in der Vorabversion.
 
+![Ein Projekt in einem Container: das Schild am Projekt nennt den Rechner, die Claude-Session arbeitet dort](../../../assets/docs/de/remote-projects.png)
+
 ## Öffnen
 
 Ein Klick auf **Projekt öffnen** in der Seitenleiste zeigt drei Wege. Dieselben Einträge stehen im Menü **Shell**.
