@@ -18,6 +18,7 @@ Stellwerk does that for your Claude sessions.
 
 - [Getting started](/docs/getting-started/): install Stellwerk and open your first project.
 - [Sessions and projects](/docs/sessions/): status, project groups, notifications, resuming after a restart.
+- [Projects on a server](/docs/remote-projects/): work over SSH, in a container, a dev container or WSL.
 - [Editor and languages](/docs/editor/): completion and navigation for 30 languages, tests, builds and a Java debugger.
 - [Git](/docs/git/): the Git view, blame, file history and local history.
 - [Time tracking](/docs/time-tracking/): work blocks from your sessions, per project and in total.
