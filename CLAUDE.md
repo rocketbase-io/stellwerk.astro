@@ -5,10 +5,10 @@ Website für Stellwerk, das Open-Source-Terminal für Claude Code. Astro 7, Tail
 ## Produkt und Quelle
 
 - Die App lebt noch unter dem alten Namen **pitstop** in `/Users/marten/Development/github/pitstop` (Remote `phiaal/pitstop`). Das Repository zieht als `rocketbase-io/stellwerk` zu rocketbase um. Auf der Website heißt sie überall **Stellwerk**.
-- Funktionen stehen in der README und `PLAN.md` dort. **Nur behaupten, was es gibt.** Getestet ist nur macOS mit Apple Silicon; Linux und Windows sind vorbereitet, aber ungetestet.
+- Funktionen stehen in der README und `PLAN.md` dort. **Nur behaupten, was es gibt.** Getestet ist macOS mit Apple Silicon; Linux-Pakete (AppImage, deb, x64/arm64) gibt es seit Dezember 2026, bisher nur unter Ubuntu 24.04 gestartet. Windows ist vorbereitet, aber ungetestet.
 - Stellwerk ist Open Source. Die Seite stellt Projekt und Idee vor und führt zu GitHub. Es gibt bewusst keine Warteliste, keinen Newsletter und keine Formulare.
 - Die Adresse des Repositorys steht nur in `src/config/site.config.ts` (`repo`). Alle Links lesen sie von dort.
-- Download-Links (DMG der Vorabversion, Releases) stehen ebenfalls dort (`download`). GitHub-Sterne holt `src/lib/stars.ts` beim Build, Besucher fragen GitHub nie selbst; angezeigt erst ab `repo.showStarsFrom` (50). Aktuell hält sie ein täglicher Neubau (`.github/workflows/rebuild.yml`, Secret `NETLIFY_BUILD_HOOK`).
+- Download-Links (DMG und Linux-Pakete der Vorabversion, Releases) stehen ebenfalls dort (`download`); der Download-Knopf oben stellt sich unter Linux per Skript auf das AppImage der Architektur um. GitHub-Sterne holt `src/lib/stars.ts` beim Build, Besucher fragen GitHub nie selbst; angezeigt erst ab `repo.showStarsFrom` (50). Aktuell hält sie ein täglicher Neubau (`.github/workflows/rebuild.yml`, Secret `NETLIFY_BUILD_HOOK`).
 
 ## Aufbau
 

@@ -27,4 +27,4 @@ Stellwerk does that for your Claude sessions.
 - [Keyboard shortcuts](/docs/shortcuts/)
 - [Data and privacy](/docs/data/): which files Stellwerk reads and what it writes.
 
-Stellwerk is open source. It runs on macOS with Apple Silicon; Linux and Windows are prepared but untested.
+Stellwerk is open source. It runs on macOS with Apple Silicon and on Linux (x64, arm64); Windows is prepared but untested.

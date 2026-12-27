@@ -17,9 +17,14 @@ export const home = {
       h1Accent: 'One Stellwerk.',
       lead: 'Stellwerk is a terminal with vertical tabs. Each tab shows whether Claude is working, finished or waiting for your approval, plus the branch, context size and how much of your 5-hour limit is left.',
       ctaDownload: 'Download for Mac',
+      ctaDownloadLinux: 'Download for Linux',
       ctaSource: 'Source on GitHub',
       ctaExcerpts: 'See it in action',
-      facts: ['macOS, Apple Silicon', 'reads local files', 'Electron · React · xterm.js'],
+      facts: [
+        'macOS (Apple Silicon) and Linux',
+        'reads local files',
+        'Electron · React · xterm.js',
+      ],
     },
     idea: {
       eyebrow: 'The idea',
@@ -166,14 +171,16 @@ export const home = {
     oss: {
       eyebrow: 'Open source',
       h2: 'The code is open. Build with us.',
-      lead: 'Stellwerk is built with Claude Code, for Claude Code. It is developed and tested on macOS with Apple Silicon; builds for Linux and Windows are prepared but not yet tested.',
-      p: 'Missing a signal, or want to get it running on Linux? Open an issue or send a pull request.',
+      lead: 'Stellwerk is built with Claude Code, for Claude Code. It is developed and tested on macOS with Apple Silicon. The Linux packages are new and have so far run on Ubuntu 24.04; Windows is prepared but not yet tested.',
+      p: 'Missing a signal, or something doesn’t work on your Linux desktop? Open an issue or send a pull request.',
       ctaRepo: 'Open repository',
       ctaIssues: 'Issues',
       downloadHead: 'Download the app',
       downloadText:
-        'The preview build comes from the <code>develop</code> branch, signed and notarized by Apple. Open the DMG and drag Stellwerk to Applications. From then on it updates itself.',
+        'The preview build comes from the <code>develop</code> branch and updates itself. On a Mac, open the DMG and drag Stellwerk to Applications; it is signed and notarized by Apple.',
       ctaDownload: 'Download DMG',
+      linuxNote:
+        'The AppImage needs no installation and updates itself: make it executable and start it (Ubuntu 24.04 needs <code>libfuse2t64</code>). Install the .deb with <code>sudo apt install ./stellwerk-develop-linux-x64.deb</code>; for an update, install the new one. Dictation is Mac only.',
       ctaReleases: 'All releases',
       shellHead: 'Or build it yourself',
       shellInstall: '# builds node-pty for Electron',
@@ -213,9 +220,14 @@ export const home = {
       h1Accent: 'Ein Stellwerk.',
       lead: 'Stellwerk ist ein Terminal mit vertikalen Tabs. Jeder Tab zeigt, ob Claude gerade arbeitet, fertig ist oder auf deine Freigabe wartet, dazu Branch, Kontextgröße und wie viel von deinem 5h-Limit übrig ist.',
       ctaDownload: 'Für Mac laden',
+      ctaDownloadLinux: 'Für Linux laden',
       ctaSource: 'Quellcode auf GitHub',
       ctaExcerpts: 'Ausschnitte ansehen',
-      facts: ['macOS, Apple Silicon', 'liest lokale Dateien', 'Electron · React · xterm.js'],
+      facts: [
+        'macOS (Apple Silicon) und Linux',
+        'liest lokale Dateien',
+        'Electron · React · xterm.js',
+      ],
     },
     idea: {
       eyebrow: 'Die Idee',
@@ -365,14 +377,16 @@ export const home = {
     oss: {
       eyebrow: 'Open Source',
       h2: 'Der Code liegt offen. Bau mit.',
-      lead: 'Stellwerk ist gebaut mit Claude Code, für Claude Code. Entwickelt und getestet auf macOS mit Apple Silicon; Builds für Linux und Windows sind vorbereitet, aber noch ungetestet.',
-      p: 'Dir fehlt ein Signal, oder du willst es unter Linux zum Laufen bringen? Schreib ein Issue oder schick einen Pull Request.',
+      lead: 'Stellwerk ist gebaut mit Claude Code, für Claude Code. Entwickelt und getestet wird es auf macOS mit Apple Silicon. Die Linux-Pakete sind neu und liefen bisher unter Ubuntu 24.04; Windows ist vorbereitet, aber noch ungetestet.',
+      p: 'Dir fehlt ein Signal, oder unter deinem Linux klappt etwas nicht? Schreib ein Issue oder schick einen Pull Request.',
       ctaRepo: 'Repository öffnen',
       ctaIssues: 'Issues',
       downloadHead: 'App laden',
       downloadText:
-        'Die Vorabversion kommt aus dem Zweig <code>develop</code>, signiert und von Apple notarisiert. DMG öffnen, Stellwerk in den Programme-Ordner ziehen. Danach hält es sich selbst aktuell.',
+        'Die Vorabversion kommt aus dem Zweig <code>develop</code> und hält sich selbst aktuell. Auf dem Mac die DMG öffnen und Stellwerk in den Programme-Ordner ziehen; sie ist signiert und von Apple notarisiert.',
       ctaDownload: 'DMG laden',
+      linuxNote:
+        'Das AppImage braucht keine Installation und aktualisiert sich selbst: ausführbar machen und starten (Ubuntu 24.04 braucht <code>libfuse2t64</code>). Die .deb installierst du mit <code>sudo apt install ./stellwerk-develop-linux-x64.deb</code>; für ein Update die neue installieren. Das Diktat gibt es nur auf dem Mac.',
       ctaReleases: 'Alle Releases',
       shellHead: 'Oder selbst bauen',
       shellInstall: '# baut node-pty für Electron',
