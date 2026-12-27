@@ -6,7 +6,7 @@ order: 2
 
 ## What you need
 
-- A Mac with Apple Silicon
+- A Mac with Apple Silicon, or Linux on x64 or arm64
 - [Claude Code](https://docs.claude.com/en/docs/claude-code), signed in
 
 Stellwerk needs no setup in Claude Code. It reads what Claude stores locally anyway.
@@ -16,6 +16,18 @@ Stellwerk needs no setup in Claude Code. It reads what Claude stores locally any
 **Preview build.** [Download the DMG](https://github.com/rocketbase-io/stellwerk/releases/download/develop-latest/stellwerk-develop-macos-arm64.dmg),
 open it and drag Stellwerk to Applications. It is built from the `develop` branch, signed and notarized by Apple.
 All versions are on the [GitHub releases](https://github.com/rocketbase-io/stellwerk/releases) page.
+
+**Linux.** The same preview build exists as AppImage and `.deb`, each for x64 and arm64. The packages are new and
+have so far run on Ubuntu 24.04.
+
+- **AppImage** ([x64](https://github.com/rocketbase-io/stellwerk/releases/download/develop-latest/stellwerk-develop-linux-x64.AppImage),
+  [arm64](https://github.com/rocketbase-io/stellwerk/releases/download/develop-latest/stellwerk-develop-linux-arm64.AppImage)): make it executable with
+  `chmod +x stellwerk-develop-linux-x64.AppImage` and start it. It updates itself like the Mac app. Ubuntu 24.04
+  needs `libfuse2t64` for it.
+- **`.deb`** ([x64](https://github.com/rocketbase-io/stellwerk/releases/download/develop-latest/stellwerk-develop-linux-x64.deb), [arm64](https://github.com/rocketbase-io/stellwerk/releases/download/develop-latest/stellwerk-develop-linux-arm64.deb)):
+  `sudo apt install ./stellwerk-develop-linux-x64.deb`. It does not update itself; install the new one instead.
+
+Dictation is Mac only. Saved passwords for plugins and the sync key need GNOME Keyring or KWallet.
 
 **From source.** You need Node.js 24 and pnpm.
 

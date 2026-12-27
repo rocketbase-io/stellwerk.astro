@@ -87,9 +87,16 @@ const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> 
             {t.hero.h1} <span class="hl">{t.hero.h1Accent}</span>
           </h1>
           <div class="hero-actions">
-            <a class="btn" href={download.preview} data-download="hero">
+            <a
+              class="btn"
+              href={download.preview}
+              data-download="hero"
+              data-linux-x64={download.linux.x64.appImage}
+              data-linux-arm64={download.linux.arm64.appImage}
+              data-linux-label={t.hero.ctaDownloadLinux}
+            >
               <DownloadIcon />
-              {t.hero.ctaDownload}
+              <span data-download-label>{t.hero.ctaDownload}</span>
             </a>
             <a class="btn btn-ghost" href={repo.url} data-github="hero">
               <GitHubIcon />
@@ -120,6 +127,30 @@ const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> 
   </section>
 
   <script>
+    // Unter Linux führt der Download-Knopf oben zum AppImage der passenden Architektur. Chrome meldet im
+    // User-Agent immer x86_64, die Architektur steht nur in den Client Hints; Firefox nennt aarch64 direkt.
+    const dl = document.querySelector<HTMLAnchorElement>('[data-download="hero"]');
+    const ua = navigator.userAgent;
+    if (dl && /Linux/.test(ua) && !/Android/.test(ua)) {
+      const use = (arm: boolean) => {
+        dl.href = (arm ? dl.dataset.linuxArm64 : dl.dataset.linuxX64) ?? dl.href;
+        dl.dataset.download = 'hero-linux';
+        const label = dl.querySelector('[data-download-label]');
+        if (label) label.textContent = dl.dataset.linuxLabel ?? '';
+      };
+      use(/aarch64|arm64/i.test(ua));
+      const hints = (
+        navigator as Navigator & {
+          userAgentData?: { getHighEntropyValues(h: string[]): Promise<{ architecture?: string }> };
+        }
+      ).userAgentData;
+      hints
+        ?.getHighEntropyValues(['architecture'])
+        // Nur auf arm umstellen: ein aarch64 im User-Agent ist verlässlicher als ein abweichender Hint.
+        .then((v) => v.architecture === 'arm' && use(true))
+        .catch(() => undefined);
+    }
+
     // Fortschritt p (0 bis 1) über die Scrollstrecke der Bühne als --p setzen; CSS macht den Rest.
     const stage = document.querySelector<HTMLElement>('[data-stage]');
     // Nur auf Bildschirmen, auf denen Fenster und Text zusammen Platz haben, und ohne
@@ -487,6 +518,23 @@ const blocks: Array<Array<{ s: number; d: number; c: string; plan?: boolean }>> 
               {t.oss.ctaReleases}
             </a>
           </div>
+          <div class="dl-linux">
+            {(['appImage', 'deb'] as const).map((kind) => (
+              <div class="dl-row">
+                <span class="dl-os">Linux {kind === 'appImage' ? 'AppImage' : '.deb'}</span>
+                {(['x64', 'arm64'] as const).map((arch) => (
+                  <a
+                    class="btn btn-ghost btn-sm"
+                    href={download.linux[arch][kind]}
+                    data-download={`band-linux-${kind.toLowerCase()}-${arch}`}
+                  >
+                    {arch}
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+          <p class="dl-note" set:html={t.oss.linuxNote} />
         </div>
         <div class="shell-box theme-dark">
           <div class="sb-head">{t.oss.shellHead}</div>
