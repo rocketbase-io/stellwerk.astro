@@ -40,6 +40,7 @@ export const ui = {
     footerContribute: 'Contribute',
     footerSource: 'Source code',
     footerIssues: 'Issues',
+    footerStats: 'Usage statistics',
     footerLegal: 'Legal',
     imprint: 'Imprint (German)',
     privacy: 'Privacy policy (German)',
@@ -69,6 +70,7 @@ export const ui = {
     footerContribute: 'Mitmachen',
     footerSource: 'Quellcode',
     footerIssues: 'Issues',
+    footerStats: 'Nutzungsstatistik',
     footerLegal: 'Rechtliches',
     imprint: 'Impressum',
     privacy: 'Datenschutz',
@@ -98,6 +100,7 @@ export function footerColumns(lang: Lang) {
       links: [
         { href: siteConfig.repo.url, label: t.footerSource },
         { href: `${siteConfig.repo.url}/issues`, label: t.footerIssues },
+        { href: lang === 'de' ? '/de/stats/' : '/stats/', label: t.footerStats },
       ],
     },
     {

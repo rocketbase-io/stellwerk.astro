@@ -1,0 +1,318 @@
+/* Nutzungsstatistik (/stats/). Farben der Diagramme je Theme: die Plattformen tragen feste Farben (Gleisblau,
+   Koralle, Türkis), die Karte fünf Stufen von Gleisblau. Im dunklen Theme sind Koralle und Türkis eine Stufe
+   dunkler und die Kartenstufen laufen von dunkel nach hell, damit wenig zum Grund hin zurücktritt. */
+.stats {
+  position: relative;
+  --p-macos: var(--accent);
+  --p-linux: #e76624;
+  --p-windows: #00a888;
+  --p-other: var(--line-strong);
+  --s-0: #36435f;
+  --s-1: #3a63b0;
+  --s-2: #4a7ad6;
+  --s-3: #6f9fe3;
+  --s-4: #9bbcec;
+  --s-5: #c7daf5;
+}
+[data-theme='light'] .stats {
+  --p-linux: #ff7a3d;
+  --p-windows: #14b8a6;
+  --s-0: var(--night-600);
+  --s-1: #8db3ea;
+  --s-2: #6f9fe3;
+  --s-3: #3f79d6;
+  --s-4: #2f5fb3;
+  --s-5: #1f4484;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .stats {
+    --p-linux: #ff7a3d;
+    --p-windows: #14b8a6;
+    --s-1: #8db3ea;
+    --s-2: #6f9fe3;
+    --s-3: #3f79d6;
+    --s-4: #2f5fb3;
+    --s-5: #1f4484;
+  }
+}
+
+.stats-title {
+  margin: 14px 0 16px;
+  font-family: var(--theme-font-display);
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.05;
+  color: var(--text-strong);
+}
+.stats-lede {
+  max-width: 68ch;
+  margin: 0 0 12px;
+}
+.stats-section {
+  margin: 48px 0 4px;
+  font-family: var(--theme-font-display);
+  font-size: 26px;
+  color: var(--text-strong);
+}
+.stats-card {
+  margin-top: 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--theme-radius-lg);
+  background: var(--card);
+}
+.stats-card h2,
+.stats-card h3 {
+  margin: 0 0 2px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.stats-sub,
+.stats-note,
+.stats-label,
+.stats-credit {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.stats-credit {
+  margin: 14px 0 0;
+}
+.stats-credit a,
+.stats-sources a {
+  color: var(--accent-text);
+}
+
+.stats-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+.stats-tiles .stats-card {
+  margin: 0;
+}
+.stats-label,
+.stats-note {
+  margin: 0;
+}
+.stats-number {
+  font-family: var(--theme-font-display);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.stats svg text {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.stats-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.stats-cross {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  visibility: hidden;
+}
+.stats-cross.on {
+  visibility: visible;
+}
+.stats-area {
+  fill: var(--accent);
+  opacity: 0.1;
+}
+.stats-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.stats-dot {
+  fill: var(--accent);
+  stroke: var(--card);
+  stroke-width: 2;
+}
+.stats-hit {
+  fill: transparent;
+}
+.stats path.p-macos,
+.stats-swatch.p-macos {
+  fill: var(--p-macos);
+  background: var(--p-macos);
+}
+.stats path.p-linux,
+.stats-swatch.p-linux {
+  fill: var(--p-linux);
+  background: var(--p-linux);
+}
+.stats path.p-windows,
+.stats-swatch.p-windows {
+  fill: var(--p-windows);
+  background: var(--p-windows);
+}
+.stats path.p-other,
+.stats-swatch.p-other {
+  fill: var(--p-other);
+  background: var(--p-other);
+}
+
+.stats-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.stats-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+
+/* Karte: Grenzen in der Farbe der Fläche trennen die Länder, kein eigener Strich. */
+.stats-map {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .stats-map {
+    grid-template-columns: 1fr;
+  }
+}
+.stats-land {
+  stroke: var(--card);
+  stroke-width: 0.6;
+}
+.stats-land.s-0 {
+  fill: var(--s-0);
+}
+.stats-land.s-1,
+.stats-swatch.s-1 {
+  fill: var(--s-1);
+  background: var(--s-1);
+}
+.stats-land.s-2,
+.stats-swatch.s-2 {
+  fill: var(--s-2);
+  background: var(--s-2);
+}
+.stats-land.s-3,
+.stats-swatch.s-3 {
+  fill: var(--s-3);
+  background: var(--s-3);
+}
+.stats-land.s-4,
+.stats-swatch.s-4 {
+  fill: var(--s-4);
+  background: var(--s-4);
+}
+.stats-land.s-5,
+.stats-swatch.s-5 {
+  fill: var(--s-5);
+  background: var(--s-5);
+}
+.stats-scale {
+  margin: 12px 0 0;
+}
+
+.stats-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+.stats-lists .stats-card {
+  margin: 0;
+}
+.stats-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 38%) 1fr 44px;
+  gap: 10px;
+  align-items: center;
+  min-height: 26px;
+  font-size: 13px;
+}
+.stats-row .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stats-row .bar {
+  display: block;
+  height: 8px;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--accent);
+}
+.stats-row.other .bar {
+  background: var(--p-other);
+}
+.stats-row .pct {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.stats details {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.stats summary {
+  cursor: pointer;
+}
+.stats table {
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.stats th,
+.stats td {
+  padding: 4px 16px 4px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.stats th:first-child,
+.stats td:first-child {
+  text-align: left;
+}
+.stats-sources {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.stats-tip {
+  position: absolute;
+  z-index: 5;
+  max-width: 260px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--theme-radius-md);
+  background: var(--card);
+  box-shadow: var(--theme-shadow-md);
+  color: var(--text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.stats-tip b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text-strong);
+}

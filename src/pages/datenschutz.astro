@@ -23,7 +23,8 @@ const plausible = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_ID);
       <h1>Datenschutz</h1>
       <p>
         Diese Erklärung gilt für die Website von Stellwerk. Die App Stellwerk läuft lokal auf Ihrem
-        Rechner und überträgt keine Daten an uns.
+        Rechner. Anonyme Nutzungsdaten sendet sie nur, wenn Sie das in der App einschalten; was dann
+        gezählt wird, steht in Abschnitt 5.
       </p>
 
       <h2>1. Verantwortliche Stelle</h2>
@@ -122,7 +123,31 @@ const plausible = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_ID);
         <p>Analysedienste setzen wir nicht ein.</p>
       )}
 
-      <h2>5. SSL- bzw. TLS-Verschlüsselung</h2>
+      <h2>5. Nutzungsstatistik der App</h2>
+      <p>
+        Die Seite <a href="/de/stats/">Nutzungsstatistik</a> zeigt, wie Stellwerk genutzt wird. Die
+        Zahlen stammen aus anonymen Berichten der App. Sie sind ab Werk ausgeschaltet; die App
+        sendet sie nur, wenn Sie unter Shell › Anonyme Nutzungsdaten zustimmen, und zeigt Ihnen
+        vorher genau, was gesendet wird. Die Zustimmung können Sie dort jederzeit zurücknehmen.
+      </p>
+      <p>
+        Ein Bericht geht höchstens einmal pro Woche an unseren Dienst und enthält Bereiche und
+        Schalter: Version, Betriebssystem mit Hauptversion, Sprache, Anzahl der Projekte und Tabs
+        als Bereich, eingeschaltete Funktionen. Er enthält keine Namen, keine Pfade und keine
+        Kennung. Der Dienst leitet aus der IP-Adresse der Anfrage das Land ab, zählt je Woche und
+        Wert einen Zähler hoch und verwirft den Bericht. Die IP-Adresse speichert und protokolliert
+        er dabei nicht; die Zuordnung zum Land geschieht auf unserem Server anhand einer dort
+        liegenden Liste von DB-IP, ohne dass Daten an DB-IP gehen. Ein einzelner Bericht lässt sich
+        aus den Zählern nicht wiederherstellen. Öffentlich steht ein Wert erst, wenn ihn mindestens
+        fünf Berichte einer Woche teilen.
+      </p>
+      <p>
+        Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Die Diagramme der Seite
+        werden beim Bau der Website erzeugt; Ihr Browser ruft dafür weder unseren Dienst noch einen
+        Kartendienst ab.
+      </p>
+
+      <h2>6. SSL- bzw. TLS-Verschlüsselung</h2>
       <p>
         Diese Seite nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung. Eine
         verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers mit
